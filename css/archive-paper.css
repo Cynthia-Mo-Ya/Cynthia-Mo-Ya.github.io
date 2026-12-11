@@ -435,7 +435,7 @@ html[lang="en"] .mwp-zh-title h2 {
 }
 @font-face {
   font-family: 'Cynthia Chapter Imprint';
-  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=23') format('woff2');
+  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=24') format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -818,8 +818,7 @@ html[lang="en"] .mwp-zh-title h2 {
   .identity-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
   .identity-file { min-height: 0; width: min(220px,100%); margin: 0 auto; }
 }
-:is(.el-mega-title, .el-portfolio-title, .ht-en, .ht-zh, .hke-title),
-html:lang(zh) :is(.eih-title,
+:is(.el-mega-title, .el-portfolio-title, .ht-en, .ht-zh, .hke-title, .eih-title,
   .mwp-zh-title h2, .esh-title-row h2, .eps-sol-title, .pcs-title-wrap h2,
   .pcb-left h3, .identity-copy h2, .ppb-title) {
   font-family: var(--font-cover-print);
@@ -829,4 +828,8 @@ html:lang(zh) :is(.eih-title,
 html[lang="en"] .el-mega-title {
   font-family: var(--font-cover-print);
   font-weight: 400;
+}
+
+@media (max-width: 760px) {
+  html:lang(en) .chapter-title h2 { font-size: clamp(1.55rem, 6.7vw, 2.35rem); }
 }
