@@ -71,7 +71,6 @@
 
   /* Custom Ring Cursor */
   const ringCursor = document.getElementById('ringCursor');
-  const bindingGutter = document.querySelector('.exam-binding-gutter');
   if (ringCursor && window.matchMedia('(pointer: fine)').matches) {
     window.addEventListener('mousemove', (e) => {
       ringCursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
@@ -488,6 +487,7 @@
               <span class="pcs-file-num">FILE ${p.num} // ${isEn ? p.enCatLabel : p.catLabel}</span>
               <h2>${isEn ? p.enTitle.split('·')[0].trim() : p.title}</h2>
               <small>${p.enTitle}</small>
+              <img class="archive-ink-icon project-ink" src="/art/marks/${p.id}.webp" alt="" aria-hidden="true" width="96" height="96">
             </div>
             <p class="pcs-meta-line">${isEn ? p.metaEn : p.metaZh}</p>
           </div>
@@ -543,6 +543,12 @@
                 ${isEn ? (l.enLabel || l.label) : l.label} ↗
               </a>
             `).join('')}
+          </div>
+          <div class="archive-sticker reading-sticker" aria-hidden="true">
+            <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
+            <div class="ast-print"><b>CYNTHIA MO</b><span>PROJECT FILE ${p.num}</span></div>
+            <span class="ast-seal">A</span>
+            <div class="ast-edge">PERSONAL PORTFOLIO</div>
           </div>
 
         </div>
@@ -675,10 +681,6 @@
   }
 
   function updateChapterFlips() {
-    if (bindingGutter && bindingGutter.offsetWidth) {
-      const page = document.elementFromPoint(bindingGutter.offsetWidth + 6, window.innerHeight / 2);
-      bindingGutter.classList.toggle('kraft-binding', Boolean(page?.closest('.section-origin, .kraft-backcover-section, .kraft-peel-sheet')));
-    }
     flipRafPending = false;
     if (isFullscreenActive) return;
     const navH = getNavHeight();
