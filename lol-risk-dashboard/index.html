@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《英雄联盟手游》7.1 版本冲刺 · 风险与进度看板</title>
+<style>
+  :root{
+    --cyan:#22d3ee; --gold:#fbbf24; --purple:#a78bfa; --coral:#fb7185;
+    --green:#4ade80; --yellow:#fbbf24; --red:#fb7185;
+    --text:#d6def2; --muted:#8aa3d4;
+    --glass:rgba(28,38,86,.42);
+    --glass-strong:rgba(34,46,102,.55);
+    --gborder:rgba(120,150,230,.22);
+    --gborder-lit:rgba(150,180,255,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    color:var(--text);
+    font-family:"Noto Sans CJK SC","Microsoft YaHei",-apple-system,sans-serif;
+    line-height:1.6; padding:30px 26px 40px; -webkit-font-smoothing:antialiased;
+    position:relative; min-height:100vh; overflow-x:hidden;
+    background:
+      radial-gradient(1100px 620px at 78% -8%, rgba(124,77,255,.30), transparent 60%),
+      radial-gradient(900px 560px at 8% 8%, rgba(34,120,220,.22), transparent 58%),
+      radial-gradient(1000px 800px at 50% 120%, rgba(167,139,250,.16), transparent 60%),
+      linear-gradient(165deg, #0a0e29 0%, #0c0b2c 46%, #0a0a24 100%);
+    background-attachment:fixed;
+  }
+  /* ---- 星空 + 流光 装饰层 ---- */
+  #stars,#flow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .star{position:absolute;border-radius:50%;background:#cfe0ff;opacity:.7;animation:tw 4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;mix-blend-mode:screen}
+  .blob.b1{width:520px;height:520px;left:-120px;top:-80px;background:radial-gradient(circle,rgba(99,102,241,.55),transparent 70%);animation:drift1 22s ease-in-out infinite}
+  .blob.b2{width:460px;height:460px;right:-100px;top:160px;background:radial-gradient(circle,rgba(34,211,238,.40),transparent 70%);animation:drift2 26s ease-in-out infinite}
+  .blob.b3{width:560px;height:560px;left:30%;bottom:-220px;background:radial-gradient(circle,rgba(167,139,250,.40),transparent 70%);animation:drift1 30s ease-in-out infinite reverse}
+  @keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,50px)}}
+  .streak{position:absolute;height:1px;width:40%;background:linear-gradient(90deg,transparent,rgba(160,190,255,.6),transparent);opacity:.45}
+  .streak.s1{top:24%;left:-10%;transform:rotate(-12deg);animation:slide 14s linear infinite}
+  .streak.s2{top:62%;left:-20%;transform:rotate(-12deg);animation:slide 19s linear infinite 4s}
+  @keyframes slide{from{transform:translateX(0) rotate(-12deg)}to{transform:translateX(160vw) rotate(-12deg)}}
+
+  .wrap{max-width:1280px;margin:0 auto;position:relative;z-index:1}
+
+  /* ---- 玻璃面板 / 卡片 ---- */
+  .panel{
+    background:var(--glass); border:1px solid var(--gborder);
+    border-radius:20px; padding:30px 30px 28px; margin-bottom:26px;
+    backdrop-filter:blur(16px) saturate(125%); -webkit-backdrop-filter:blur(16px) saturate(125%);
+    box-shadow:0 12px 40px rgba(5,8,30,.5), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  /* 进入动画 */
+  [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  /* ---- 顶部标题栏 ---- */
+  header.topbar{
+    background:linear-gradient(120deg,rgba(40,40,100,.5),rgba(24,30,72,.4));
+    border:1px solid var(--gborder); border-radius:20px;
+    padding:26px 32px; margin-bottom:26px;
+    backdrop-filter:blur(16px) saturate(125%); -webkit-backdrop-filter:blur(16px) saturate(125%);
+    box-shadow:0 12px 40px rgba(5,8,30,.5), inset 0 1px 0 rgba(255,255,255,.06);
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+  }
+  .topbar h1{font-size:25px; color:#7df0ff; font-weight:700; letter-spacing:.5px; text-shadow:0 0 24px rgba(34,211,238,.4)}
+  .topbar .sub{color:var(--muted); font-size:13px; margin-top:5px}
+  .topbar .meta{text-align:right; font-size:12px; color:var(--muted); line-height:1.85}
+  .topbar .meta b{color:var(--gold)}
+  .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+  /* ---- 模块标题 ---- */
+  .mod-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .mod-head .bar{width:4px;height:20px;border-radius:2px;box-shadow:0 0 12px currentColor}
+  .mod-head h2{font-size:17px;font-weight:700}
+  .mod-head .tag{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--gborder);padding:4px 12px;border-radius:20px;background:rgba(255,255,255,.03)}
+
+  /* ---- 模块1 ---- */
+  .m1-top{display:flex;gap:30px;flex-wrap:wrap;align-items:center;margin-bottom:34px}
+  .phase-hero{flex:1;min-width:280px}
+  .phase-hero .lbl{font-size:12px;color:var(--muted);letter-spacing:3px}
+  .phase-hero .name{font-size:36px;font-weight:700;color:#7df0ff;margin:3px 0 10px;text-shadow:0 0 26px rgba(34,211,238,.35)}
+  .phase-hero .desc{font-size:11px;color:var(--muted);max-width:430px;line-height:1.9;opacity:.62}
+  .badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px;vertical-align:middle;margin-left:12px}
+  .b-red{background:rgba(251,113,133,.16);color:var(--red);border:1px solid rgba(251,113,133,.45);box-shadow:0 0 16px rgba(251,113,133,.25)}
+  .b-amber{background:rgba(251,191,36,.15);color:var(--gold);border:1px solid rgba(251,191,36,.45)}
+  .b-green{background:rgba(74,222,128,.15);color:var(--green);border:1px solid rgba(74,222,128,.45)}
+  .ring-wrap{display:flex;align-items:center;gap:18px}
+  .ring-cap{font-size:12px;color:var(--muted)}
+  .ring-cap b{display:block;color:var(--text);font-size:13px;margin-bottom:3px}
+  .stat-row{display:flex;gap:14px;flex-wrap:wrap}
+  .stat{background:var(--glass-strong);border:1px solid var(--gborder);border-radius:14px;padding:14px 20px;min-width:104px;text-align:center;transition:border-color .25s,box-shadow .25s,transform .25s}
+  .stat:hover{border-color:var(--gborder-lit);box-shadow:0 0 22px rgba(120,150,230,.25);transform:translateY(-2px)}
+  .stat .n{font-size:26px;font-weight:700}
+  .stat .t{font-size:11px;color:var(--muted);margin-top:3px}
+
+  /* ---- 里程碑轴 ---- */
+  .axis{position:relative;display:flex;justify-content:space-between;margin-top:14px;padding:0 6px}
+  .axis::before{content:"";position:absolute;top:14px;left:38px;right:38px;height:2px;background:rgba(120,150,230,.22)}
+  .axis::after{content:"";position:absolute;top:14px;left:38px;height:2px;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));box-shadow:0 0 10px var(--cyan);transition:width 1.4s ease;border-radius:2px}
+  .axis.fill::after{width:calc((100% - 76px) * 0.42)}
+  .node{position:relative;z-index:2;flex:1;text-align:center}
+  .node .dot{width:30px;height:30px;border-radius:50%;margin:0 auto;background:rgba(20,28,60,.9);border:2px solid rgba(120,150,230,.35);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);transition:all .4s ease}
+  .node.lit .dot{border-color:var(--nc);color:var(--nc);box-shadow:0 0 16px var(--nc)}
+  .node .nm{font-size:12.5px;margin-top:11px;font-weight:600;transition:color .4s}
+  .node.lit .nm{color:var(--text)}
+  .node .dt{font-size:11px;color:var(--muted)}
+  .node .pc{font-size:11px;font-weight:600;margin-top:2px;opacity:0;transition:opacity .5s .2s}
+  .node.lit .pc{opacity:1}
+  .node.cur.lit .dot{transform:scale(1.22);box-shadow:0 0 0 5px rgba(251,113,133,.16),0 0 18px var(--coral)}
+  .node.cur .nm{color:#7df0ff!important}
+  .node .cur-tip{font-size:10px;color:var(--coral);font-weight:700;margin-bottom:5px;letter-spacing:1px;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+  /* ---- 卡片网格 ---- */
+  .grid{display:grid;gap:18px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    position:relative; background:var(--glass-strong); border:1px solid var(--gborder);
+    border-radius:16px; padding:20px 20px 18px; overflow:hidden;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    transition:transform .26s cubic-bezier(.22,1,.36,1), border-color .26s, box-shadow .26s, background .26s;
+    box-shadow:0 6px 22px rgba(5,8,30,.35);
+  }
+  .card:hover{
+    transform:translateY(-6px) scale(1.018);
+    border-color:var(--gborder-lit);
+    background:rgba(40,52,112,.6);
+    box-shadow:0 16px 44px rgba(5,8,30,.55), 0 0 26px var(--glow,rgba(120,150,230,.35));
+  }
+  .card .topstrip{position:absolute;top:0;left:0;right:0;height:3px;box-shadow:0 0 14px currentColor}
+  .card .c-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .card .c-title{font-size:15px;font-weight:700;line-height:1.4}
+  .lvl-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle;box-shadow:0 0 8px currentColor}
+  .field{margin-top:11px;font-size:12.5px}
+  .field.primary .v{color:var(--text);font-weight:500}
+  .field .k{color:var(--muted);font-size:10.5px;display:block;margin-bottom:2px;letter-spacing:.5px;text-transform:uppercase;opacity:.85}
+  .field .v{color:var(--text)}
+  .field.secondary .v{color:var(--muted);font-size:12px}
+  .link-line{margin-top:13px;font-size:11.5px;color:var(--purple);border-top:1px dashed rgba(120,150,230,.25);padding-top:10px}
+
+  /* 风险卡信息层次：风险名+等级+态势为主，其余弱化 */
+  .risk-card{padding:22px 22px 18px}
+  .risk-card .c-title{font-size:16.5px;letter-spacing:.3px}
+  .risk-card .badge{box-shadow:0 0 18px var(--glow)}
+  .risk-state{margin-top:10px;font-size:14px;color:#f0f4ff;font-weight:600;line-height:1.72}
+  .risk-meta{margin-top:16px;padding-top:14px;border-top:1px solid rgba(120,150,230,.14)}
+  .risk-meta .field{margin-top:10px}
+  .risk-meta .field .k{opacity:.6}
+  .risk-meta .field .v{color:var(--muted);font-size:11.5px;opacity:.78}
+  .risk-card .link-line{color:rgba(167,139,250,.72);font-size:11px;margin-top:14px}
+
+  /* 风险卡展开 */
+  .expand-toggle{margin-top:14px;font-size:12px;color:var(--cyan);cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:5px;font-weight:600;border:1px solid rgba(34,211,238,.3);padding:5px 12px;border-radius:18px;background:rgba(34,211,238,.06);transition:background .2s,border-color .2s}
+  .expand-toggle:hover{background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.55)}
+  .expand-toggle .chev{transition:transform .3s}
+  .card.open .expand-toggle .chev{transform:rotate(180deg)}
+  .detail{max-height:0;overflow:hidden;transition:max-height .42s cubic-bezier(.22,1,.36,1),margin .42s,opacity .35s;opacity:0;margin-top:0}
+  .card.open .detail{max-height:460px;opacity:1;margin-top:14px}
+  .detail .dt-head{font-size:10.5px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  .detail ol{list-style:none;counter-reset:s}
+  .detail li{counter-increment:s;position:relative;padding:6px 0 6px 26px;font-size:12.5px;color:var(--text);border-top:1px solid rgba(120,150,230,.12)}
+  .detail li:first-child{border-top:none}
+  .detail li::before{content:counter(s);position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:rgba(34,211,238,.14);color:var(--cyan);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid rgba(34,211,238,.3)}
+
+  /* ---- 舆情卡 ---- */
+  .s-card .big{font-size:23px;font-weight:700;margin:4px 0 2px}
+  .s-card .base{font-size:11.5px;color:var(--muted)}
+  .trend{float:right;font-size:13px;font-weight:700}
+  .t-flat{color:var(--gold)} .t-down{color:var(--coral)} .t-up{color:var(--green)}
+
+  /* ---- 模块4 ---- */
+  .sub-h{font-size:14px;margin-bottom:8px;font-weight:700}
+  .pipe-cap{font-size:12px;color:var(--muted);margin-bottom:18px;border-left:3px solid var(--cyan);padding-left:12px;line-height:1.75}
+  .pipe-cap b{color:var(--text)}
+  .roles{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:22px;padding:14px 18px;background:rgba(34,46,102,.32);border:1px solid var(--gborder);border-radius:14px}
+  .role-chip{font-size:11.5px;font-weight:700;background:rgba(120,150,230,.12);border:1px solid var(--gborder);padding:5px 13px;border-radius:18px;transition:transform .2s,box-shadow .2s}
+  .role-chip:hover{transform:translateY(-2px);box-shadow:0 0 16px rgba(120,150,230,.3)}
+  .role-merge{font-size:11.5px;color:var(--gold);font-weight:700;margin:0 4px;letter-spacing:.5px}
+  .role-out{font-size:12px;font-weight:700;color:#0a0e26;background:linear-gradient(120deg,var(--cyan),#67e8f9);padding:6px 15px;border-radius:18px;box-shadow:0 0 20px rgba(34,211,238,.35)}
+  .pipe-row{display:grid;grid-template-columns:1fr 84px 1fr;gap:16px;align-items:center;margin-bottom:18px}
+  .pipe-box{background:var(--glass-strong);border:1px solid var(--gborder);border-radius:14px;padding:16px 18px;min-height:104px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .25s,box-shadow .25s}
+  .pipe-box:hover{border-color:var(--gborder-lit)}
+  .pipe-box.human{border-left:3px solid var(--muted)}
+  .pipe-box.struct{border-left:3px solid var(--cyan);box-shadow:inset 0 0 30px rgba(34,211,238,.05)}
+  .pipe-box .ptag{font-size:10.5px;letter-spacing:1.5px;color:var(--muted);margin-bottom:9px;text-transform:uppercase}
+  .pipe-box.human .quote{font-size:13.5px;color:#e3ebff;font-style:italic;line-height:1.7}
+  .pipe-box.struct .kv{font-size:12px;margin:4px 0;color:var(--muted)}
+  .pipe-box.struct .kv b{color:var(--cyan);font-weight:600}
+  .pipe-arrow{text-align:center}
+  .pipe-arrow .ai{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:.5px;margin-bottom:6px}
+  .pipe-arrow .ar{font-size:24px;color:var(--gold);animation:flowx 2.4s ease-in-out infinite;display:inline-block}
+  @keyframes flowx{0%,100%{transform:translateX(-3px);opacity:.6}50%{transform:translateX(3px);opacity:1}}
+
+  .review-head{display:flex;align-items:center;gap:12px;margin:6px 0 16px;flex-wrap:wrap}
+  .ai-badge{font-size:11px;font-weight:700;color:#0a0e26;background:linear-gradient(120deg,var(--gold),#fcd34d);padding:4px 13px;border-radius:20px;box-shadow:0 0 18px rgba(251,191,36,.35)}
+  .draft-note{font-size:11px;color:var(--muted)}
+  .qa{background:var(--glass-strong);border:1px solid var(--gborder);border-radius:14px;padding:16px 18px;margin-bottom:13px;border-left:3px solid var(--purple);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transform:translateY(10px);transition:border-color .25s,box-shadow .25s,transform .45s cubic-bezier(.22,1,.36,1),opacity .45s}
+  .qa.in{opacity:1;transform:none}
+  .qa:hover{border-left-color:#c4b5fd;box-shadow:0 0 24px rgba(167,139,250,.18)}
+
+  /* 4b 交互式复核演示 */
+  .replay-btn{font-size:13px;font-weight:700;color:#0a0e26;background:linear-gradient(120deg,var(--gold),#fcd34d);border:none;padding:12px 24px;border-radius:24px;cursor:pointer;box-shadow:0 0 22px rgba(251,191,36,.3);transition:transform .2s,box-shadow .2s}
+  .replay-btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(251,191,36,.55)}
+  .replay-btn:disabled{cursor:default}
+  .thinking{margin:20px 0 6px}
+  .think-line{display:flex;gap:11px;align-items:flex-start;font-size:12.5px;color:var(--muted);padding:9px 2px;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;border-bottom:1px solid rgba(120,150,230,.08)}
+  .think-line.in{opacity:1;transform:none}
+  .think-line .ic{color:var(--cyan);flex-shrink:0;margin-top:1px;font-weight:700}
+  .think-line.done-line{color:#86efac;font-weight:600;border-bottom:none;margin-top:6px}
+  #review{display:none;margin-top:6px}
+  #review.show{display:block}
+  .qa .q{font-size:13.5px;font-weight:600;color:#d4c6ff;margin-bottom:8px}
+  .qa .q .qn{display:inline-block;background:rgba(167,139,250,.18);color:var(--purple);font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px;margin-right:9px}
+  .qa .a{font-size:12.5px;color:var(--text);line-height:1.75}
+  .qa .a .flag{color:var(--gold);font-weight:600}
+
+  footer{font-size:12px;color:var(--muted);line-height:1.9}
+  footer h3{color:var(--cyan);font-size:13px;margin-bottom:7px;font-weight:700}
+  footer .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  footer .three b{color:var(--text)}
+  .src-note{font-size:11px;color:var(--muted);margin-top:20px;border-top:1px solid var(--gborder);padding-top:13px;line-height:1.8}
+
+  @media(max-width:880px){
+    .grid-3{grid-template-columns:1fr}
+    .axis{flex-direction:column;gap:16px}
+    .axis::before,.axis::after{display:none}
+    .node{text-align:left;display:flex;align-items:center;gap:14px}
+    .node .dot{margin:0}
+    .node .cur-tip{display:none}
+    .pipe-row{grid-template-columns:1fr;gap:10px}
+    .pipe-arrow .ar{transform:rotate(90deg)}
+    footer .three{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    [data-reveal]{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="flow">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="streak s1"></div><div class="streak s2"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- 顶部标题栏 -->
+  <header class="topbar" data-reveal>
+    <div>
+      <h1>《英雄联盟手游》7.1 版本冲刺 · 风险与进度看板</h1>
+      <div class="sub">进度 · 风险 · 舆情健康度 一屏收敛 · 支撑「早预警 · 早决策」</div>
+    </div>
+    <div class="meta">
+      <div><span class="live"></span>数据快照 · 生成于 D-7 冲刺期</div>
+      <div>数据源：<b>Notion「7.1版本风险与进度看板·数据源」</b></div>
+      <div>由 AI 从 PM 自然语言随记自动提炼为结构化字段后生成</div>
+    </div>
+  </header>
+
+  <!-- 模块1 -->
+  <section class="panel" data-reveal>
+    <div class="mod-head">
+      <span class="bar" style="background:var(--cyan);color:var(--cyan)"></span>
+      <h2 style="color:#7df0ff">模块 1 · 冲刺进度总览</h2>
+      <span class="tag">版本里程碑 · 当前位置</span>
+    </div>
+
+    <div class="m1-top">
+      <div class="phase-hero">
+        <div class="lbl">当前阶段</div>
+        <div class="name">开发冲刺<span class="badge b-red">延期风险</span></div>
+        <div class="desc">核心程序员被借调，核心模块产能下降——开发冲刺是当前的关键制约项，直接影响后续测试窗口。整体进度不取里程碑平均值（会掩盖延期风险），改以「当前阶段」如实标注。</div>
+      </div>
+      <div class="ring-wrap">
+        <svg width="112" height="112" viewBox="0 0 112 112">
+          <circle cx="56" cy="56" r="44" fill="none" stroke="rgba(120,150,230,.18)" stroke-width="10"/>
+          <circle id="ring" cx="56" cy="56" r="44" fill="none" stroke="#fb7185" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"
+                  transform="rotate(-90 56 56)" style="filter:drop-shadow(0 0 6px rgba(251,113,133,.6))"/>
+          <text id="ringNum" x="56" y="54" text-anchor="middle" fill="#fb7185" font-size="27" font-weight="700">0%</text>
+          <text x="56" y="73" text-anchor="middle" fill="#8aa3d4" font-size="11">完成度</text>
+        </svg>
+        <div class="ring-cap"><b>开发冲刺完成度</b>关键制约 · 红灯<br>归还时间表谈判中</div>
+      </div>
+      <div class="stat-row" id="m1-stats"></div>
+    </div>
+
+    <div class="axis" id="axis"></div>
+  </section>
+
+  <!-- 模块2 -->
+  <section class="panel" data-reveal>
+    <div class="mod-head">
+      <span class="bar" style="background:var(--coral);color:var(--coral)"></span>
+      <h2 style="color:#fda4af">模块 2 · 三大风险</h2>
+      <span class="tag">点击卡片 ▾ 展开详细应对</span>
+    </div>
+    <div class="grid grid-3" id="risks"></div>
+  </section>
+
+  <!-- 模块3 -->
+  <section class="panel" data-reveal>
+    <div class="mod-head">
+      <span class="bar" style="background:var(--gold);color:var(--gold)"></span>
+      <h2 style="color:#fcd34d">模块 3 · 舆情健康度</h2>
+      <span class="tag">当前值 · 基准/阈值 · 趋势</span>
+    </div>
+    <div class="grid grid-3" id="sentiment"></div>
+  </section>
+
+  <!-- 模块4 -->
+  <section class="panel" data-reveal>
+    <div class="mod-head">
+      <span class="bar" style="background:var(--purple);color:var(--purple)"></span>
+      <h2 style="color:#c4b5fd">模块 4 · AI 工作流</h2>
+      <span class="tag">加分项 · 数据怎么来 · AI 怎么被驾驭</span>
+    </div>
+
+    <h3 class="sub-h" style="color:var(--cyan)">4a · 数据流水线（多角色口头反馈 → AI 整合提炼 → 统一看板）</h3>
+    <div class="pipe-cap">本看板的数据并非来自单一某个人——AI 整合了<b>主程、QA、运营、策划、PM</b>等多个角色散落在站会、群聊、私聊里的口头反馈，统一归纳、去重、对齐成一套结构化字段后生成看板。AI 做的不只是「翻译一个人的话」，而是<b>多源信息的汇聚与综合</b>。下列两组对照展示：不同角色、不同类型的人话，都被准确提炼并汇入同一看板。</div>
+
+    <div class="roles">
+      <span class="role-chip" style="color:#22d3ee">主程</span>
+      <span class="role-chip" style="color:#a78bfa">QA</span>
+      <span class="role-chip" style="color:#fbbf24">策划</span>
+      <span class="role-chip" style="color:#fb7185">运营</span>
+      <span class="role-chip" style="color:#4ade80">PM</span>
+      <span class="role-merge">→ AI 整合多源反馈 →</span>
+      <span class="role-out">统一风险看板</span>
+    </div>
+
+    <div class="pipe-row">
+      <div class="pipe-box human">
+        <div class="ptag">人话原文 · <span style="color:#22d3ee">主程</span></div>
+        <div class="quote">「核心模块的主力被借调走了，产能掉了不少，开发冲刺大概做到六成五，明显有延期风险。」</div>
+      </div>
+      <div class="pipe-arrow"><div class="ai">AI 整合提炼</div><div class="ar">→</div></div>
+      <div class="pipe-box struct">
+        <div class="ptag">结构化结果</div>
+        <div class="kv">条目 = <b>开发冲刺</b></div>
+        <div class="kv">类别 = <b>进度里程碑</b></div>
+        <div class="kv">状态 = <b>延期风险 · 红</b></div>
+        <div class="kv">关联 = <b>受人力风险传导</b></div>
+      </div>
+    </div>
+
+    <div class="pipe-row">
+      <div class="pipe-box human">
+        <div class="ptag">人话原文 · <span style="color:#fb7185">运营</span></div>
+        <div class="quote">「玩家抱怨最集中的还是匹配机制(ELO)，骂得最凶，得立项专门归因。」</div>
+      </div>
+      <div class="pipe-arrow"><div class="ai">AI 整合提炼</div><div class="ar">→</div></div>
+      <div class="pipe-box struct">
+        <div class="ptag">结构化结果</div>
+        <div class="kv">条目 = <b>匹配舆情指数</b></div>
+        <div class="kv">类别 = <b>舆情指标</b></div>
+        <div class="kv">状态 = <b>黄 · 观察</b></div>
+        <div class="kv">对策 = <b>立项专项归因</b></div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--gborder);margin:26px 0 20px"></div>
+    <h3 class="sub-h" style="color:var(--purple)">4b · AI 高层级复核（版本制作人 / 风控负责人视角）</h3>
+    <div class="review-head">
+      <span class="ai-badge">AI 复核</span>
+      <span class="draft-note">以下为 AI 复核过程回放 · 演示用（静态页预设脚本，非实时调用 AI）</span>
+    </div>
+    <button id="replayBtn" class="replay-btn">▶ 让 AI 复核这块看板</button>
+    <div id="thinking" class="thinking"></div>
+    <div id="review"></div>
+  </section>
+
+  <!-- 页脚 -->
+  <section class="panel" data-reveal>
+    <footer>
+      <div class="three">
+        <div>
+          <h3>工具选型理由</h3>
+          以 Claude Code 生成纯静态 HTML Dashboard。风险监控与进度追踪的核心是「可量化、可视化、能快速迭代」，Dashboard 最轻量直接；<b>无后端依赖</b>，本地可跑、一键部署出链接、随版本节奏随时改；用 AI 编程工具生成，既快又便于在其基础上做高层级反查。
+        </div>
+        <div>
+          <h3>数据输入方式</h3>
+          数据维护在 Notion 表<b>「7.1版本风险与进度看板·数据源」</b>，由 Claude Code 通过 Notion 连接（MCP）读取后生成——一条真实可演示的数据链路：进度/风险/舆情以结构化字段维护，AI 直接读取、按类别分组、按阈值着色生成看板。演示版为<b>生成时快照</b>；运营中只需在 Notion 更新数据、让 AI 重新生成即可刷新。
+        </div>
+        <div>
+          <h3>预期产出</h3>
+          一块给 PM <b>晨会与版本复盘</b>直接用的面板——进度一眼看到延期点，三大风险红黄绿一目了然，舆情健康度盯住「黄色观察项」。把分散各处的进度、风险、口碑信号收敛到一屏，支撑「早预警、早决策」。
+        </div>
+      </div>
+      <div class="src-note">
+        数据链路：Notion 人话随记层「7.1版本·风险随记」（按 主程/QA/策划/运营/PM 分角色汇总口头反馈） → AI 整合提炼 → Notion 结构化层「数据源表」（11 条）→ 本看板渲染。三层各归其位：各角色写人话、AI 做多源整合（可核对）、看板给所有人看。
+      </div>
+    </footer>
+  </section>
+
+</div>
+
+<script>
+/* ===== 结构化数据：取自 Notion「7.1版本风险与进度看板·数据源」11 行（生成时快照） ===== */
+const data = {
+  milestones: [
+    {name:"需求冻结",     date:"D-21", status:"done",  pct:100, val:"完成度 100%"},
+    {name:"开发冲刺",     date:"D-7",  status:"risk",  pct:65,  val:"约 65% · 借调致产能下降", cur:true},
+    {name:"内部测试",     date:"D-3",  status:"doing", pct:40,  val:"约 40% · 按风险分级重排"},
+    {name:"字母补丁筹备", date:"版本后1–2周", status:"todo", pct:0, val:"0% · 承接延后非核心功能"},
+    {name:"版本上线",     date:"D-0",  status:"todo",  pct:0,   val:"0% · 尚未到达"}
+  ],
+  risks: [
+    {title:"人力风险 · 核心程序员借调", level:"red",
+     state:"核心模块产能下降，归还时间表谈判中",
+     base:"阈值：影响主版本交付即判红",
+     action:"降范围保核心 ＋ 每日远程答疑 ＋ 关键模块结对",
+     link:"→ 拖累进度、压缩测试窗口",
+     steps:[
+       "与对方高优先级项目谈判，锁定明确的人员归还时间表",
+       "借调前完成关键模块交接文档与代码走查，避免在制中断",
+       "借调期间每日固定时段远程答疑，保障在研模块不停摆",
+       "关键模块安排结对开发，消除单点依赖",
+       "外围扩展项移出本版本，集中产能保核心交付",
+       "升级条件：一旦影响主版本交付日，升为版本制作人决策事项"
+     ]},
+    {title:"范围风险 · 测试容量超载", level:"amber",
+     state:"测试工作量超原排期，正在按风险分级重排",
+     base:"阈值：超排期 20% 转黄",
+     action:"非核心功能移补丁期、核心体验全量测试优先",
+     link:"← 受人力缺口传导",
+     steps:[
+       "按风险等级重排测试用例，核心体验优先全量测试",
+       "非核心功能测试移至字母补丁期执行",
+       "监控测试工作量，超原排期 20% 即拉黄灯预警",
+       "与开发延期联动：测试窗口被压缩时动态调整排期",
+       "必要时引入自动化回归 / 临时测试支援补位"
+     ]},
+    {title:"需求风险 · 冻结期变更压力", level:"amber",
+     state:"社区高呼声功能提案，已走 48h 变更评估",
+     base:"阈值：新增提案占用产能即触发评估",
+     action:"进需求池、下版本优先评审、PM 帮补数据",
+     link:"扩范围会三处失火",
+     steps:[
+       "社区高呼声提案统一进入需求池，不在冻结期插入",
+       "走 48 小时变更评估，量化对人力 / 测试产能的占用",
+       "下个版本优先评审，PM 协助策划补强数据论证",
+       "评估口径：任何新增提案占用现有产能即触发评估、需制作人签字",
+       "守住冻结线：现阶段人力紧 + 测试紧，扩范围 = 三处同时失火"
+     ]}
+  ],
+  sentiment: [
+    {name:"匹配舆情指数", level:"amber", value:"重点观察", trend:"flat",
+     base:"黄线 · 重点观察项", note:"口碑结构中最集中的痛点 · 立项专项归因（区分真实机制问题与社区话术惯性）", link:"引自认知地图块4"},
+    {name:"一星占比", level:"amber", value:"约 15.5%", trend:"flat",
+     base:"基准 15.5% · 破 18% 转红", note:"较 2023 开服上涨 · 持续监控趋势", link:"纵向对比 2023 开服"},
+    {name:"监管/举报判定透明度", level:"amber", value:"待提升", trend:"flat",
+     base:"第二观察项", note:"玩家觉得违规举报处理不够透明 · 提升处罚反馈可见度", link:""}
+  ],
+  review: [
+    {q:"指标完整性：是否覆盖了一个版本冲刺真正的关键风险？有无遗漏？",
+     a:"已覆盖人力 / 范围 / 需求三类工程风险 ＋ 进度 ＋ 舆情，构成版本冲刺主干。<span class='flag'>潜在遗漏</span>：美术 / 特效产能、商业化线（内购·活动）节点、服务器技术稳定性、合规审批。建议下一版增设「美术产能」「商业线节点」两个观察位。"},
+    {q:"阈值合理性：一星 15.5% 设基准、匹配定黄，依据是否充分？",
+     a:"一星基准取自 2023 开服历史<b>纵比</b>，属相对基准而非绝对健康线；破 18% 转红为经验阈值，建议<span class='flag'>补一条行业横比佐证</span>。匹配定黄因尚未完成归因（真问题 vs 话术），分级合理；归因结论出来前不宜升红。"},
+    {q:"风险传导：人力→进度→测试容量这条链，看板有无显式呈现？",
+     a:"已显式：开发冲刺「受人力风险传导」、内部测试「受范围风险传导」、范围风险「受人力缺口传导」——完整链路 <b>人力缺口 → 范围(测试容量) → 内部测试进度</b> 在关联字段可追溯，未被孤立看待。建议在模块2用箭头视觉进一步强化。"},
+    {q:"决策有效性：能否真的支撑一次晨会决策？哪些是噪声？",
+     a:"可支撑：一眼定位「卡在开发冲刺 · 延期风险」＋三风险红黄＋舆情黄色观察项。<span class='flag'>可精简</span>：舆情的「趋势 / 对策」在晨会属次要信息，可折叠；重点保留「红 / 黄阈值是否被突破」。"},
+    {q:"自我验证：有无「看起来合理但经不起追问」的地方？",
+     a:"两处已主动标注口径：① 整体进度<b>不用单一百分比</b>（避免 41% 平均掩盖延期风险），改用「当前阶段」指示；② 「一星 15.5%」为约数、来源为商店评分抓取，<span class='flag'>需注明采样口径与时间窗</span>方可经得起追问。"}
+  ]
+};
+
+const STATUS = {
+  done:{c:"#4ade80", t:"已完成", ch:"✓"},
+  doing:{c:"#22d3ee", t:"进行中", ch:"•"},
+  risk:{c:"#fb7185", t:"延期风险", ch:"!"},
+  todo:{c:"#8aa3d4", t:"未开始", ch:"·"}
+};
+const LVL = {red:"#fb7185", amber:"#fbbf24", green:"#4ade80"};
+const GLOW = {red:"rgba(251,113,133,.4)", amber:"rgba(251,191,36,.32)", green:"rgba(74,222,128,.3)"};
+const LVLNAME = {red:"红·高风险", amber:"黄·观察", green:"绿·正常"};
+const TREND = {flat:{s:"→",c:"t-flat",t:"观察"}, down:{s:"↘",c:"t-down",t:"恶化"}, up:{s:"↗",c:"t-up",t:"改善"}};
+
+/* 星空 */
+(function(){
+  const sky=document.getElementById('stars');
+  let html='';
+  for(let i=0;i<130;i++){
+    const sz=(Math.random()*2+0.6).toFixed(1);
+    html+=`<span class="star" style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;width:${sz}px;height:${sz}px;animation-delay:${(Math.random()*4).toFixed(2)}s"></span>`;
+  }
+  sky.innerHTML=html;
+})();
+
+/* 模块1 统计 */
+const cnt = {done:0,doing:0,risk:0,todo:0};
+data.milestones.forEach(m=>cnt[m.status]++);
+const statDefs=[['已完成',cnt.done,'#4ade80'],['进行中',cnt.doing+cnt.risk,'#22d3ee'],['未开始',cnt.todo,'#8aa3d4']];
+document.getElementById('m1-stats').innerHTML = statDefs.map(([t,n,c])=>
+  `<div class="stat"><div class="n" data-to="${n}" style="color:${c}">0</div><div class="t">${t}（共 ${data.milestones.length}）</div></div>`).join('');
+
+/* 里程碑轴 */
+document.getElementById('axis').innerHTML = data.milestones.map(m=>{
+  const s=STATUS[m.status];
+  return `<div class="node ${m.cur?'cur':''}" style="--nc:${s.c}">
+    ${m.cur?'<div class="cur-tip">▼ 当前</div>':'<div class="cur-tip" style="visibility:hidden">·</div>'}
+    <div class="dot">${s.ch}</div>
+    <div class="nm">${m.name}</div>
+    <div class="dt">${m.date}</div>
+    <div class="pc" style="color:${s.c}">${m.status==='todo'?s.t:m.pct+'%'}</div>
+  </div>`;
+}).join('');
+
+/* 模块2 风险卡（可展开） */
+document.getElementById('risks').innerHTML = data.risks.map((r,i)=>`
+  <div class="card risk-card" style="--glow:${GLOW[r.level]}" data-i="${i}">
+    <div class="topstrip" style="background:${LVL[r.level]};color:${LVL[r.level]}"></div>
+    <div class="c-head">
+      <div class="c-title">${r.title}</div>
+      <span class="badge b-${r.level}" style="white-space:nowrap"><span class="lvl-dot" style="background:${LVL[r.level]};color:${LVL[r.level]}"></span>${LVLNAME[r.level]}</span>
+    </div>
+    <div class="risk-state">${r.state}</div>
+    <div class="risk-meta">
+      <div class="field secondary"><span class="k">基准 / 阈值</span><span class="v">${r.base}</span></div>
+      <div class="field secondary"><span class="k">应对动作</span><span class="v">${r.action}</span></div>
+      <div class="link-line">关联　${r.link}</div>
+    </div>
+    <div class="expand-toggle">展开详细应对<span class="chev">▾</span></div>
+    <div class="detail">
+      <div class="dt-head">详细应对步骤</div>
+      <ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    </div>
+  </div>`).join('');
+
+/* 点击展开（点卡片任意处或按钮均可，避免误触链接） */
+document.querySelectorAll('.risk-card').forEach(card=>{
+  card.addEventListener('click',()=>card.classList.toggle('open'));
+});
+
+/* 模块3 舆情卡 */
+document.getElementById('sentiment').innerHTML = data.sentiment.map(s=>{
+  const tr=TREND[s.trend];
+  return `<div class="card s-card" style="--glow:${GLOW[s.level]}">
+    <div class="topstrip" style="background:${LVL[s.level]};color:${LVL[s.level]}"></div>
+    <div class="c-head">
+      <div class="c-title">${s.name}</div>
+      <span class="badge b-${s.level}">${LVLNAME[s.level]}</span>
+    </div>
+    <div class="big" style="color:${LVL[s.level]}">${s.value}<span class="trend ${tr.c}">${tr.s} ${tr.t}</span></div>
+    <div class="base">基准：${s.base}</div>
+    <div class="field secondary"><span class="v">${s.note}</span></div>
+    ${s.link?`<div class="link-line">关联　${s.link}</div>`:''}
+  </div>`;
+}).join('');
+
+/* 模块4b · 结论（默认隐藏，回放结束后展开） */
+document.getElementById('review').innerHTML = data.review.map((r,i)=>`
+  <div class="qa">
+    <div class="q"><span class="qn">反查 ${i+1}</span>${r.q}</div>
+    <div class="a">${r.a}</div>
+  </div>`).join('');
+
+/* 模块4b · AI 复核过程回放（预设脚本，非实时 AI） */
+const THINK=[
+  "①指标完整性 —— 核对：进度 ＋ 三风险 ＋ 舆情，是否覆盖版本冲刺的关键面…",
+  "②阈值合理性 —— 检查：一星 15.5% 基准与匹配「黄」分级，依据是否充分…",
+  "③风险传导 —— 追踪：「人力缺口 → 范围 → 进度」传导链，看板是否显式可见…",
+  "④决策有效性 —— 评估：这一屏能否支撑一次晨会决策、哪些信息是噪声…",
+  "⑤自我验证 —— 反问：有没有看似合理、却经不起追问的口径…"
+];
+(function(){
+  const btn=document.getElementById('replayBtn');
+  const think=document.getElementById('thinking');
+  const reviewBox=document.getElementById('review');
+  const reduceM=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  btn.addEventListener('click',()=>{
+    // 重置（支持重播）
+    btn.disabled=true; btn.textContent='AI 复核回放中…';
+    reviewBox.classList.remove('show');
+    reviewBox.querySelectorAll('.qa').forEach(q=>q.classList.remove('in'));
+    think.innerHTML=THINK.map(t=>`<div class="think-line"><span class="ic">▸</span><span>${t}</span></div>`).join('');
+    const lines=think.querySelectorAll('.think-line');
+    const step=reduceM?60:780;
+    lines.forEach((l,i)=>setTimeout(()=>l.classList.add('in'), step*i+200));
+    const afterThink=step*lines.length+300;
+    setTimeout(()=>{
+      const done=document.createElement('div');
+      done.className='think-line done-line in';
+      done.innerHTML='<span class="ic" style="color:#86efac">✓</span><span>复核完成 · 展开 5 条反查结论（供 PM 核定后定稿）</span>';
+      think.appendChild(done);
+    }, afterThink);
+    setTimeout(()=>{
+      reviewBox.classList.add('show');
+      reviewBox.querySelectorAll('.qa').forEach((q,i)=>setTimeout(()=>q.classList.add('in'), 140*i));
+      btn.textContent='↻ 重播 AI 复核';
+      btn.disabled=false;
+    }, afterThink+500);
+  });
+})();
+
+/* ===== 加载动效编排 ===== */
+const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function countUp(el,to,dur,suffix){
+  if(reduce){el.textContent=to+(suffix||'');return;}
+  const start=performance.now();
+  function tick(now){
+    const p=Math.min((now-start)/dur,1);
+    const e=1-Math.pow(1-p,3); // easeOutCubic
+    el.textContent=Math.round(e*to)+(suffix||'');
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+window.addEventListener('load',()=>{
+  // 面板依次淡入
+  const panels=document.querySelectorAll('[data-reveal]');
+  panels.forEach((p,i)=>setTimeout(()=>p.classList.add('in'), reduce?0:120*i));
+
+  // 统计数字滚动
+  setTimeout(()=>document.querySelectorAll('.stat .n').forEach(el=>countUp(el,+el.dataset.to,900)),500);
+
+  // 进度环 + 数字滚动到 65%
+  setTimeout(()=>{
+    const ring=document.getElementById('ring'), num=document.getElementById('ringNum');
+    const circ=276.5, target=65;
+    if(reduce){ring.style.strokeDashoffset=circ*(1-target/100);num.textContent='65%';}
+    else{
+      ring.style.transition='stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)';
+      ring.style.strokeDashoffset=circ*(1-target/100);
+      countUp(num,target,1300,'%');
+    }
+  },700);
+
+  // 时间轴：填充线 + 节点依次点亮
+  setTimeout(()=>document.getElementById('axis').classList.add('fill'),600);
+  const nodes=document.querySelectorAll('.node');
+  nodes.forEach((n,i)=>setTimeout(()=>n.classList.add('lit'), (reduce?0:700)+ (reduce?0:170*i)));
+});
+</script>
+</body>
+</html>
