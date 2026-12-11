@@ -43,10 +43,10 @@ body,
   background: var(--kraft) var(--paper-kraft) center / cover no-repeat;
 }
 
-:where(.hero-sheet, .section-cards, .project-case-section, .section-skills) {
+:where(.hero-sheet, .section-cards, .project-case-section, .section-portrait, .section-skills, .archive-work-index) {
   isolation: isolate;
 }
-:where(.hero-sheet, .section-cards, .project-case-section, .section-skills)::before {
+:where(.hero-sheet, .section-cards, .project-case-section, .section-portrait, .section-skills, .archive-work-index)::before {
   content: '';
   position: absolute;
   inset: var(--paper-inset);
@@ -54,14 +54,14 @@ body,
   pointer-events: none;
   box-shadow: 0 1px 3px rgba(42, 25, 12, .12);
 }
-:where(.hero-sheet, .section-cards, .project-case-section, .section-skills)::before,
+:where(.hero-sheet, .section-cards, .project-case-section, .section-portrait, .section-skills, .archive-work-index)::before,
 .mounted-white-paper,
 .positioning-clean-board {
   background: var(--exam-paper) var(--paper-white) center top / var(--paper-width) auto repeat-y;
 }
 .hero-sheet::before { inset-block-start: calc(var(--nav-h) + var(--paper-inset)); }
 
-:where(.section-cards, .project-case-section, .section-skills) .sec-inner,
+:where(.section-cards, .project-case-section, .section-portrait, .section-skills, .archive-work-index) .sec-inner,
 .hero-sheet .hero-inner,
 .kraft-backcover-section .kbs-inner {
   width: min(1240px, calc(100% - 2 * (var(--paper-inset) + var(--paper-content-gap))));
@@ -435,7 +435,7 @@ html[lang="en"] .mwp-zh-title h2 {
 }
 @font-face {
   font-family: 'Cynthia Chapter Imprint';
-  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2') format('woff2');
+  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=23') format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -546,7 +546,7 @@ html[lang="en"] .mwp-zh-title h2 {
 }
 .el-hero-cover .opening-ink { position: absolute; top: 13px; right: 13px; width: clamp(27px,3.6vw,55px); }
 .el-hero-cover .el-mega-title {
-  font: 600 clamp(3.3rem, 7.4vw, 6.3rem)/1.08 var(--font-print);
+  font: 400 clamp(3.3rem, 7.4vw, 6.3rem)/1.08 var(--font-cover-print);
   letter-spacing: .055em;
 }
 .el-hero-cover .el-portfolio-title { font-size: clamp(1.45rem, 3vw, 2.55rem); letter-spacing: .08em; }
@@ -561,7 +561,7 @@ html[lang="en"] .mwp-zh-title h2 {
 .hero-ink { position: absolute; right: .8rem; top: 0; width: clamp(37px,5vw,64px); }
 .exam-index-head { position: relative; }
 .index-ink { position: absolute; top: 0; right: .5rem; }
-.eih-kicker, .meg-file, .case-marker-sub { font-family: var(--font-label); }
+.eih-kicker, .meg-file { font-family: var(--font-label); }
 .clean-serif-fill { font-family: var(--font-caption); }
 .oval-year-pill, .meg-rule > span:first-child, .exam-score-table th {
   font-family: var(--font-figures);
@@ -648,28 +648,6 @@ html[lang="en"] .mwp-zh-title h2 {
   transform: translateX(-50%);
 }
 
-.dossier-case-marker {
-  position: relative;
-  min-height: clamp(300px, 49vw, 680px);
-  display: grid;
-  align-items: center;
-  background: var(--kraft) var(--paper-kraft) center / cover;
-}
-.case-marker-inner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 34px 8% 80px;
-  gap: clamp(14px,3.5vw,52px);
-}
-.case-marker-inner p,
-.case-marker-inner h2 { font: 400 clamp(1rem, 2.3vw, 2.65rem)/1.23 var(--font-cover-print); }
-.case-marker-inner h2 { font-size: clamp(1.6rem, 4.3vw, 4.45rem); }
-.case-marker-inner .black-oval-arrow { width: clamp(35px,7vw,100px); height: auto; aspect-ratio: 1.7; font-size: clamp(1.1rem,3.5vw,3.9rem); line-height: 1; }
-.case-marker-sub { font-size: clamp(.62rem,1.45vw,1.33rem); }
-.case-marker-ink { align-self: flex-start; transform: rotate(2deg); }
-.case-marker-sticker { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%) rotate(-1.5deg); }
-
 .section-ability {
   padding: var(--paper-inset);
   background: var(--kraft) var(--paper-kraft) center / var(--paper-width) auto;
@@ -722,7 +700,6 @@ html[lang="en"] .mwp-zh-title h2 {
   .section-ability .reading-sticker { position: relative; top: auto; left: auto; margin: 5px auto 0 0; }
   .pcs-title-wrap .project-ink { position: static; margin: 7px auto 0; }
   .toolkit-ink { top: 52px; width: 24px; }
-  .case-marker-inner { flex-wrap: wrap; }
 }
 @media (max-width: 420px) {
   .el-hero-cover { width: 100%; padding: 17px; }
@@ -733,4 +710,123 @@ html[lang="en"] .mwp-zh-title h2 {
   .hero-ink { width: 32px; }
   .chapter-title { margin-right: 21px; max-width: calc(100% - 72px); }
   .chapter-ink { left: calc(100% + 2px); top: -32%; }
+}
+
+.section-cards {
+  min-height: max(580px, calc(100svh - var(--nav-h)));
+  display: grid;
+  align-content: center;
+  padding-block: calc(var(--paper-inset) + 42px);
+}
+.section-cards .exam-index-head { margin-inline: auto; }
+.section-cards .index-ink { width: clamp(32px,4vw,56px); }
+.section-cards .reading-sticker { margin-top: clamp(18px,4vw,50px); }
+.archive-work-index {
+  position: relative;
+  padding-block: calc(var(--paper-inset) + var(--paper-content-gap));
+  background: var(--kraft) var(--paper-kraft) center / var(--paper-width) auto;
+}
+.section-portrait {
+  min-height: max(580px, calc(100svh - var(--nav-h)));
+  display: grid;
+  align-content: center;
+}
+.identity-layout {
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: minmax(165px, .76fr) minmax(0, 1.25fr);
+  gap: clamp(36px, 6vw, 94px);
+  align-items: center;
+}
+.identity-file {
+  min-height: 360px;
+  aspect-ratio: .82;
+  position: relative;
+  display: block;
+  text-align: left;
+  color: #171613;
+  overflow: hidden;
+  background:
+    linear-gradient(164deg, rgba(255,255,255,.35) 9%, transparent 9.4% 58%, rgba(255,255,255,.35) 59% 62%, transparent 62%),
+    linear-gradient(125deg,#d1d0cc,#ece9e6 58%,#a2a19d);
+  box-shadow: 4px 7px 12px rgba(31,25,20,.19);
+  border: 1px solid rgba(32,28,24,.37);
+  border-radius: 8px;
+  transform: rotate(-1deg);
+}
+.identity-file:hover,
+.identity-file:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.if-name {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  writing-mode: vertical-rl;
+  font: 400 clamp(2.1rem,4.3vw,4.1rem)/.86 var(--font-sans);
+  letter-spacing: -.055em;
+}
+.if-name b { font-weight: 500; }
+.if-edition {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font: 400 .61rem/1.05 var(--font-label);
+}
+.if-art {
+  position: absolute;
+  inset: 23% 8% 19% 22%;
+  background: linear-gradient(114deg,#302b25,#0e0d0b 65%,#4a453e);
+  clip-path: polygon(59% 3%,72% 5%,85% 16%,87% 33%,82% 40%,85% 48%,79% 52%,77% 68%,84% 77%,95% 93%,95% 100%,13% 100%,23% 84%,38% 77%,46% 64%,44% 54%,31% 51%,32% 46%,25% 41%,33% 32%,33% 23%,39% 12%,47% 7%);
+}
+.if-red-stamp {
+  position: absolute;
+  right: 15px;
+  bottom: 25%;
+  padding: 4px 5px;
+  background: var(--seal-red);
+  color: var(--sheet-cream);
+  transform: rotate(4deg);
+  font: 400 .58rem/1.08 var(--font-label);
+}
+.if-code {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 11%;
+  height: 15px;
+  background: repeating-linear-gradient(90deg,#161510 0 1px,transparent 1px 3px,#161510 3px 4px,transparent 4px 7px,#161510 7px 10px,transparent 10px 12px);
+}
+.if-cta {
+  position: absolute;
+  bottom: 5%;
+  left: 8%;
+  right: 6%;
+  font: 600 .66rem/1.1 var(--font-print);
+}
+.identity-copy h2,
+.identity-copy .pcb-thirds p {
+  color: var(--ink);
+  font: 400 clamp(1.45rem,3.35vw,3.35rem)/1.27 var(--font-print);
+  letter-spacing: .015em;
+}
+.identity-copy h2 { margin-bottom: 8px; }
+.identity-detail { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.identity-detail .archive-ink-icon { width: clamp(40px,5vw,66px); }
+.identity-detail .red-square-pass-stamp { margin: 0; }
+@media (max-width: 640px) {
+  .section-cards { min-height: calc(100svh - var(--nav-h)); }
+  .section-portrait { padding-block: calc(var(--paper-inset) + 20px); }
+  .identity-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .identity-file { min-height: 0; width: min(220px,100%); margin: 0 auto; }
+}
+:is(.el-mega-title, .el-portfolio-title, .ht-en, .ht-zh, .hke-title),
+html:lang(zh) :is(.eih-title,
+  .mwp-zh-title h2, .esh-title-row h2, .eps-sol-title, .pcs-title-wrap h2,
+  .pcb-left h3, .identity-copy h2, .ppb-title) {
+  font-family: var(--font-cover-print);
+  font-weight: 400;
+}
+
+html[lang="en"] .el-mega-title {
+  font-family: var(--font-cover-print);
+  font-weight: 400;
 }

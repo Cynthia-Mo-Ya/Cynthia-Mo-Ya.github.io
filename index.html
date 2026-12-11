@@ -11,8 +11,9 @@
       if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
     });
   </script>
+  <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=23" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/archive.css?v=19">
-  <link rel="stylesheet" href="/css/archive-paper.css?v=21">
+  <link rel="stylesheet" href="/css/archive-paper.css?v=23">
 </head>
 <body>
 
@@ -235,8 +236,6 @@
           <p class="eih-hint" data-ui="cardsSubHint">点按题号可直达对应章节 · 点按封面卡可翻卡速览，继续向下滚动即可通读全部 10 项档案</p>
         </div>
 
-        <!-- 10 Matted Calm Archival Cover Cards Wall (5 × 2) -->
-        <div class="archival-cards-grid reveal-up" id="cardsGrid"></div>
         <div class="archive-sticker reading-sticker" aria-hidden="true">
             <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
             <div class="ast-print"><b>CYNTHIA MO</b><span>DESIGN INDEX</span></div>
@@ -310,7 +309,14 @@
         <div class="kraft-curl-flap" data-peel-flap aria-hidden="true"></div>
       </div>
 
-      <div class="chapter-sticky-body" id="chapterGameContainer"></div>
+      <div class="chapter-sticky-body">
+        <div class="archive-work-index">
+          <div class="sec-inner">
+            <div class="archival-cards-grid" id="cardsGrid"></div>
+          </div>
+        </div>
+        <div id="chapterGameContainer"></div>
+      </div>
       <div class="chapter-flip-spacer" data-flip-spacer aria-hidden="true"></div>
     </div>
 
@@ -335,23 +341,6 @@
       </div>
 
       <div class="chapter-sticky-body">
-        <div class="dossier-case-marker">
-          <div class="case-marker-inner">
-            <div>
-              <p data-ui-html="peel2Title">项目统筹<br><span>与赛事</span></p>
-              <span class="case-marker-sub" data-ui-html="peel2Sub">Production &amp; Events <span>02</span></span>
-            </div>
-            <span class="black-oval-arrow" aria-hidden="true">➜</span>
-            <h2 data-ui="caseShowcase">案例展示</h2>
-            <img class="archive-ink-icon case-marker-ink" src="/art/marks/gantt.webp" alt="" aria-hidden="true" width="96" height="96">
-          </div>
-          <div class="archive-sticker case-marker-sticker" aria-hidden="true">
-            <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
-            <div class="ast-print"><b>CYNTHIA MO</b><span>CASE FILES 06–09</span></div>
-            <span class="ast-seal">A</span>
-            <div class="ast-edge">PERSONAL PORTFOLIO</div>
-          </div>
-        </div>
         <div id="chapterPmContainer"></div>
       </div>
       <div class="chapter-flip-spacer" data-flip-spacer aria-hidden="true"></div>
@@ -408,15 +397,6 @@
             <span class="pcb-kicker" data-ui="posKicker">个人能力定位</span>
             <p class="ability-note" data-ui-html="peel4Sub">Personal<br>Ability positioning</p>
             <h3 data-ui="posRoleMain">游戏策划与设计</h3>
-            <div class="pcb-thirds">
-              <p data-ui="posThird1">三分之一个系统与关卡</p>
-              <p data-ui="posThird2">三分之一个叙事与视觉</p>
-              <p data-ui="posThird3">三分之一个统筹与落地</p>
-            </div>
-            <div class="red-square-pass-stamp" aria-hidden="true">
-              <b data-ui="posStamp">核验通过</b>
-              <small data-ui="posStampSub">VERIFIED</small>
-            </div>
           </div>
 
           <div class="ability-detail">
@@ -430,6 +410,33 @@
             <div class="ast-print"><b>CYNTHIA MO</b><span>PERSONAL POSITIONING</span></div>
             <span class="ast-seal">A</span>
             <div class="ast-edge">PERSONAL PORTFOLIO</div>
+          </div>
+        </section>
+        <section class="exam-section section-portrait" id="profile">
+          <div class="sec-inner identity-layout">
+            <button class="identity-file" type="button" data-open-dossier aria-label="打开综合简历">
+              <span class="if-name" aria-hidden="true">CYNTHIA <b>MO</b></span>
+              <span class="if-edition" aria-hidden="true">PERSONAL<br>DESIGN FILE</span>
+              <span class="if-art" aria-hidden="true"></span>
+              <span class="if-red-stamp" aria-hidden="true">2026<br>PORTFOLIO</span>
+              <span class="if-code" aria-hidden="true"></span>
+              <span class="if-cta" data-ui="contactPreviewDossier">抽出简历档案袋预览</span>
+            </button>
+            <div class="identity-copy">
+              <h2 data-ui="posRoleMain">游戏策划与设计</h2>
+              <div class="pcb-thirds">
+                <p data-ui="posThird1">三分之一个系统与关卡</p>
+                <p data-ui="posThird2">三分之一个叙事与视觉</p>
+                <p data-ui="posThird3">三分之一个统筹与落地</p>
+              </div>
+              <div class="identity-detail">
+                <img class="archive-ink-icon" src="/art/marks/ability.webp" alt="" aria-hidden="true" width="96" height="96">
+                <div class="red-square-pass-stamp" aria-hidden="true">
+                  <b data-ui="posStamp">核验通过</b>
+                  <small data-ui="posStampSub">VERIFIED</small>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
         <section class="exam-section section-skills" id="skills">
@@ -615,7 +622,7 @@
 
   <script src="/js/vendor/gsap.min.js"></script>
   <script src="/js/vendor/ScrollTrigger.min.js"></script>
-  <script src="/js/data.js?v=21"></script>
-  <script src="/js/archive.js?v=21"></script>
+  <script src="/js/data.js?v=23"></script>
+  <script src="/js/archive.js?v=23"></script>
 </body>
 </html>

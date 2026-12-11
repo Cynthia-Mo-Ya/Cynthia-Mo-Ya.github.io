@@ -757,7 +757,7 @@
     const id = (rawId || '').replace(/^#/, '');
     if (!id) return false;
     if (id === 'top') {
-      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'instant' });
       return true;
     }
     const el = document.getElementById(id);
@@ -771,10 +771,10 @@
       const stageDocTop = stage.getBoundingClientRect().top + window.scrollY;
       const offsetInBody = body ? (el.getBoundingClientRect().top - body.getBoundingClientRect().top) : 0;
       const targetY = Math.max(0, stageDocTop - navH + runway + offsetInBody);
-      window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
+      window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'instant' });
     } else {
       const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - navH);
-      window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
+      window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'instant' });
     }
     return true;
   }
