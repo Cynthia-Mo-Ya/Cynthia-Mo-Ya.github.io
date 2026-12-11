@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>莫心雅个人作品集 · CYNTHIA MO · 游戏策划（系统·关卡·叙事） × 项目统筹 × 视觉表达</title>
   <meta name="description" content="莫心雅（Cynthia Mo）个人作品集 — 腾讯 IEG 光子工作室群 BST 创想中心实习在岗，湖北大学数字媒体艺术专业第一（1/120），腾讯光子光核共创营一期结业总分第一。代表作《金陵残梦》《长夜守望者》《狸的旅行日记》《闹鬼农场》《玛卡薇》等。">
-  <link rel="stylesheet" href="/css/archive.css?v=17">
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    addEventListener('pageshow', () => {
+      if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+  </script>
+  <link rel="stylesheet" href="/css/archive.css?v=19">
+  <link rel="stylesheet" href="/css/archive-paper.css?v=19">
 </head>
 <body>
 
@@ -14,10 +21,8 @@
 
   <!-- ══════════ PERSISTENT LEFT EXAMINATION BINDING GUTTER (装订线) ══════════ -->
   <aside class="exam-binding-gutter" aria-hidden="true">
-    <div class="ebg-chars">
-      <span>线</span><i></i><span>订</span><i></i><span>装</span><i></i><span>线</span><i></i><span>订</span><i></i><span>装</span>
-    </div>
-    <div class="ebg-warn" data-ui="gutterWarn">注意：装订线外，勿写答案；密封设计档案，请向下滚动翻阅</div>
+    <div class="binding-marks"><span>线</span><span>订</span><span>装</span><span>线</span><span>订</span><span>装</span></div>
+    <div class="ebg-warn" data-ui="gutterWarn">注意：装订线外，勿写答案；</div>
   </aside>
 
   <!-- ══════════ OPENING SEALED KRAFT COVER (Rolls Upward from Bottom Like Real Paper on Ready or Click) ══════════ -->
@@ -25,13 +30,13 @@
     <div class="kraft-curl-shadow" id="loaderCurlShadow" aria-hidden="true"></div>
     <div class="el-sheet-surface kraft-surface" id="loaderSheetSurface">
       <div class="el-gutter" aria-hidden="true">
-        <span>线</span><span>订</span><span>装</span>
-        <em>注意：装订线撕毁无效</em>
+        <div class="binding-marks"><span>线</span><span>订</span><span>装</span><span>线</span><span>订</span><span>装</span></div>
+        <div class="el-binding-warn" data-ui="coverGutterWarn">注意：装订线撕毁无效；</div>
       </div>
 
       <div class="el-hero-cover">
-        <h1 class="el-mega-title" data-ui="coverBigTitle">莫心雅个人作品集</h1>
-        <p class="el-mega-sub" data-ui="coverSubEn">CYNTHIA MO · GAME DESIGN &amp; PRODUCTION PORTFOLIO</p>
+        <h1 class="el-mega-title" data-ui="coverBigTitle">莫心雅</h1>
+        <p class="el-portfolio-title" data-ui="coverPortfolioTitle">个人作品集</p>
 
         <div class="el-divider-rule" aria-hidden="true"></div>
 
@@ -100,8 +105,12 @@
       </button>
       <button class="sn-util-btn sn-resume-btn" type="button" data-open-dossier>综合简历 ↗</button>
       <button class="sn-burger" id="snBurger" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+      <button class="vbw-btn" id="btnVinylBgm" type="button" aria-label="背景音乐" aria-pressed="false">
+        <span class="vbw-disc" aria-hidden="true"><span class="vbw-center-label"></span></span>
+      </button>
     </div>
   </nav>
+  <audio id="bgmAudio" src="/assets/audio/sunflower.m4a" loop preload="none"></audio>
 
   <!-- ══════════ HERO SECTION (Left Intro + Right Kraft Resume Envelope + Bottom Marquee) ══════════ -->
   <header class="hero-sheet" id="top">
@@ -193,24 +202,29 @@
 
         <!-- Part A: Kraft-Backed Exam Answer Sheet (Tencent IEG Internship #1, University & Camp ONLY) -->
         <div class="kraft-mounted-board reveal-up">
-          <div class="vhs-spec-sticker vhs-top-right" aria-hidden="true">
-            <div class="vss-top"><b>TENCENT · CV</b><span>FILE 2026</span></div>
+          <div class="vhs-spec-sticker work-file-label" aria-hidden="true">
+            <div class="vss-top"><b>CURRICULUM VITAE</b><span>2026</span></div>
             <div class="vss-body">
-              <div>CYNTHIA MO<br>TENCENT IEG INTERN<br>HUBEI UNIV. 1/120</div>
+              <div>CYNTHIA MO<br>PERSONAL DESIGN FILE</div>
               <em class="vss-tri">A</em>
             </div>
           </div>
 
           <div class="mounted-white-paper">
             <div class="mwp-header">
-              <div class="mwp-zh-title">
-                <span class="mwp-kicker" data-ui="originKicker">FILE SECTION 00 // TENCENT INTERNSHIP &amp; EDUCATION</span>
-                <h2 data-ui="originTitle">工作实习与教育履历</h2>
-              </div>
-              <div class="mwp-arrow" aria-hidden="true">───────›</div>
+              <div class="mwp-zh-title"><h2 data-ui-html="originTitle">工作<br>经历</h2></div>
               <div class="mwp-en-giant">
-                <div class="meg-big">WORK &amp; ORIGIN</div>
-                <div class="meg-timeline" data-ui="originTimeline">2025 → 2026.10 → PRESENT · TENCENT IEG LIGHTSPEED BST · HUBEI UNIV. 1/120</div>
+                <div class="meg-big">WORK EXPERIENCE</div>
+                <div class="meg-detail">
+                  <span class="mwp-arrow" aria-hidden="true">⟶</span>
+                  <div class="meg-copy">
+                    <div class="meg-rule">
+                      <span>2025 — 2026</span>
+                      <span class="meg-file">CYNTHIA MO</span>
+                    </div>
+                    <div class="meg-timeline" data-ui="originTimeline">实习与教育经历</div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -224,7 +238,7 @@
         <!-- Part B: Clean Typographic Positioning Board (Zero Portrait / Silhouette Photo!) -->
         <div class="positioning-clean-board reveal-up">
           <div class="pcb-left">
-            <span class="esh-kicker" data-ui="posKicker">DESIGNER POSITIONING // 核心能力结构</span>
+            <span class="pcb-kicker" data-ui="posKicker">个人能力定位</span>
             <h3 data-ui="posRoleMain">游戏策划与设计</h3>
             <div class="pcb-thirds">
               <p data-ui="posThird1">三分之一个系统与关卡</p>
@@ -248,7 +262,7 @@
       <div class="sec-inner">
 
         <div class="exam-index-head reveal-up">
-          <span class="esh-kicker" data-ui="cardsKicker">EXAMINATION INDEX // 卷面作品总目表</span>
+          <p class="eih-kicker" data-ui="cardsKicker">DESIGN INDEX</p>
           <h2 class="eih-title" data-ui="cardsTitle">个人设计档案总目</h2>
 
           <div class="eih-student-bar">
@@ -510,22 +524,6 @@
 
   </main>
 
-  <!-- ══════════ CORNER MINI VINYL RECORD BGM PLAYER (Spider-Verse "Sunflower") ══════════ -->
-  <div class="vinyl-bgm-widget" id="vinylBgmWidget">
-    <audio id="bgmAudio" src="/assets/audio/sunflower.m4a" loop preload="none"></audio>
-    <button class="vbw-btn" id="btnVinylBgm" type="button" aria-label="Play or pause Sunflower BGM" title="点击播放 / 暂停 BGM《Sunflower》">
-      <span class="vbw-disc" aria-hidden="true">
-        <i class="vbw-grooves"></i>
-        <em class="vbw-center-label"></em>
-      </span>
-      <span class="vbw-arm" aria-hidden="true"></span>
-      <span class="vbw-info">
-        <b id="vbwLabel" data-ui="bgmIdle">BGM · Sunflower</b>
-        <small>Spider-Verse OST</small>
-      </span>
-    </button>
-  </div>
-
   <!-- ══════════ KRAFT ENVELOPE SLIDE-OUT SINGLE COMPREHENSIVE RESUME MODAL ══════════
        Animation: Blurred backdrop -> Kraft Envelope shifts left while Resume slides out right ->
        Resume centers & fits 100% on screen (no vertical scrolling needed!) while Left Kraft Envelope fades away -->
@@ -579,7 +577,7 @@
 
   <script src="/js/vendor/gsap.min.js"></script>
   <script src="/js/vendor/ScrollTrigger.min.js"></script>
-  <script src="/js/data.js?v=17"></script>
-  <script src="/js/archive.js?v=17"></script>
+  <script src="/js/data.js?v=19"></script>
+  <script src="/js/archive.js?v=19"></script>
 </body>
 </html>

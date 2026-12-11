@@ -30,19 +30,18 @@
   }
 
   /* ── 1. AUDIO: CLEAN VINYL BGM PLAYER ("SUNFLOWER" — SPIDER-VERSE OST) ── */
-  const vinylBgmWidget = document.getElementById('vinylBgmWidget');
   const btnVinylBgm = document.getElementById('btnVinylBgm');
   const bgmAudio = document.getElementById('bgmAudio');
-  const vbwLabel = document.getElementById('vbwLabel');
 
   function playTypeClick() {}
   function playPaperFlip() {}
 
   function syncVinylUi() {
     const playing = Boolean(bgmAudio && !bgmAudio.paused && !bgmAudio.ended);
-    if (vinylBgmWidget) vinylBgmWidget.classList.toggle('playing', playing);
-    if (btnVinylBgm) btnVinylBgm.setAttribute('aria-pressed', String(playing));
-    if (vbwLabel) vbwLabel.textContent = playing ? tUi('bgmPlaying') : tUi('bgmIdle');
+    if (btnVinylBgm) {
+      btnVinylBgm.setAttribute('aria-pressed', String(playing));
+      btnVinylBgm.setAttribute('aria-label', tUi('bgmButton'));
+    }
   }
 
   if (bgmAudio) {
@@ -72,6 +71,7 @@
 
   /* Custom Ring Cursor */
   const ringCursor = document.getElementById('ringCursor');
+  const bindingGutter = document.querySelector('.exam-binding-gutter');
   if (ringCursor && window.matchMedia('(pointer: fine)').matches) {
     window.addEventListener('mousemove', (e) => {
       ringCursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
@@ -154,6 +154,14 @@
     if (!loader) return;
 
     let dismissed = false;
+    function finishOpening() {
+      loader.classList.add('done');
+      loader.style.display = 'none';
+      if (window.location.hash) scrollToSectionId(window.location.hash, false);
+      updateChapterFlips();
+      if (hasST) ScrollTrigger.refresh();
+    }
+
     function peelAway() {
       if (dismissed) return;
       dismissed = true;
@@ -173,16 +181,10 @@
               proxy.p
             );
           },
-          onComplete: () => {
-            loader.classList.add('done');
-            loader.style.display = 'none';
-            updateChapterFlips();
-            if (hasST) ScrollTrigger.refresh();
-          }
+          onComplete: finishOpening
         });
       } else {
-        loader.classList.add('done');
-        loader.style.display = 'none';
+        finishOpening();
       }
     }
 
@@ -249,8 +251,10 @@
               <span class="oval-year-pill">${period}</span>
               <strong class="mwp-org">${org}</strong>
               <span class="mwp-arrow-sm" aria-hidden="true">→</span>
-              <span class="mwp-role">${role}</span>
-              ${badge ? `<em class="mwp-badge">${badge}</em>` : ''}
+              <span class="mwp-role-cell">
+                <span class="mwp-role">${role}</span>
+                ${badge ? `<em class="mwp-badge">${badge}</em>` : ''}
+              </span>
             </div>
             ${bullets ? `<ul class="mwp-bullets">${bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
           </article>
@@ -671,6 +675,10 @@
   }
 
   function updateChapterFlips() {
+    if (bindingGutter && bindingGutter.offsetWidth) {
+      const page = document.elementFromPoint(bindingGutter.offsetWidth + 6, window.innerHeight / 2);
+      bindingGutter.classList.toggle('kraft-binding', Boolean(page?.closest('.section-origin, .kraft-backcover-section, .kraft-peel-sheet')));
+    }
     flipRafPending = false;
     if (isFullscreenActive) return;
     const navH = getNavHeight();
