@@ -11,9 +11,9 @@
       if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
     });
   </script>
-  <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=24" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=25" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/archive.css?v=19">
-  <link rel="stylesheet" href="/css/archive-paper.css?v=24">
+  <link rel="stylesheet" href="/css/archive-paper.css?v=25">
 </head>
 <body>
 
@@ -80,8 +80,8 @@
     </a>
 
     <div class="sn-links" id="snLinks">
+      <a class="sn-link" href="#about" data-ui="navOrigin">实习与教育</a>
       <a class="sn-link" href="#cards" data-ui="navCards">作品总目</a>
-      <a class="sn-link" href="#about" data-ui="navOrigin">实习与履历</a>
       <div class="sn-group">
         <button class="sn-parent" type="button"><span data-ui="navGame">游戏与关卡</span> ▾</button>
         <div class="sn-dropdown">
@@ -205,6 +205,49 @@
 
   <main class="dossier-scroll-main">
 
+    <!-- ══════════ WORK PAGE: TENCENT INTERNSHIP & ACADEMIC RECORD + CLEAN POSITIONING ══════════ -->
+    <section class="exam-section section-origin" id="about">
+      <div class="sec-inner">
+
+        <!-- Part A: Kraft-Backed Exam Answer Sheet (Tencent IEG Internship #1, University & Camp ONLY) -->
+        <div class="kraft-mounted-board reveal-up">
+          <div class="archive-sticker work-file-label" aria-hidden="true">
+            <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
+            <div class="ast-print"><b>CYNTHIA MO</b><span>INTERNSHIP &amp; EDUCATION</span></div>
+            <span class="ast-seal">A</span>
+            <div class="ast-edge">PERSONAL PORTFOLIO</div>
+          </div>
+
+          <div class="mounted-white-paper">
+            <div class="mwp-header">
+              <div class="mwp-zh-title"><h2 data-ui-html="originTitle">实习与<br>教育经历</h2></div>
+              <div class="mwp-en-giant">
+                <div class="meg-big" lang="en">INTERNSHIP &amp; EDUCATION</div>
+                <img class="archive-ink-icon work-ink" src="/art/marks/career.webp" alt="" aria-hidden="true" width="96" height="96">
+                <div class="meg-detail">
+                  <span class="mwp-arrow" aria-hidden="true">⟶</span>
+                  <div class="meg-copy">
+                    <div class="meg-rule">
+                      <span>2025 — 2026</span>
+                      <span class="meg-file">CYNTHIA MO</span>
+                    </div>
+                    <div class="meg-timeline" data-ui="originTimeline">腾讯光子 · 湖北大学 · 光核共创营</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mwp-answer-area">
+              <div class="mwp-ans-label" data-ui="originAnswerPrefix">答：</div>
+              <div class="mwp-records-list" id="workOriginList"></div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
     <!-- ══════════ CONTENTS: EXAMINATION SCORE TABLE (01–10) + 10 UNIFIED CALM ARCHIVAL COVER CARDS ══════════ -->
     <section class="exam-section section-cards" id="cards">
       <div class="sec-inner">
@@ -236,55 +279,14 @@
           <p class="eih-hint" data-ui="cardsSubHint">点按题号可直达对应章节 · 点按封面卡可翻卡速览，继续向下滚动即可通读全部 10 项档案</p>
         </div>
 
+        <div class="archival-cards-grid" id="cardsGrid"></div>
+
         <div class="archive-sticker reading-sticker" aria-hidden="true">
             <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
             <div class="ast-print"><b>CYNTHIA MO</b><span>DESIGN INDEX</span></div>
             <span class="ast-seal">A</span>
             <div class="ast-edge">PERSONAL PORTFOLIO</div>
           </div>
-
-      </div>
-    </section>
-
-    <!-- ══════════ WORK PAGE: TENCENT INTERNSHIP & ACADEMIC RECORD + CLEAN POSITIONING ══════════ -->
-    <section class="exam-section section-origin" id="about">
-      <div class="sec-inner">
-
-        <!-- Part A: Kraft-Backed Exam Answer Sheet (Tencent IEG Internship #1, University & Camp ONLY) -->
-        <div class="kraft-mounted-board reveal-up">
-          <div class="archive-sticker work-file-label" aria-hidden="true">
-            <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
-            <div class="ast-print"><b>CYNTHIA MO</b><span>WORK EXPERIENCE</span></div>
-            <span class="ast-seal">A</span>
-            <div class="ast-edge">PERSONAL PORTFOLIO</div>
-          </div>
-
-          <div class="mounted-white-paper">
-            <div class="mwp-header">
-              <div class="mwp-zh-title"><h2 data-ui-html="originTitle">工作<br>经历</h2></div>
-              <div class="mwp-en-giant">
-                <div class="meg-big">WORK EXPERIENCE</div>
-                <img class="archive-ink-icon work-ink" src="/art/marks/career.webp" alt="" aria-hidden="true" width="96" height="96">
-                <div class="meg-detail">
-                  <span class="mwp-arrow" aria-hidden="true">⟶</span>
-                  <div class="meg-copy">
-                    <div class="meg-rule">
-                      <span>2025 — 2026</span>
-                      <span class="meg-file">CYNTHIA MO</span>
-                    </div>
-                    <div class="meg-timeline" data-ui="originTimeline">实习与教育经历</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mwp-answer-area">
-              <div class="mwp-ans-label" data-ui="originAnswerPrefix">答：</div>
-              <div class="mwp-records-list" id="workOriginList"></div>
-            </div>
-          </div>
-        </div>
-
 
       </div>
     </section>
@@ -310,11 +312,6 @@
       </div>
 
       <div class="chapter-sticky-body">
-        <div class="archive-work-index">
-          <div class="sec-inner">
-            <div class="archival-cards-grid" id="cardsGrid"></div>
-          </div>
-        </div>
         <div id="chapterGameContainer"></div>
       </div>
       <div class="chapter-flip-spacer" data-flip-spacer aria-hidden="true"></div>
@@ -622,7 +619,7 @@
 
   <script src="/js/vendor/gsap.min.js"></script>
   <script src="/js/vendor/ScrollTrigger.min.js"></script>
-  <script src="/js/data.js?v=23"></script>
+  <script src="/js/data.js?v=25"></script>
   <script src="/js/archive.js?v=23"></script>
 </body>
 </html>
