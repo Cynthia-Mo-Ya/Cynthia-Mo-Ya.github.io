@@ -1728,29 +1728,6 @@ table.exam-score-table {
 .pfb-step:last-child { border-right: 0; }
 
 /* Pure Visual Plates Gallery (Zero Captions Underneath!) */
-.pcs-plates-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-  gap: 12px;
-  margin-bottom: 22px;
-}
-.pcs-plate {
-  background: var(--sheet-cream);
-  border: 1px solid var(--rule-soft);
-  padding: 7px;
-  cursor: zoom-in;
-  transition: transform 0.2s, border-color 0.2s;
-}
-.pcs-plate:hover {
-  transform: translateY(-3px);
-  border-color: var(--seal-red);
-}
-.pcs-plate img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
 /* Horizontal Original PDF / Art Strip Block (Zero Fabricated Text Captions!) */
 .doc-strip-block {
   border: 1.5px solid var(--rule);

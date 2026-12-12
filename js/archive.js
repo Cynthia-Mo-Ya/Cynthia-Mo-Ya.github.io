@@ -329,25 +329,26 @@
   /* ── 6. ALL 10 EXPANDED PROJECT CASE STUDIES (ZERO FABRICATED PDF / ART CAPTIONS!) ── */
   function buildContactStripHtml(proj, uid, isEn) {
     if (!proj.docStrips || !proj.docStrips.length) return '';
+    const label = isEn ? 'Project Documents' : '项目文档';
     return `
-      <details class="doc-strip-block" data-strip-host="${uid}">
-        <summary>${isEn ? 'Project Documents' : '项目文档'}</summary>
+      <section class="doc-strip-block ${proj.id === 'gameart' ? 'doc-strip-tall-art' : ''}"
+               data-strip-host="${uid}" aria-label="${label}">
         <div class="dsb-head">
           <div class="dsb-tabs">
-            ${proj.docStrips.map((s, idx) => `
-              <button class="dsb-tab ${idx === 0 ? 'active' : ''}" type="button" data-st-idx="${idx}">
-                ${isEn ? (s.enTitle || s.title) : s.title}
+            ${proj.docStrips.map((strip, index) => `
+              <button class="dsb-tab" type="button" data-st-idx="${index}" aria-pressed="false">
+                ${isEn ? (strip.enTitle || strip.title) : strip.title}
               </button>
             `).join('')}
           </div>
           <div class="dsb-nav-btns">
-            <button type="button" data-st-dir="-1" aria-label="Scroll Left">‹</button>
-            <button type="button" data-st-dir="1" aria-label="Scroll Right">›</button>
+            <button type="button" data-st-dir="-1" aria-label="${isEn ? 'Scroll left' : '向左翻阅'}">‹</button>
+            <button type="button" data-st-dir="1" aria-label="${isEn ? 'Scroll right' : '向右翻阅'}">›</button>
           </div>
         </div>
+        <div class="dsb-track" data-st-track tabindex="0" aria-label="${isEn ? 'Document pages' : '横向逐页翻阅'}"></div>
         <div class="dsb-doc-link" data-st-doc></div>
-        <div class="dsb-track" data-st-track></div>
-      </details>
+      </section>
     `;
   }
 
@@ -355,56 +356,53 @@
     const track = hostEl.querySelector('[data-st-track]');
     const tabs = hostEl.querySelectorAll('[data-st-idx]');
     const documentLink = hostEl.querySelector('[data-st-doc]');
-    const featured = new Set(proj.gallery.map(image => image.src.split('?')[0]));
+    const pageLabel = currentLang === 'en' ? 'Page' : '第';
+    const pageSuffix = currentLang === 'en' ? '' : '页';
 
-    function loadTab(idx) {
-      const strip = proj.docStrips[idx];
-      if (!strip || !track) return;
-      tabs.forEach((b, i) => b.classList.toggle('active', i === idx));
-      const remaining = strip.pages
-        .map((page, index) => ({ src: page.src, index }))
-        .filter(page => !featured.has(page.src.split('?')[0]));
-      const count = Math.min(4, remaining.length);
-      const samples = Array.from({ length: count }, (_, index) =>
-        remaining[count === 1 ? 0 : Math.round(index * (remaining.length - 1) / (count - 1))]
-      );
-      track.innerHTML = samples.map(page => `
-        <button type="button" class="dsb-frame" data-frame-idx="${page.index}">
-          <img src="${page.src}" alt="${currentLang === 'en' ? 'Page preview' : '文档页览'} ${page.index + 1}" loading="lazy">
+    function loadTab(index) {
+      const strip = proj.docStrips[index];
+      if (!strip) return;
+      tabs.forEach((button, tabIndex) => {
+        const active = tabIndex === index;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      track.innerHTML = strip.pages.map((page, pageIndex) => `
+        <button type="button" class="dsb-frame" data-frame-idx="${pageIndex}"
+                aria-label="${pageLabel} ${pageIndex + 1}${pageSuffix}">
+          <img src="${page.src}" alt="" loading="lazy" decoding="async">
+          <span class="dsb-page-number" aria-hidden="true">${pageIndex + 1} / ${strip.pages.length}</span>
         </button>
       `).join('');
       documentLink.innerHTML = strip.pdf
         ? `<a class="archival-btn" href="${strip.pdf}" target="_blank" rel="noopener">${tUi('lbOpenPdf')}</a>`
         : '';
       track.scrollLeft = 0;
-
-      track.querySelectorAll('[data-frame-idx]').forEach(fig => {
-        fig.addEventListener('click', () => {
-          const items = strip.pages.map(pg => ({ src: pg.src }));
-          openLightboxGroup(items, parseInt(fig.dataset.frameIdx, 10), strip.pdf || '');
-        });
-      });
+      track.onclick = event => {
+        const page = event.target.closest('[data-frame-idx]');
+        if (page) openLightboxGroup(strip.pages, Number(page.dataset.frameIdx), strip.pdf || '');
+      };
     }
 
-    hostEl.addEventListener('toggle', () => {
-      if (hostEl.open && !hostEl.dataset.loaded) {
-        loadTab(0);
-        hostEl.dataset.loaded = 'true';
-      }
-      scheduleChapterFlipUpdate();
-    });
-    tabs.forEach(btn => {
-      btn.addEventListener('click', () => {
-        playPaperFlip();
-        loadTab(parseInt(btn.dataset.stIdx, 10));
-      });
-    });
-    hostEl.querySelectorAll('[data-st-dir]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const dir = parseInt(btn.dataset.stDir, 10);
-        track?.scrollBy({ left: dir * 480, behavior: 'smooth' });
-      });
-    });
+    track.addEventListener('wheel', event => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const max = track.scrollWidth - track.clientWidth;
+      if (max < 2 || (event.deltaY < 0 && track.scrollLeft < 1) ||
+          (event.deltaY > 0 && track.scrollLeft >= max - 1)) return;
+      track.scrollLeft += event.deltaY;
+      event.preventDefault();
+    }, { passive: false });
+    tabs.forEach(button => button.addEventListener('click', () => {
+      playPaperFlip();
+      loadTab(Number(button.dataset.stIdx));
+    }));
+    hostEl.querySelectorAll('[data-st-dir]').forEach(button => button.addEventListener('click', () => {
+      const frame = track.firstElementChild;
+      if (!frame) return;
+      const step = frame.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+      track.scrollBy({ left: step * Number(button.dataset.stDir), behavior: 'smooth' });
+    }));
+    loadTab(0);
   }
 
   function buildSingleProjectHtml(p, isEn) {
@@ -457,19 +455,6 @@
         </div>
       `;
     }
-
-    const galleryHtml = `
-      <div class="pcs-showcase">
-        <h3>${isEn ? 'Selected Visuals' : '精选展板'}</h3>
-        <div class="pcs-plates-grid" data-plates-for="${p.id}">
-          ${p.gallery.map((image, index) => `
-            <button type="button" class="pcs-plate" data-plate-i="${index}">
-              <img src="${image.src}" alt="${isEn ? p.enTitle : p.title} · ${index + 1}" loading="lazy">
-            </button>
-          `).join('')}
-        </div>
-      </div>
-    `;
 
     const docs = new Set(p.docStrips.map(doc => doc.pdf));
     const externalLinks = (p.links || []).filter(link => !docs.has(link.href));
@@ -530,7 +515,6 @@
           ` : ''}
 
           ${specialHtml}
-          ${galleryHtml}
           ${buildContactStripHtml(p, 'strip-' + p.id, isEn)}
           ${noteText ? `<div class="pcs-note-banner">${noteText}</div>` : ''}
 
@@ -572,16 +556,6 @@
     DATA.projects.forEach(p => {
       const stripHost = document.querySelector(`[data-strip-host="strip-${p.id}"]`);
       if (stripHost) wireContactStrip(stripHost, p);
-
-      const platesBox = document.querySelector(`[data-plates-for="${p.id}"]`);
-      if (platesBox && p.gallery) {
-        const items = p.gallery.map(g => ({ src: g.src }));
-        platesBox.querySelectorAll('[data-plate-i]').forEach(fig => {
-          fig.addEventListener('click', () => {
-            openLightboxGroup(items, parseInt(fig.dataset.plateI, 10), '');
-          });
-        });
-      }
     });
   }
 

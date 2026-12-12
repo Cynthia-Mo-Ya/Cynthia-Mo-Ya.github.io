@@ -81,6 +81,7 @@
         heroRole1: '游戏策划',
         heroRole2: '项目统筹',
         heroRole3: '视觉表达',
+        heroLine: '我把系统、关卡与叙事做成可玩的体验，也参与项目统筹与视觉表达。',
         heroScroll: '浏览作品 ↓',
         envBadge: 'PERSONAL ARCHIVE // 2026.12',
         envTitle: '莫心雅 · 综合简历档案袋',
@@ -160,6 +161,7 @@
         heroRole1: 'Game Design',
         heroRole2: 'Production',
         heroRole3: 'Visual Art',
+        heroLine: 'I design playable systems, levels and stories, and work across production and visual design.',
         heroScroll: 'Browse projects ↓',
         envBadge: 'PERSONAL ARCHIVE // 2026.12',
         envTitle: 'Cynthia Mo · Resume Envelope',
@@ -360,12 +362,6 @@
           'Zero-HUD immersion across 6 character-dilemma chapters + multi-phase inner-demon Boss',
           'Delivered complete playable vertical-slice script "Unresting Flower Mound"'
         ],
-        gallery: [
-          { src: '/assets/img/jinling-art/jinling-art-03.webp' },
-          { src: '/assets/img/jinling-art/jinling-art-08.webp' },
-          { src: '/assets/img/jinling-art/jinling-art-12.webp' },
-          { src: '/assets/img/jinling-art/jinling-art-34.webp' }
-        ],
         docStrips: [
           { id: 'jl-art', title: '美术概念集 · 35P', enTitle: 'Art Concept Collection · 35P', pdf: '/assets/pdf/金陵残梦_游戏概念设计.pdf', pages: seqPages('/assets/img/jinling-art/jinling-art-', 35) },
           { id: 'jl-ppt', title: '概念 PPT 节选 · 22P', enTitle: 'Concept Deck · 22P', pdf: '/assets/pdf/金陵残梦_概念PPT.pdf', pages: seqPages('/assets/img/jinling-ppt/jinling-ppt-', 22) }
@@ -428,15 +424,9 @@
         ],
         ledgerNote: '独立免安装 Windows 64 位单文件正式版（448 MB）已随离线作品集交付，线上访客可通过邮件获取试玩包。',
         enLedgerNote: 'Standalone portable 64-bit Windows build (448 MB) is packaged with the offline portfolio and available via email request.',
-        gallery: [
-          { src: '/assets/img/longwatch/gallery-02.webp' },
-          { src: '/assets/img/longwatch/gallery-03.webp' },
-          { src: '/assets/img/longwatch/gallery-05.webp' },
-          { src: '/assets/img/longwatch/gallery-07.webp' }
-        ],
         docStrips: [
-          { id: 'lw-brief', title: '项目说明', enTitle: 'Project Overview', pdf: '/assets/pdf/longwatch/长夜守望者_项目说明.pdf', pages: lwBrief },
           { id: 'lw-lvl', title: '关卡与系统设计 · 5P', enTitle: 'Level & System Doc · 5P', pdf: '/assets/pdf/longwatch/长夜守望者_关卡与系统设计文档.pdf', pages: lwLevel },
+          { id: 'lw-brief', title: '项目说明', enTitle: 'Project Overview', pdf: '/assets/pdf/longwatch/长夜守望者_项目说明.pdf', pages: lwBrief },
           { id: 'lw-nar', title: '世界观与叙事设定 · 3P', enTitle: 'World & Narrative · 3P', pdf: '/assets/pdf/longwatch/长夜守望者_世界观与叙事设定集.pdf', pages: lwNarr }
         ],
         links: [
@@ -498,12 +488,6 @@
         ],
         ledgerNote: '团队策划文档完整记录了设计目标与长线规划（共建、名迹维护及聚落等长线机制属策划规划范围，Demo 实机内容见上方视频）；因涉及 API Key 配置，试玩包需邮件联系获取。',
         enLedgerNote: 'Team design docs record both demo features and longer-term settlement plans (see video for live demo scope); Windows build available on request due to API key configuration.',
-        gallery: [
-          { src: '/assets/img/lico/promo-1.webp' },
-          { src: '/assets/img/lico/promo-2.webp' },
-          { src: '/assets/img/lico/promo-3.webp' },
-          { src: '/assets/img/lico/docs/composition-02.webp' }
-        ],
         docStrips: [
           { id: 'lc-ppt', title: '宣传 PPT · 8P', enTitle: 'Pitch Deck · 8P', pdf: '/assets/pdf/lico/宣传PPT.pdf', pages: licoPres },
           { id: 'lc-cmp', title: '构图提示词整理 · 10P', enTitle: 'Composition Prompts · 10P', pdf: '/assets/pdf/lico/构图提示词整理.pdf', pages: licoComp },
@@ -576,12 +560,6 @@
           'Arrow-free spatial guidance via vantage sightlines, Gold/Cyan/Warm light semantics & pacing curve',
           'Complete playable Blueprint loop prioritizing cohesive finish over unpolished scope bloat'
         ],
-        gallery: [
-          { src: '/assets/img/farm/showcase-lighting.webp' },
-          { src: '/assets/img/farm/showcase-interaction.webp' },
-          { src: '/assets/img/farm/showcase-platforming.webp' },
-          { src: '/assets/img/farm/showcase-layout.webp' }
-        ],
         docStrips: [
           { id: 'fm-doc', title: '关卡设计完整文档 · 9P', enTitle: 'Level Design Document · 9P', pdf: '/assets/pdf/闹鬼农场_关卡设计文档.pdf?v=2', pages: seqPages('/assets/img/farm/farm-', 9, '.webp?v=2') }
         ],
@@ -637,12 +615,6 @@
           'Complete level 1–15 damage, cooldown, mana and shielding tables with disciplined power budgeting',
           '4-step balance simulation pass with pre-authored buff/nerf tuning levers'
         ],
-        gallery: [
-          { src: '/assets/img/moba/moba-hero.webp' },
-          { src: '/assets/img/moba/moba-09.webp' },
-          { src: '/assets/img/moba/moba-20.webp' },
-          { src: '/assets/img/moba/moba-18.webp' }
-        ],
         docStrips: [
           { id: 'mb-doc', title: '英雄设计与平衡评估完整文档 · 25P', enTitle: 'Champion Design & Balance Doc · 25P', pdf: '/assets/pdf/MOBA英雄设计_玛卡薇.pdf', pages: seqPages('/assets/img/moba/moba-', 25) }
         ],
@@ -697,12 +669,6 @@
           'Live Vercel dashboard converging milestone progress, top-3 risk indicators and community sentiment',
           'Unified Urgency × Impact resource ledger resolving 3 concurrent sprint conflicts coherently',
           'Strict human-in-the-loop verification with primary sources and explicit boundary notes'
-        ],
-        gallery: [
-          { src: '/assets/img/aipm/aipm-hero.webp' },
-          { src: '/assets/img/aipm/aipm-05.webp' },
-          { src: '/assets/img/aipm/aipm-09.webp' },
-          { src: '/assets/img/aipm/aipm-14.webp' }
         ],
         docStrips: [
           { id: 'pm-doc', title: '全流程项目管理交付文档 · 17P', enTitle: 'Full PM Deliverable Deck · 17P', pdf: '/assets/pdf/AI赋能游戏项目管理.pdf', pages: seqPages('/assets/img/aipm/aipm-', 17) }
@@ -771,12 +737,6 @@
           'Seamless 7-person task redistribution after a mid-prep team departure',
           'Validated Douyin streaming pipeline and recruited a second caster to secure broadcast quality'
         ],
-        gallery: [
-          { src: '/assets/img/valorant/recruitment.webp' },
-          { src: '/assets/img/valorant/countdown-1.webp' },
-          { src: '/assets/img/valorant/schedule.webp' },
-          { src: '/assets/img/valorant/finals.webp' }
-        ],
         docStrips: [
           { id: 'ev-prm', title: '宣发专项策划案 · 4P', enTitle: 'Promotion Plan · 4P', pdf: '/assets/pdf/valorant/光核共创杯水友赛_宣发专项策划案.pdf', pages: evPromo },
           { id: 'ev-ann', title: '群宣文案 · 8P', enTitle: 'Announcements · 8P', pdf: '/assets/pdf/valorant/光核共创杯水友赛_群宣文案.pdf', pages: evAnn },
@@ -836,12 +796,6 @@
           zh: ['01 典当估重', '02 蒙眼入舱（听/嗅/触）', '03 睁眼探索与典金结算', '04 记忆长廊留存'],
           en: ['01 Pawn Appraisal', '02 Blindfolded Sensory Pods', '03 Eyes-Open Gold Settlement', '04 Memory Corridor']
         },
-        gallery: [
-          { src: '/assets/img/pawnshop/receipt-design.webp' },
-          { src: '/assets/img/pawnshop/flowchart.webp' },
-          { src: '/assets/img/pawnshop-ppt/pawnshop-ppt-06.webp' },
-          { src: '/assets/img/pawnshop-ppt/pawnshop-ppt-11.webp' }
-        ],
         docStrips: [
           { id: 'ps-ppt', title: '结项汇报 PPT · 13P（独立完成）', enTitle: 'Final Report Deck · 13P (Solo)', pdf: '/assets/pdf/记忆当铺_汇报PPT.pdf', pages: seqPages('/assets/img/pawnshop-ppt/pawnshop-ppt-', 13) }
         ],
@@ -893,12 +847,6 @@
           zh: ['01 体验者（姿态输入）', '02 模仿者（动作转译）', '03 绘画者（实时成画）', '04 系统反馈闭环'],
           en: ['01 Participant (Input)', '02 Mimic (Process)', '03 Painter (Live Render)', '04 Feedback Closure']
         },
-        gallery: [
-          { src: '/assets/img/system/system-poster.webp' },
-          { src: '/assets/img/system/linjiechang-analysis.webp' },
-          { src: '/assets/img/system-ppt/system-ppt-02.webp' },
-          { src: '/assets/img/system-ppt/system-ppt-04.webp' }
-        ],
         docStrips: [
           { id: 'sy-ppt', title: '宣讲 PPT · 7P', enTitle: 'Presentation Deck · 7P', pdf: '/assets/pdf/你就是系统_宣讲PPT.pdf', pages: seqPages('/assets/img/system-ppt/system-ppt-', 7) }
         ],
@@ -943,12 +891,6 @@
         role: '本人独立完成手绘原创作品、审美结构拆解与速写，并主导《金陵残梦》最新版概念设定视觉体系。',
         enRole: 'Original hand-drawn works, visual studies & sketches by Cynthia Mo, paired with her latest art direction plates for Remnant Dream of Jinling.',
         hideTopMediaCard: true,
-        gallery: [
-          { src: '/assets/img/gameart/gameart-04.webp' },
-          { src: '/assets/img/gameart/gameart-11.webp' },
-          { src: '/assets/img/gameart/gameart-12.webp' },
-          { src: '/assets/img/gameart/gameart-29.webp' }
-        ],
         docStrips: [
           { id: 'ga-all', title: '游戏美术作品集 · 28 页与说明', enTitle: 'Game Art Portfolio · Plates & Notes', pdf: '/assets/pdf/莫心雅_游戏美术_说明.pdf', pages: gameArtCuratedPages }
         ],
