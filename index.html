@@ -14,6 +14,33 @@
   <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=25" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/archive.css?v=27">
   <link rel="stylesheet" href="/css/archive-paper.css?v=27">
+  <style>
+    .hero-side { padding-top: 56px; }
+    .resume-note {
+      position: absolute;
+      bottom: calc(100% + 16px);
+      left: 3%;
+      width: 88%;
+      transform: rotate(-6deg);
+      transform-origin: left center;
+      color: var(--seal-red);
+      font: bold clamp(16px, 4.6vw, 21px)/1.25 "Kaiti SC", KaiTi, STKaiti, var(--font-sans);
+      letter-spacing: .025em;
+    }
+    .resume-note svg { position: absolute; width: 58px; left: 6%; top: 105%; }
+    html:lang(en) .resume-note { font-size: clamp(14px, 4vw, 17px); }
+    html:lang(en) .resume-note [lang=zh], html:lang(zh) .resume-note [lang=en] { display: none; }
+    /* Front portrait traced from the resume photograph. */
+    .identity-file .if-art {
+      inset: auto 8% 19% auto;
+      width: 54%;
+      height: 56%;
+      clip-path: none;
+      --portrait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 456 548' preserveAspectRatio='none'%3E%3Cpath d='M0 548V412Q2 394 49 381C53 350 90 333 93 293C96 257 78 242 86 170C104 145 95 121 122 80C146 40 180 6 211 8Q233 -3 265 8C315 21 343 74 358 132C369 188 397 185 394 232C392 264 372 281 390 326Q405 354 434 368Q455 375 456 393V548Z'/%3E%3C/svg%3E");
+      -webkit-mask: var(--portrait) center / 100% 100% no-repeat;
+      mask: var(--portrait) center / 100% 100% no-repeat;
+    }
+  </style>
 </head>
 <body>
 
@@ -112,12 +139,8 @@
       </button>
       <button class="sn-util-btn sn-resume-btn" type="button" data-open-dossier>综合简历 ↗</button>
       <button class="sn-burger" id="snBurger" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
-      <button class="vbw-btn" id="btnVinylBgm" type="button" aria-label="背景音乐" aria-pressed="false">
-        <span class="vbw-disc" aria-hidden="true"><span class="vbw-center-label"></span></span>
-      </button>
     </div>
   </nav>
-  <audio id="bgmAudio" src="/assets/audio/sunflower.m4a" loop preload="none"></audio>
 
   <!-- ══════════ HERO SECTION (Left Intro + Right Kraft Resume Envelope + Bottom Marquee) ══════════ -->
   <header class="hero-sheet" id="top">
@@ -152,6 +175,14 @@
       <!-- Right Column: Interactive Kraft Archival Resume Envelope (Click Anywhere on Envelope to Open!) -->
       <div class="hero-side">
         <div class="hero-envelope-wrap" id="heroBinderWrap" data-open-dossier role="button" tabindex="0" aria-label="打开莫心雅综合简历">
+          <span class="resume-note" aria-hidden="true">
+            <span lang="zh">点击档案袋 · 抽出综合简历</span>
+            <span lang="en">Click to open my resume</span>
+            <svg viewBox="0 0 62 44" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 3C10 20 36 19 32 9C29 2 15 15 53 38"/>
+              <path d="M38 35Q47 36 54 40L51 24"/>
+            </svg>
+          </span>
           <button class="hero-kraft-envelope" id="heroEnvelopeBtn" type="button" tabindex="-1">
             <!-- Peeking crisp white resume sheet inside right pocket -->
             <span class="hke-peek-sheet" aria-hidden="true">
@@ -181,7 +212,6 @@
 
               <div class="hke-bottom-bar">
                 <span class="hke-seal">密封档案</span>
-                <span class="hke-cta" data-ui="envHint">点击档案袋 · 抽出综合简历 →</span>
               </div>
             </div>
           </button>
