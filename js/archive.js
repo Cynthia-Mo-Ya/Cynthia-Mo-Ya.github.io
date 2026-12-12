@@ -329,10 +329,9 @@
   /* ── 6. ALL 10 EXPANDED PROJECT CASE STUDIES (ZERO FABRICATED PDF / ART CAPTIONS!) ── */
   function buildContactStripHtml(proj, uid, isEn) {
     if (!proj.docStrips || !proj.docStrips.length) return '';
-    const multi = proj.docStrips.length > 1;
-    const isTallArt = proj.id === 'gameart';
     return `
-      <div class="doc-strip-block ${isTallArt ? 'doc-strip-tall-art' : ''}" data-strip-host="${uid}">
+      <details class="doc-strip-block" data-strip-host="${uid}">
+        <summary>${isEn ? 'Project Documents' : '项目文档'}</summary>
         <div class="dsb-head">
           <div class="dsb-tabs">
             ${proj.docStrips.map((s, idx) => `
@@ -346,39 +345,37 @@
             <button type="button" data-st-dir="1" aria-label="Scroll Right">›</button>
           </div>
         </div>
-        ${multi ? '' : `<p class="dsb-subhint">${tUi('stripHint')}</p>`}
+        <div class="dsb-doc-link" data-st-doc></div>
         <div class="dsb-track" data-st-track></div>
-      </div>
+      </details>
     `;
   }
 
   function wireContactStrip(hostEl, proj) {
     const track = hostEl.querySelector('[data-st-track]');
     const tabs = hostEl.querySelectorAll('[data-st-idx]');
-
-    if (track) {
-      track.addEventListener('wheel', (e) => {
-        if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && track.scrollWidth > track.clientWidth) {
-          const atStart = track.scrollLeft <= 0 && e.deltaY < 0;
-          const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2 && e.deltaY > 0;
-          if (!atStart && !atEnd) {
-            e.preventDefault();
-            track.scrollLeft += e.deltaY;
-          }
-        }
-      }, { passive: false });
-    }
+    const documentLink = hostEl.querySelector('[data-st-doc]');
+    const featured = new Set(proj.gallery.map(image => image.src.split('?')[0]));
 
     function loadTab(idx) {
       const strip = proj.docStrips[idx];
       if (!strip || !track) return;
       tabs.forEach((b, i) => b.classList.toggle('active', i === idx));
-      /* Pure PDF / Art images ONLY — zero fabricated text captions! */
-      track.innerHTML = strip.pages.map((pg, i) => `
-        <figure class="dsb-frame" data-frame-idx="${i}">
-          <img src="${pg.src}" alt="Page ${i + 1}" loading="lazy">
-        </figure>
+      const remaining = strip.pages
+        .map((page, index) => ({ src: page.src, index }))
+        .filter(page => !featured.has(page.src.split('?')[0]));
+      const count = Math.min(4, remaining.length);
+      const samples = Array.from({ length: count }, (_, index) =>
+        remaining[count === 1 ? 0 : Math.round(index * (remaining.length - 1) / (count - 1))]
+      );
+      track.innerHTML = samples.map(page => `
+        <button type="button" class="dsb-frame" data-frame-idx="${page.index}">
+          <img src="${page.src}" alt="${currentLang === 'en' ? 'Page preview' : '文档页览'} ${page.index + 1}" loading="lazy">
+        </button>
       `).join('');
+      documentLink.innerHTML = strip.pdf
+        ? `<a class="archival-btn" href="${strip.pdf}" target="_blank" rel="noopener">${tUi('lbOpenPdf')}</a>`
+        : '';
       track.scrollLeft = 0;
 
       track.querySelectorAll('[data-frame-idx]').forEach(fig => {
@@ -389,7 +386,13 @@
       });
     }
 
-    loadTab(0);
+    hostEl.addEventListener('toggle', () => {
+      if (hostEl.open && !hostEl.dataset.loaded) {
+        loadTab(0);
+        hostEl.dataset.loaded = 'true';
+      }
+      scheduleChapterFlipUpdate();
+    });
     tabs.forEach(btn => {
       btn.addEventListener('click', () => {
         playPaperFlip();
@@ -410,24 +413,14 @@
     const hls = (isEn ? p.enHighlights : p.highlights) || [];
 
     let mediaCardHtml = '';
-    if (!p.hideTopMediaCard) {
-      mediaCardHtml = p.video
-        ? `
+    if (p.video && !p.hideTopMediaCard) {
+      mediaCardHtml = `
           <div class="pcs-video-card">
             <video controls playsinline preload="none" poster="${p.poster || p.heroImg}">
               <source src="${p.video}" type="video/mp4">
             </video>
             <div class="pcs-video-cap">
               <span>▶ ${isEn ? (p.enVideoLabel || p.videoLabel) : p.videoLabel}</span>
-              <span>FILE ${p.num}</span>
-            </div>
-          </div>
-        `
-        : `
-          <div class="pcs-video-card">
-            <img src="${p.heroImg}" alt="${isEn ? p.enTitle : p.title}" loading="lazy">
-            <div class="pcs-video-cap">
-              <span>✦ ${isEn ? p.enTitle : p.title}</span>
               <span>FILE ${p.num}</span>
             </div>
           </div>
@@ -465,17 +458,21 @@
       `;
     }
 
-    /* Pure visual plates without guessed text captions underneath */
-    const galleryHtml = (p.gallery && p.gallery.length) ? `
-      <div class="pcs-plates-grid" data-plates-for="${p.id}">
-        ${p.gallery.map((g, i) => `
-          <figure class="pcs-plate" data-plate-i="${i}">
-            <img src="${g.src}" alt="${p.title} ${i + 1}" loading="lazy">
-          </figure>
-        `).join('')}
+    const galleryHtml = `
+      <div class="pcs-showcase">
+        <h3>${isEn ? 'Selected Visuals' : '精选展板'}</h3>
+        <div class="pcs-plates-grid" data-plates-for="${p.id}">
+          ${p.gallery.map((image, index) => `
+            <button type="button" class="pcs-plate" data-plate-i="${index}">
+              <img src="${image.src}" alt="${isEn ? p.enTitle : p.title} · ${index + 1}" loading="lazy">
+            </button>
+          `).join('')}
+        </div>
       </div>
-    ` : '';
+    `;
 
+    const docs = new Set(p.docStrips.map(doc => doc.pdf));
+    const externalLinks = (p.links || []).filter(link => !docs.has(link.href));
     const noteText = isEn ? p.enLedgerNote : p.ledgerNote;
 
     return `
@@ -515,7 +512,7 @@
           </div>
 
           <!-- Main Narrative + Role Boundary + Playable PV Video -->
-          <div class="pcs-main-grid ${p.hideTopMediaCard ? 'single-col' : ''}">
+          <div class="pcs-main-grid ${mediaCardHtml ? '' : 'single-col'}">
             <div class="pcs-narrative-box">
               <p class="pcs-summary">${isEn ? p.enSummary : p.summary}</p>
               <div class="pcs-role-card">
@@ -537,13 +534,14 @@
           ${buildContactStripHtml(p, 'strip-' + p.id, isEn)}
           ${noteText ? `<div class="pcs-note-banner">${noteText}</div>` : ''}
 
+          ${externalLinks.length ? `
           <div class="pcs-links-row">
-            ${(p.links || []).map(l => `
+            ${externalLinks.map(l => `
               <a class="archival-btn ${l.primary ? 'primary' : ''}" href="${l.href}" target="_blank" rel="noopener">
                 ${isEn ? (l.enLabel || l.label) : l.label} ↗
               </a>
             `).join('')}
-          </div>
+          </div>` : ''}
           <div class="archive-sticker reading-sticker" aria-hidden="true">
             <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
             <div class="ast-print"><b>CYNTHIA MO</b><span>PROJECT FILE ${p.num}</span></div>
@@ -577,11 +575,10 @@
 
       const platesBox = document.querySelector(`[data-plates-for="${p.id}"]`);
       if (platesBox && p.gallery) {
-        const primaryPdf = (p.links && p.links.find(l => l.href.includes('.pdf')))?.href || '';
         const items = p.gallery.map(g => ({ src: g.src }));
         platesBox.querySelectorAll('[data-plate-i]').forEach(fig => {
           fig.addEventListener('click', () => {
-            openLightboxGroup(items, parseInt(fig.dataset.plateI, 10), primaryPdf);
+            openLightboxGroup(items, parseInt(fig.dataset.plateI, 10), '');
           });
         });
       }

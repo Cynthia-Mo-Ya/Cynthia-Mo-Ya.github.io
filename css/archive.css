@@ -845,29 +845,6 @@ img, video { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 
-/* Bottom Hero Marquee */
-.hero-marquee {
-  width: 100%;
-  overflow: hidden;
-  background: var(--ink);
-  color: var(--sheet-cream);
-  border-top: 1px solid var(--rule);
-  padding: 9px 0;
-  font-family: var(--font-type);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
-}
-.hm-track {
-  display: flex;
-  width: max-content;
-  animation: archiveMarquee 34s linear infinite;
-}
-.hm-track span { white-space: nowrap; padding-right: 12px; }
-@keyframes archiveMarquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
 /* ══════════ COMMON EXAM DOSSIER SECTION SHELL ══════════ */
 .exam-section {
   position: relative;

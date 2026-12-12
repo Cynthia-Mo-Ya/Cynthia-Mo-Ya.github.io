@@ -12,8 +12,8 @@
     });
   </script>
   <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=25" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/archive.css?v=19">
-  <link rel="stylesheet" href="/css/archive-paper.css?v=25">
+  <link rel="stylesheet" href="/css/archive.css?v=26">
+  <link rel="stylesheet" href="/css/archive-paper.css?v=26">
 </head>
 <body>
 
@@ -29,32 +29,31 @@
   <!-- ══════════ OPENING SEALED KRAFT COVER (Rolls Upward from Bottom Like Real Paper on Ready or Click) ══════════ -->
   <div class="envelope-loader" id="envelopeLoader">
     <div class="kraft-curl-shadow" id="loaderCurlShadow" aria-hidden="true"></div>
-    <div class="el-sheet-surface kraft-surface" id="loaderSheetSurface">
+    <div class="el-sheet-surface kraft-surface" lang="en" id="loaderSheetSurface">
       <div class="el-gutter" aria-hidden="true">
-        <div class="binding-marks"><span>线</span><span>订</span><span>装</span><span>线</span><span>订</span><span>装</span></div>
-        <div class="el-binding-warn" data-ui="coverGutterWarn">注意：装订线撕毁无效；</div>
+        <div class="el-binding-warn">ARCHIVE BINDING</div>
       </div>
 
       <div class="el-hero-cover">
         <img class="archive-ink-icon opening-ink" src="/art/marks/archive.webp" alt="" aria-hidden="true" width="96" height="96">
-        <h1 class="el-mega-title" data-ui="coverBigTitle">莫心雅</h1>
-        <p class="el-portfolio-title" data-ui="coverPortfolioTitle">个人作品集</p>
+        <h1 class="el-mega-title">Cynthia Mo</h1>
+        <p class="el-portfolio-title">Personal Portfolio</p>
 
         <div class="el-divider-rule" aria-hidden="true"></div>
 
         <div class="el-roles-bar">
-          <span class="el-role-chip" data-ui="coverRole1">游戏策划</span>
+          <span class="el-role-chip">Game Design</span>
           <span class="el-role-sep">×</span>
-          <span class="el-role-chip" data-ui="coverRole2">项目统筹</span>
+          <span class="el-role-chip">Production</span>
           <span class="el-role-sep">×</span>
-          <span class="el-role-chip" data-ui="coverRole3">视觉表达</span>
+          <span class="el-role-chip">Visual Design</span>
         </div>
 
         <div class="el-progress-wrap">
           <div class="el-progress-track">
             <div class="el-progress-fill" id="loaderBarFill"></div>
           </div>
-          <span class="el-enter-hint" data-ui="coverHint">正在开启密封档案 · 单击任意处直接进入 ↓</span>
+          <span class="el-enter-hint">Click to open ↓</span>
         </div>
       </div>
 
@@ -65,7 +64,7 @@
             <div class="ast-edge">PERSONAL PORTFOLIO</div>
           </div>
       <div class="el-red-seal" aria-hidden="true">
-        <div class="red-oval-stamp"><b>密 封</b><small>ARCHIVE 2026</small></div>
+        <div class="red-oval-stamp"><b>SEALED</b><small>ARCHIVE 2026</small></div>
       </div>
     </div>
     <div class="kraft-curl-flap" id="loaderCurlFlap" aria-hidden="true"></div>
@@ -131,7 +130,7 @@
           <span class="ht-en">CYNTHIA</span>
           <span class="ht-zh-wrap">
             <span class="ht-zh">莫心雅</span>
-            <span class="ht-clean-sub" data-ui="heroSubEn">MO XINYA · GAME DESIGN · PRODUCTION · VISUALS</span>
+            <span class="ht-clean-sub" data-ui="heroSubEn">MO XINYA</span>
           </span>
         </h1>
 
@@ -143,14 +142,9 @@
           <span class="role-stamp stamp-red" data-ui="heroRole3">视觉表达</span>
         </p>
 
-        <p class="hero-tagline" data-ui-html="heroLine">
-          把系统、叙事与空间做成可玩的体验，用统筹与视觉推动想法<em>完整落地</em>。
-        </p>
-
-        <!-- 3 Tactile Archival Spec Stickers (Prominent 腾讯 IEG Internship #1!) -->
         <div class="hero-stickers" id="heroStickers"></div>
 
-        <a class="hero-scroll-cue" href="#cards" data-ui="heroScroll">向下翻开设计卷宗 · 阅览全部作品 ↓</a>
+        <a class="hero-scroll-cue" href="#cards" data-ui="heroScroll">浏览作品 ↓</a>
       </div>
 
       <!-- Right Column: Interactive Kraft Archival Resume Envelope (Click Anywhere on Envelope to Open!) -->
@@ -194,13 +188,6 @@
 
     </div>
 
-    <!-- Bottom Structured Capability Marquee -->
-    <div class="hero-marquee" aria-hidden="true">
-      <div class="hm-track">
-        <span data-ui="marqueeText">【系统与数值】核心玩法循环 · 15 级数值成长与对抗平衡  ✦  【关卡与空间】2D 平面 Layout · UE5 / Godot 3D 白盒与多维空间引导  ✦  【叙事与世界观】双人分屏非对称叙事 · 多分支关系网与群像演出  ✦  【项目统筹与视觉】多团队研发与赛事统筹 · 在线风险看板 · 概念美术与分镜宣发  ✦  </span>
-        <span data-ui="marqueeText">【系统与数值】核心玩法循环 · 15 级数值成长与对抗平衡  ✦  【关卡与空间】2D 平面 Layout · UE5 / Godot 3D 白盒与多维空间引导  ✦  【叙事与世界观】双人分屏非对称叙事 · 多分支关系网与群像演出  ✦  【项目统筹与视觉】多团队研发与赛事统筹 · 在线风险看板 · 概念美术与分镜宣发  ✦  </span>
-      </div>
-    </div>
   </header>
 
   <main class="dossier-scroll-main">
@@ -619,7 +606,7 @@
 
   <script src="/js/vendor/gsap.min.js"></script>
   <script src="/js/vendor/ScrollTrigger.min.js"></script>
-  <script src="/js/data.js?v=25"></script>
-  <script src="/js/archive.js?v=23"></script>
+  <script src="/js/data.js?v=26"></script>
+  <script src="/js/archive.js?v=26"></script>
 </body>
 </html>

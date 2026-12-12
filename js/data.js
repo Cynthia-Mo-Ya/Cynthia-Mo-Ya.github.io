@@ -66,14 +66,7 @@
     ui: {
       zh: {
         gutterWarn: '注意：装订线外，勿写答案；',
-        coverGutterWarn: '注意：装订线撕毁无效；',
         coverKicker: 'PERSONAL DESIGN ARCHIVE // 2026.12 · 腾讯 IEG 实习在岗',
-        coverBigTitle: '莫心雅',
-        coverPortfolioTitle: '个人作品集',
-        coverRole1: '游戏策划',
-        coverRole2: '项目统筹',
-        coverRole3: '视觉表达',
-        coverHint: '正在打开作品集 · 点击任意处直接进入 ↓',
         navOrigin: '实习与教育',
         navCards: '作品总目',
         navGame: '游戏与关卡',
@@ -84,12 +77,11 @@
         navContact: '联系我',
         bgmButton: '背景音乐',
         heroTag: '腾讯 IEG 光子工作室群实习在岗 · 深圳 / 武汉 · 2026.12',
-        heroSubEn: 'MO XINYA · GAME DESIGN · PRODUCTION · VISUALS',
+        heroSubEn: 'MO XINYA',
         heroRole1: '游戏策划',
         heroRole2: '项目统筹',
         heroRole3: '视觉表达',
-        heroLine: '把系统、叙事与空间做成可玩的体验，用统筹与视觉推动想法<em>完整落地</em>。',
-        heroScroll: '向下翻开设计卷宗 · 阅览全部作品 ↓',
+        heroScroll: '浏览作品 ↓',
         envBadge: 'PERSONAL ARCHIVE // 2026.12',
         envTitle: '莫心雅 · 综合简历档案袋',
         envSub: 'COMPREHENSIVE RESUME // 2026.12',
@@ -97,7 +89,6 @@
         envHint: '点击档案袋 · 抽出综合简历 →',
         remOpenPdf: '打开完整综合简历 PDF (2026.12) ↗',
         remCloseBtn: '关闭 [ESC]',
-        marqueeText: '【系统与数值】核心玩法循环 · 15 级数值成长与对抗平衡  ✦  【关卡与空间】2D 平面 Layout · UE5 / Godot 3D 白盒与多维空间引导  ✦  【叙事与世界观】双人分屏非对称叙事 · 多分支关系网与群像演出  ✦  【项目统筹与视觉】多团队研发与赛事统筹 · 在线风险看板 · 概念美术与分镜宣发  ✦  ',
         originTitle: '实习与<br>教育经历',
         originTimeline: '腾讯光子 · 湖北大学 · 光核共创营',
         originAnswerPrefix: '答：',
@@ -126,7 +117,6 @@
         examReqLine: '设计说明：概述核心设计思路、个人职责与协作边界。',
         handSolveTitle: '设计思路',
         roleBoxTitle: '个人贡献与协作边界',
-        stripHint: '横向滑动翻阅 PDF 原页 · 点击任意页进入全屏连续审阅（支持键盘 ← / → 翻页）',
         skillsTitle: '装备库与协作管线',
         skillsSub: '悬停或点按下方任意图标，浮现工具名称与实战场景',
         playerTitle: '玩家阅历藏书卡 · PLAYER PROFILE',
@@ -155,14 +145,7 @@
       },
       en: {
         gutterWarn: 'NOTICE: KEEP WRITING INSIDE THE BINDING LINE.',
-        coverGutterWarn: 'NOTICE: KEEP THE BINDING LINE INTACT.',
         coverKicker: 'PERSONAL DESIGN ARCHIVE // 2026.12 · TENCENT IEG INTERN',
-        coverBigTitle: 'CYNTHIA MO',
-        coverPortfolioTitle: 'Personal Portfolio',
-        coverRole1: 'Game Design',
-        coverRole2: 'Production',
-        coverRole3: 'Visual Art',
-        coverHint: 'Opening Portfolio · Click anywhere to enter ↓',
         navOrigin: 'Internship & Education',
         navCards: 'Index',
         navGame: 'Games & Levels',
@@ -173,12 +156,11 @@
         navContact: 'Contact',
         bgmButton: 'Background music',
         heroTag: 'TENCENT IEG LIGHTSPEED INTERN · SHENZHEN / WUHAN · 2026.12',
-        heroSubEn: 'MO XINYA · GAME DESIGN · PRODUCTION · VISUALS',
+        heroSubEn: 'MO XINYA',
         heroRole1: 'Game Design',
         heroRole2: 'Production',
         heroRole3: 'Visual Art',
-        heroLine: 'Turning systems, narrative & space into playable experiences — driving ideas to <em>complete delivery</em>.',
-        heroScroll: 'Scroll down to inspect all 10 case files ↓',
+        heroScroll: 'Browse projects ↓',
         envBadge: 'PERSONAL ARCHIVE // 2026.12',
         envTitle: 'Cynthia Mo · Resume Envelope',
         envSub: 'COMPREHENSIVE RESUME // 2026.12',
@@ -186,7 +168,6 @@
         envHint: 'Click envelope to draw out Resume →',
         remOpenPdf: 'Open Full Comprehensive Resume PDF (2026.12) ↗',
         remCloseBtn: 'Close [ESC]',
-        marqueeText: '[SYSTEMS & BALANCE] Core Gameplay Loops · 15-Lv Stat Curves & Combat Sim  ✦  [LEVEL & SPACE] 2D Layout · UE5 / Godot 3D Blockout & Multi-Sensory Guidance  ✦  [NARRATIVE] Split-Screen Co-op · Branching Worldbuilding  ✦  [PRODUCTION & VISUALS] Multi-Team Dev & Live Ops PM · Risk Kanban · Concept Art & Storyboards  ✦  ',
         originTitle: 'Internship<br>&amp; Education',
         originTimeline: 'Tencent Lightspeed · Hubei University · IGNITE Camp',
         originAnswerPrefix: 'ANS:',
@@ -215,7 +196,6 @@
         examReqLine: 'Design overview: Core design reasoning, individual responsibilities, and team collaboration.',
         handSolveTitle: 'Design Reasoning',
         roleBoxTitle: 'My Contribution & Collaboration Boundary',
-        stripHint: 'Scroll horizontally through original PDF pages · Click any page for fullscreen review (← / → keys supported)',
         skillsTitle: 'Toolkit & Workflow',
         skillsSub: 'Hover or tap any icon below to inspect tool name and practical usage',
         playerTitle: 'Player Library Index Card · PLAYER PROFILE',
@@ -239,7 +219,7 @@
         footerCopy: '© 2026 CYNTHIA MO (MO XINYA) · Personal Design Portfolio · Complete Scroll Edition',
         cardModalJump: 'Scroll to Full Case Study ↓',
         cardModalClose: 'Close Preview ✕',
-        lbOpenPdf: 'Open Complete PDF ↗',
+        lbOpenPdf: 'Open PDF ↗',
         lbClose: 'Close [ESC]'
       }
     },
@@ -250,23 +230,16 @@
         badge: '腾讯在岗实习 · TENCENT',
         isPrimary: true,
         zhTitle: '腾讯 IEG · 游戏关卡策划实习',
-        zhSub: '光子工作室群 BST · FPS PVP 开放世界 · Figma & UE',
+        zhSub: '光子工作室群 BST · FPS PVP 开放世界',
         enTitle: 'TENCENT IEG · Level Design Intern',
-        enSub: 'LIGHTSPEED BST · FPS PVP Open World · Figma & UE'
+        enSub: 'LIGHTSPEED BST · FPS PvP Open World'
       },
       {
         badge: 'TENCENT CAMP No.1',
         zhTitle: '腾讯光核共创营 · 总分第一',
-        zhSub: '光子工作室群一期优秀结业 · 湖北大学数媒 1/120',
+        zhSub: '一期优秀结业',
         enTitle: 'Tencent Lightspeed Camp No.1',
-        enSub: 'Distinguished Graduate · HUBU Rank 1/120'
-      },
-      {
-        badge: '10 ARCHIVES',
-        zhTitle: '9 项代表项目 + 原创美术集',
-        zhSub: '双引擎实机落地 · 多项游戏与赛事团队协作及 8 人主策统筹',
-        enTitle: '9 Core Projects + Art Portfolio',
-        enSub: 'Playable UE5 & Godot Builds · Multi-Team Dev, Esports & 8-Person PM'
+        enSub: 'Cohort 1 · Distinguished Graduate'
       }
     ],
 
@@ -276,21 +249,19 @@
         period: '2026.10 – 至今',
         enPeriod: '2026.10 – Present',
         isInternship: true,
-        orgZh: '腾讯 IEG（互动娱乐事业群）· 光子工作室群 · BST 创想中心（深圳）',
+        orgZh: '腾讯 IEG · 光子工作室群 BST 创想中心（深圳）',
         orgEn: 'Tencent IEG · LIGHTSPEED STUDIOS · BST Innovation Center (Shenzhen)',
         roleZh: '游戏关卡策划实习生 · FPS PVP 开放世界',
         roleEn: 'Level Design Intern · FPS PVP Open World',
         badgeZh: '腾讯在岗实习 · IN PROGRESS',
         badgeEn: 'TENCENT INTERNSHIP',
         bulletsZh: [
-          '从 0 到 1 关卡平面设计（Figma 2D Layout）：从零独立设计一级路与二级路的串联互通结构——核心 POI 沿一级主动线分布，二级路承载隐藏小支线与环境小剧情；精细推敲 POI 间距疏密、路线折角合理性及现实建筑结构规律，避免玩家迷路或产生动线困惑。',
-          'UE 白盒搭建与多维空间引导（UE Blockout）：在 UE 中进行地块 Block 设计、白盒摆放与结合 FPS PVP 玩法的地形塑造；综合利用光线、视觉差（视差）、地形起伏与声音建立自然无生硬箭头的空间引导。',
-          '现实地标考据与方案迭代：围绕项目定位考据现实地点风貌、真实建筑动线与空间结构，提炼可结合核心玩法的地形与空间灵感库；日常与导师及主策高频对齐并迭代关卡方案。'
+          "设计 FPS PVP 开放世界关卡动线与 POI，在 UE 中搭建关卡白盒。",
+          "考据实景空间，用光线、地形与声音引导玩家，并迭代关卡方案。"
         ],
         bulletsEn: [
-          '0-to-1 Level 2D Layout Design (Figma): Designed interconnected primary & secondary road layouts from scratch for an FPS PVP open world — anchoring major POIs on primary routes while tucking hidden side quests and micro-stories onto secondary paths; tuned POI spacing, turn angles and architectural logic to prevent disorientation.',
-          'UE Blockout & Multi-Sensory Guidance: Built playable UE blockouts and combat terrain; orchestrated natural player guidance through lighting contrast, visual parallax, elevation and audio cues.',
-          'Real-World Spatial Research & Iteration: Compiled architectural flow and location reference libraries tailored to gameplay mechanics, aligning and iterating daily with mentor and lead designers.'
+          "Designed routes and points of interest for FPS PvP levels and built UE blockouts.",
+          "Researched real locations and iterated on player guidance through lighting, terrain and sound."
         ]
       },
       {
@@ -389,6 +360,12 @@
           'Zero-HUD immersion across 6 character-dilemma chapters + multi-phase inner-demon Boss',
           'Delivered complete playable vertical-slice script "Unresting Flower Mound"'
         ],
+        gallery: [
+          { src: '/assets/img/jinling-art/jinling-art-03.webp' },
+          { src: '/assets/img/jinling-art/jinling-art-08.webp' },
+          { src: '/assets/img/jinling-art/jinling-art-12.webp' },
+          { src: '/assets/img/jinling-art/jinling-art-34.webp' }
+        ],
         docStrips: [
           { id: 'jl-art', title: '美术概念集 · 35P', enTitle: 'Art Concept Collection · 35P', pdf: '/assets/pdf/金陵残梦_游戏概念设计.pdf', pages: seqPages('/assets/img/jinling-art/jinling-art-', 35) },
           { id: 'jl-ppt', title: '概念 PPT 节选 · 22P', enTitle: 'Concept Deck · 22P', pdf: '/assets/pdf/金陵残梦_概念PPT.pdf', pages: seqPages('/assets/img/jinling-ppt/jinling-ppt-', 22) }
@@ -451,9 +428,14 @@
         ],
         ledgerNote: '独立免安装 Windows 64 位单文件正式版（448 MB）已随离线作品集交付，线上访客可通过邮件获取试玩包。',
         enLedgerNote: 'Standalone portable 64-bit Windows build (448 MB) is packaged with the offline portfolio and available via email request.',
-        gallery: seqPages('/assets/img/longwatch/gallery-', 10),
+        gallery: [
+          { src: '/assets/img/longwatch/gallery-02.webp' },
+          { src: '/assets/img/longwatch/gallery-03.webp' },
+          { src: '/assets/img/longwatch/gallery-05.webp' },
+          { src: '/assets/img/longwatch/gallery-07.webp' }
+        ],
         docStrips: [
-          { id: 'lw-all', title: '全部项目文档 · 10P', enTitle: 'All Project Docs · 10P', pdf: '/assets/pdf/longwatch/长夜守望者_关卡与系统设计文档.pdf', pages: [].concat(lwBrief, lwLevel, lwNarr) },
+          { id: 'lw-brief', title: '项目说明', enTitle: 'Project Overview', pdf: '/assets/pdf/longwatch/长夜守望者_项目说明.pdf', pages: lwBrief },
           { id: 'lw-lvl', title: '关卡与系统设计 · 5P', enTitle: 'Level & System Doc · 5P', pdf: '/assets/pdf/longwatch/长夜守望者_关卡与系统设计文档.pdf', pages: lwLevel },
           { id: 'lw-nar', title: '世界观与叙事设定 · 3P', enTitle: 'World & Narrative · 3P', pdf: '/assets/pdf/longwatch/长夜守望者_世界观与叙事设定集.pdf', pages: lwNarr }
         ],
@@ -519,14 +501,17 @@
         gallery: [
           { src: '/assets/img/lico/promo-1.webp' },
           { src: '/assets/img/lico/promo-2.webp' },
-          { src: '/assets/img/lico/promo-3.webp' }
+          { src: '/assets/img/lico/promo-3.webp' },
+          { src: '/assets/img/lico/docs/composition-02.webp' }
         ],
         docStrips: [
-          { id: 'lc-all', title: '全部项目文档 · 37P', enTitle: 'All 7 Documents · 37P', pdf: '/assets/pdf/lico/宣传PPT.pdf', pages: [].concat(licoPres, licoComp, licoGdd, licoLet, licoChar, licoInsp, licoMus) },
           { id: 'lc-ppt', title: '宣传 PPT · 8P', enTitle: 'Pitch Deck · 8P', pdf: '/assets/pdf/lico/宣传PPT.pdf', pages: licoPres },
           { id: 'lc-cmp', title: '构图提示词整理 · 10P', enTitle: 'Composition Prompts · 10P', pdf: '/assets/pdf/lico/构图提示词整理.pdf', pages: licoComp },
           { id: 'lc-gdd', title: '游戏主策划案 · 9P', enTitle: 'Main GDD · 9P', pdf: '/assets/pdf/lico/游戏主策划案.pdf', pages: licoGdd },
-          { id: 'lc-sub', title: '书画 / 宠物 / 词库 / 音乐 · 10P', enTitle: 'Sub-Specs & Lexicons · 10P', pdf: '/assets/pdf/lico/书画模块策划.pdf', pages: [].concat(licoLet, licoChar, licoInsp, licoMus) }
+          { id: 'lc-letter', title: '书画模块', enTitle: 'Letter & Painting', pdf: '/assets/pdf/lico/书画模块策划.pdf', pages: licoLet },
+          { id: 'lc-character', title: '宠物形象', enTitle: 'Pet Design Brief', pdf: '/assets/pdf/lico/宠物形象需求.pdf', pages: licoChar },
+          { id: 'lc-inspiration', title: '灵感词库', enTitle: 'Inspiration Lexicon', pdf: '/assets/pdf/lico/灵感词库.pdf', pages: licoInsp },
+          { id: 'lc-music', title: '音乐提示词', enTitle: 'Music Prompts', pdf: '/assets/pdf/lico/AI音乐提示词.pdf', pages: licoMus }
         ],
         links: [
           { label: '宣传 PPT PDF', enLabel: 'Pitch Deck PDF', href: '/assets/pdf/lico/宣传PPT.pdf', primary: true },
@@ -591,6 +576,12 @@
           'Arrow-free spatial guidance via vantage sightlines, Gold/Cyan/Warm light semantics & pacing curve',
           'Complete playable Blueprint loop prioritizing cohesive finish over unpolished scope bloat'
         ],
+        gallery: [
+          { src: '/assets/img/farm/showcase-lighting.webp' },
+          { src: '/assets/img/farm/showcase-interaction.webp' },
+          { src: '/assets/img/farm/showcase-platforming.webp' },
+          { src: '/assets/img/farm/showcase-layout.webp' }
+        ],
         docStrips: [
           { id: 'fm-doc', title: '关卡设计完整文档 · 9P', enTitle: 'Level Design Document · 9P', pdf: '/assets/pdf/闹鬼农场_关卡设计文档.pdf?v=2', pages: seqPages('/assets/img/farm/farm-', 9, '.webp?v=2') }
         ],
@@ -646,6 +637,12 @@
           'Complete level 1–15 damage, cooldown, mana and shielding tables with disciplined power budgeting',
           '4-step balance simulation pass with pre-authored buff/nerf tuning levers'
         ],
+        gallery: [
+          { src: '/assets/img/moba/moba-hero.webp' },
+          { src: '/assets/img/moba/moba-09.webp' },
+          { src: '/assets/img/moba/moba-20.webp' },
+          { src: '/assets/img/moba/moba-18.webp' }
+        ],
         docStrips: [
           { id: 'mb-doc', title: '英雄设计与平衡评估完整文档 · 25P', enTitle: 'Champion Design & Balance Doc · 25P', pdf: '/assets/pdf/MOBA英雄设计_玛卡薇.pdf', pages: seqPages('/assets/img/moba/moba-', 25) }
         ],
@@ -700,6 +697,12 @@
           'Live Vercel dashboard converging milestone progress, top-3 risk indicators and community sentiment',
           'Unified Urgency × Impact resource ledger resolving 3 concurrent sprint conflicts coherently',
           'Strict human-in-the-loop verification with primary sources and explicit boundary notes'
+        ],
+        gallery: [
+          { src: '/assets/img/aipm/aipm-hero.webp' },
+          { src: '/assets/img/aipm/aipm-05.webp' },
+          { src: '/assets/img/aipm/aipm-09.webp' },
+          { src: '/assets/img/aipm/aipm-14.webp' }
         ],
         docStrips: [
           { id: 'pm-doc', title: '全流程项目管理交付文档 · 17P', enTitle: 'Full PM Deliverable Deck · 17P', pdf: '/assets/pdf/AI赋能游戏项目管理.pdf', pages: seqPages('/assets/img/aipm/aipm-', 17) }
@@ -770,18 +773,15 @@
         ],
         gallery: [
           { src: '/assets/img/valorant/recruitment.webp' },
-          { src: '/assets/img/valorant/schedule.webp' },
-          { src: '/assets/img/valorant/finals.webp' },
-          { src: '/assets/img/valorant/countdown-3.webp' },
-          { src: '/assets/img/valorant/countdown-2.webp' },
           { src: '/assets/img/valorant/countdown-1.webp' },
-          { src: '/assets/img/valorant/live-cover.webp' }
+          { src: '/assets/img/valorant/schedule.webp' },
+          { src: '/assets/img/valorant/finals.webp' }
         ],
         docStrips: [
-          { id: 'ev-all', title: '全部赛事文档 · 24P', enTitle: 'All Event Docs · 24P', pdf: '/assets/pdf/valorant/光核共创杯水友赛_宣发专项策划案.pdf', pages: [].concat(evPromo, evAnn, evRule, evFmt, evReg) },
           { id: 'ev-prm', title: '宣发专项策划案 · 4P', enTitle: 'Promotion Plan · 4P', pdf: '/assets/pdf/valorant/光核共创杯水友赛_宣发专项策划案.pdf', pages: evPromo },
           { id: 'ev-ann', title: '群宣文案 · 8P', enTitle: 'Announcements · 8P', pdf: '/assets/pdf/valorant/光核共创杯水友赛_群宣文案.pdf', pages: evAnn },
-          { id: 'ev-fmt', title: '赛制专项与方案 · 8P', enTitle: 'Rules & Format · 8P', pdf: '/assets/pdf/valorant/无畏契约_小型赛事赛制方案.pdf', pages: [].concat(evRule, evFmt) },
+          { id: 'ev-rules', title: '赛制专项', enTitle: 'Rules & Roles', pdf: '/assets/pdf/valorant/光核共创杯水友赛_赛制专项.pdf', pages: evRule },
+          { id: 'ev-fmt', title: '小型赛事赛制方案', enTitle: 'Tournament Format', pdf: '/assets/pdf/valorant/无畏契约_小型赛事赛制方案.pdf', pages: evFmt },
           { id: 'ev-reg', title: '报名名单（公开版）· 4P', enTitle: 'Public Roster · 4P', pdf: '/assets/pdf/valorant/光核共创杯水友赛_报名人员名单_公开版.pdf?v=2', pages: evReg }
         ],
         links: [
@@ -839,8 +839,8 @@
         gallery: [
           { src: '/assets/img/pawnshop/receipt-design.webp' },
           { src: '/assets/img/pawnshop/flowchart.webp' },
-          { src: '/assets/img/pawnshop/script-1.webp' },
-          { src: '/assets/img/pawnshop/purchase-list.webp' }
+          { src: '/assets/img/pawnshop-ppt/pawnshop-ppt-06.webp' },
+          { src: '/assets/img/pawnshop-ppt/pawnshop-ppt-11.webp' }
         ],
         docStrips: [
           { id: 'ps-ppt', title: '结项汇报 PPT · 13P（独立完成）', enTitle: 'Final Report Deck · 13P (Solo)', pdf: '/assets/pdf/记忆当铺_汇报PPT.pdf', pages: seqPages('/assets/img/pawnshop-ppt/pawnshop-ppt-', 13) }
@@ -895,7 +895,9 @@
         },
         gallery: [
           { src: '/assets/img/system/system-poster.webp' },
-          { src: '/assets/img/system/linjiechang-analysis.webp' }
+          { src: '/assets/img/system/linjiechang-analysis.webp' },
+          { src: '/assets/img/system-ppt/system-ppt-02.webp' },
+          { src: '/assets/img/system-ppt/system-ppt-04.webp' }
         ],
         docStrips: [
           { id: 'sy-ppt', title: '宣讲 PPT · 7P', enTitle: 'Presentation Deck · 7P', pdf: '/assets/pdf/你就是系统_宣讲PPT.pdf', pages: seqPages('/assets/img/system-ppt/system-ppt-', 7) }
@@ -941,8 +943,14 @@
         role: '本人独立完成手绘原创作品、审美结构拆解与速写，并主导《金陵残梦》最新版概念设定视觉体系。',
         enRole: 'Original hand-drawn works, visual studies & sketches by Cynthia Mo, paired with her latest art direction plates for Remnant Dream of Jinling.',
         hideTopMediaCard: true,
+        gallery: [
+          { src: '/assets/img/gameart/gameart-04.webp' },
+          { src: '/assets/img/gameart/gameart-11.webp' },
+          { src: '/assets/img/gameart/gameart-12.webp' },
+          { src: '/assets/img/gameart/gameart-29.webp' }
+        ],
         docStrips: [
-          { id: 'ga-all', title: '游戏美术作品集 · 28P 横滑原页阅览', enTitle: 'Game Art Portfolio · 28 Original Plates', pdf: '/assets/pdf/莫心雅_游戏美术_说明.pdf', pages: gameArtCuratedPages }
+          { id: 'ga-all', title: '游戏美术作品集 · 28 页与说明', enTitle: 'Game Art Portfolio · Plates & Notes', pdf: '/assets/pdf/莫心雅_游戏美术_说明.pdf', pages: gameArtCuratedPages }
         ],
         links: [
           { label: '📄 打开美术能力说明 PDF', enLabel: '📄 Open Art Capability Statement PDF', href: '/assets/pdf/莫心雅_游戏美术_说明.pdf', primary: true }
