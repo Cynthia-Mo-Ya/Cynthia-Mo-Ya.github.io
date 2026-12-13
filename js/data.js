@@ -2,7 +2,7 @@
    - Prominent Tencent IEG · LIGHTSPEED STUDIOS · BST Innovation Center Level Design Internship (2026.10–Present)
    - 10 Standalone Projects (01–10; Jinling Spin-off / Derive removed; Zero "课题几" phrasing)
    - Zero fabricated captions on PDF / Game Art pages; curated 28P Game Art with latest Jinling art & zero Character Asset Full Case
-   - Pure-icon interactive 25-tool equipment board + expanded Player Profile (+9 new titles)
+   - Interactive icon-based equipment board + expanded Player Profile (+9 new titles)
    - Comprehensive Resume Only (莫心雅_综合简历.pdf?v=12 with Tencent internship)
 */
 (function () {
@@ -59,7 +59,8 @@
     .concat(seqPages('/assets/img/gameart/gameart-', 34).slice(26)); // 27..34
 
   window.PORTFOLIO_DATA = {
-    aiProxyUrl: 'https://cynthia-spider.vercel.app/api/ask',
+    // Only the published portfolio uses its existing online fallback.
+    aiProxyUrl: window.location?.hostname === 'cynthia-mo-ya.github.io' ? 'https://cynthia-spider.vercel.app/api/ask' : '',
     resumePdf: '/assets/pdf/莫心雅_综合简历.pdf?v=17',
     resumePreview: '/assets/img/resume-preview.webp?v=17',
 
@@ -106,7 +107,7 @@
         cardsStudentV: '莫心雅 · Cynthia Mo',
         cardsMajorK: '方 向',
         cardsMajorV: '游戏策划（系统 · 关卡 · 叙事） · 项目统筹 · 视觉表达',
-        cardsSubHint: '点按题号可直达对应章节 · 点按封面卡可翻卡速览，继续向下滚动即可通读全部 10 项档案',
+        cardsSubHint: '点击题号直达章节，点击封面速览。红勾标记本次看过的作品。',
         peel1Title: '游戏与关卡<br><span>设计</span>',
         peel1Sub: 'Game &amp; Level Design <span>01</span>',
         peel2Title: '项目统筹<br><span>与赛事</span>',
@@ -114,12 +115,12 @@
         peel3Title: '游戏美术<br><span>与分镜</span>',
         peel3Sub: 'Game Art &amp; Storyboards <span>03</span>',
         peel4Title: '个人能力<br><span>定位</span>',
-        peel4Sub: 'Personal<br>Ability positioning',
+        peel4Sub: 'Skills Profile',
         examReqLine: '设计说明：概述核心设计思路、个人职责与协作边界。',
         handSolveTitle: '设计思路',
         roleBoxTitle: '个人贡献与协作边界',
-        skillsTitle: '装备库与协作管线',
-        skillsSub: '悬停或点按下方任意图标，浮现工具名称与实战场景',
+        skillsTitle: '装备库与 AI 协作管线',
+        skillsSub: '悬停或点按图标，查看具体用法',
         playerTitle: '玩家阅历藏书卡 · PLAYER PROFILE',
         aiNoteKicker: 'ARCHIVE AI ASSISTANT // 在线档案问答台',
         aiNoteTitle: '关于我的作品、腾讯实习或团队分工，直接向我提问：',
@@ -127,18 +128,15 @@
         aiPlaceholder: '输入问题：系统与叙事作品 / 腾讯实习 / 长夜守望者 / 综合简历…',
         aiSend: '提问 →',
         aiQuick: ['莫心雅目前在做什么？适合哪些方向？', '腾讯 IEG 实习主要负责什么？', '系统与叙事策划代表作有哪些？', '《长夜守望者》与《狸》的个人分工'],
-        contactOpenK: 'OPEN TO // 求职与合作方向',
-        contactOpenV: '游戏策划（系统 · 关卡 · 叙事） · 游戏项目统筹',
-        statusKicker: 'CURRENT STATUS // 档案速览',
-        statusLine1: '当前状态：腾讯 IEG 光子工作室群实习在岗（深圳 · 2026.10 起）',
-        statusLine2: '院校背景：湖北大学 · 数字媒体艺术本科（2025–2029 · 专业排名 1/120）',
-        statusLine3: '兴趣领域：系统机制与数值 · 分支与双人叙事 · 关卡空间 · 项目统筹',
-        contactCopyHint: '点击复制邮箱',
-        contactCopied: '已复制 ✓',
-        contactResumeCta: '打开 2026.12 综合简历 PDF ↗',
+        contactCopy: '复制',
+        contactCopied: '已复制',
+        contactCall: '拨号',
+        contactVisit: '访问',
+        contactOpen: '打开',
+        contactResumeShort: '综合简历 PDF',
         contactPreviewDossier: '抽出简历档案袋预览',
         contactCityHint: '深圳 / 武汉',
-        footerCopy: '© 2026 莫心雅 CYNTHIA MO · 个人设计作品集 · 装订线内完整收录',
+        footerCopy: '© 2026 莫心雅 CYNTHIA MO · 个人设计作品集',
         cardModalJump: '直达下方完整章节 ↓',
         cardModalClose: '关闭速览 ✕',
         lbOpenPdf: '打开对应完整 PDF ↗',
@@ -173,7 +171,7 @@
         originTitle: 'Internship<br>&amp; Education',
         originTimeline: 'Tencent Lightspeed · Hubei University · IGNITE Camp',
         originAnswerPrefix: 'ANS:',
-        posKicker: 'Individual Positioning',
+        posKicker: 'Skills Profile',
         posRoleMain: 'Game Design & Production',
         posThird1: '1/3 Systems & Level Design',
         posThird2: '1/3 Narrative & Visual Expression',
@@ -186,20 +184,20 @@
         cardsStudentV: 'Cynthia Mo (Mo Xinya)',
         cardsMajorK: 'TRACK',
         cardsMajorV: 'Game Design (Systems · Level · Narrative) · Production · Visuals',
-        cardsSubHint: 'Click any item number to jump to its section · Click a cover card for quick summary, or scroll down to read all 10 files',
+        cardsSubHint: 'Select a number to jump or a cover to preview. Red ticks mark visited projects.',
         peel1Title: 'Game &amp; Level<br><span>Design</span>',
         peel1Sub: 'Selected Projects <span>01</span>',
         peel2Title: 'Production<br><span>&amp; Events</span>',
         peel2Sub: 'Selected Projects <span>02</span>',
         peel3Title: 'Game Art<br><span>&amp; Storyboards</span>',
         peel3Sub: 'Selected Work <span>03</span>',
-        peel4Title: 'Personal<br><span>Positioning</span>',
+        peel4Title: 'Skills<br><span>Profile</span>',
         peel4Sub: 'Game Design<br>Production &amp; Visuals',
         examReqLine: 'Design overview: Core design reasoning, individual responsibilities, and team collaboration.',
         handSolveTitle: 'Design Reasoning',
         roleBoxTitle: 'My Contribution & Collaboration Boundary',
-        skillsTitle: 'Toolkit & Workflow',
-        skillsSub: 'Hover or tap any icon below to inspect tool name and practical usage',
+        skillsTitle: 'Toolkit & AI Workflow',
+        skillsSub: 'Hover or tap an icon to see how I use it.',
         playerTitle: 'Player Library Index Card · PLAYER PROFILE',
         aiNoteKicker: 'ARCHIVE AI ASSISTANT // LIVE PORTFOLIO Q&A',
         aiNoteTitle: 'Ask anything about my game design works, Tencent internship, or team roles:',
@@ -207,15 +205,12 @@
         aiPlaceholder: 'Ask: Systems & narrative works / Tencent internship / The Long Watch…',
         aiSend: 'Ask →',
         aiQuick: ['Current status & target roles?', 'What do you design at Tencent IEG?', 'Systems & narrative flagship works?', 'Role in The Long Watch & Lico?'],
-        contactOpenK: 'OPEN TO // OPPORTUNITIES',
-        contactOpenV: 'Game Design (Systems · Level · Narrative) · Game Production',
-        statusKicker: 'CURRENT STATUS // SNAPSHOT',
-        statusLine1: 'Current: Intern at Tencent IEG LIGHTSPEED STUDIOS (Shenzhen · Oct 2026–Present)',
-        statusLine2: 'Education: BA Digital Media Art, Hubei Univ. (2025–2029 · Rank 1/120)',
-        statusLine3: 'Interests: Gameplay Systems & Balance · Interactive Narrative · Level Design · PM',
-        contactCopyHint: 'Click to copy email',
-        contactCopied: 'Copied ✓',
-        contactResumeCta: 'Open 2026.12 Comprehensive Resume PDF ↗',
+        contactCopy: 'Copy',
+        contactCopied: 'Copied',
+        contactCall: 'Call',
+        contactVisit: 'Visit',
+        contactOpen: 'Open',
+        contactResumeShort: 'Cynthia Mo / PDF',
         contactPreviewDossier: 'Draw Out Resume Preview',
         contactCityHint: 'Shenzhen / Wuhan',
         footerCopy: '© 2026 CYNTHIA MO (MO XINYA) · Personal Design Portfolio · Complete Scroll Edition',
@@ -230,6 +225,7 @@
     heroStickers: [
       {
         badge: '腾讯在岗实习 · TENCENT',
+        enBadge: 'TENCENT · INTERN',
         isPrimary: true,
         zhTitle: '腾讯 IEG · 游戏关卡策划实习',
         zhSub: '光子工作室群 BST · FPS PVP 开放世界',
@@ -242,6 +238,13 @@
         zhSub: '一期优秀结业',
         enTitle: 'Tencent Lightspeed Camp No.1',
         enSub: 'Cohort 1 · Distinguished Graduate'
+      },
+      {
+        badge: 'ACADEMIC RANK 1/120',
+        zhTitle: '数字媒体艺术 · 专业第一',
+        zhSub: '湖北大学 · 本科在读',
+        enTitle: 'Digital Media Art · 1st in Major',
+        enSub: 'Hubei University · Undergraduate'
       }
     ],
 
@@ -346,7 +349,7 @@
         enSummary: 'A two-player split-screen co-op narrative adventure concept (PC / Steam) inspired by Dream of the Red Chamber. Players control rational Shi Qing and empathetic Wen Yu, perceiving structural vs. emotional truths in the same space.',
         role: '100% 个人独立完成：概念框架、双视角非对称机制、关系坐标与四结局系统、六章关卡与多阶段心魔 Boss 转译、《花冢未眠》垂直切片脚本、35P 美术概念集、22P 概念 PPT、112s 动态分镜 PV 及交互导航站。',
         enRole: '100% solo ownership: core concept, split-screen mechanics, 4-ending relationship matrix, 6-chapter & Boss design, vertical-slice script, 35P art collection, 22P pitch deck, 112s animatic PV and interactive web hub.',
-        video: '/assets/video/jinling-pv.mp4?v=14',
+        video: 'https://cynthia-mo-ya.github.io/assets/video/jinling-pv.mp4?v=14',
         poster: '/assets/img/posters/jinling-pv.jpg',
         videoLabel: '概念 PV · 112s · AI 动态分镜',
         enVideoLabel: 'Concept PV · 112s · AI Animatic Storyboard',
@@ -408,7 +411,7 @@
         enSummary: 'A solo 2.5D action survival roguelite blending canal-town fortress defense, ancient giant-war relics and roguelite builds across a seamless 3D river valley in Godot 4.7.2.',
         role: '负责陨王河谷关卡拓扑与 73 处交互 POI 动线规划、25 处活态世界与 14 大类巨人遗物 3C 设计、300 年世界观与叙事设定、主动战技与烛影小灵体验打磨，并与队友共同剪辑打磨 5:30 宣传 PV。两位队友负责引擎架构、渲染管线、寻路性能优化与音频工程；开发中借助 AI 编程工具与 Tripo 辅助部分脚本与遗迹白盒，核心策划与实机验收由本人及团队主导。',
         enRole: 'Owned valley level topology & 73-POI routing, 25 living-world events & 14 giant-relic 3C systems, 300-year worldbuilding, combat-art & spirit-companion UX polish, and co-edited the 5:30 PV with teammates. Two teammates led engine architecture, rendering, pathfinding & audio; AI coding tools and Tripo assisted selected scripts and white-box relics.',
-        video: '/assets/video/longwatch-pv.mp4?v=14',
+        video: 'https://cynthia-mo-ya.github.io/assets/video/longwatch-pv.mp4?v=14',
         poster: '/assets/img/longwatch/video-poster.jpg',
         videoLabel: '正式版实机宣传 PV · 05:30（开场 CG / 昼夜循环 / 河谷探索 / 誓言改字 / 四大首领战）',
         enVideoLabel: 'Official Playable PV · 05:30 (Intro CG / Day-Night Loop / Valley Topology / Oaths / 4 Bosses)',
@@ -422,8 +425,8 @@
           'Living valley & 14 giant-relic 3Cs: 5 traveler duets, 10 creature farewells & 26 interactive colossi',
           'Day-night defense + 16 letter-swap oaths alongside 3 active combat arts and 9 spirit-companion 3D skins'
         ],
-        ledgerNote: '独立免安装 Windows 64 位单文件正式版（448 MB）已随离线作品集交付，线上访客可通过邮件获取试玩包。',
-        enLedgerNote: 'Standalone portable 64-bit Windows build (448 MB) is packaged with the offline portfolio and available via email request.',
+        ledgerNote: '如需试玩，可通过邮件获取 Windows 64 位免安装版（448 MB）。',
+        enLedgerNote: 'Request the portable 64-bit Windows build (448 MB) by email.',
         docStrips: [
           { id: 'lw-lvl', title: '关卡与系统设计 · 5P', enTitle: 'Level & System Doc · 5P', pdf: '/assets/pdf/longwatch/长夜守望者_关卡与系统设计文档.pdf', pages: lwLevel },
           { id: 'lw-brief', title: '项目说明', enTitle: 'Project Overview', pdf: '/assets/pdf/longwatch/长夜守望者_项目说明.pdf', pages: lwBrief },
@@ -472,7 +475,7 @@
         enSummary: 'Enter a sentence describing an imagined faraway and travel with Lico: explore fantasy scenery, take keepsake photos and exchange letters and drawings in our team Windows demo.',
         role: '主要负责 AI 美术方向的构图与提示词体系，参与团队共同策划与后续构想，并与队友共同制作宣传 PPT 及协同剪辑讲解视频（在队友初版基础上迭代完善）。最初设想由何旭提出，场景与动画由其他队友推进实现。',
         enRole: 'Focused on composition rules & prompt systems for AI-assisted art, contributed to collaborative planning, and co-produced the pitch deck and 1:58 walkthrough video (iterating on a teammate’s initial cut). Initial concept by He Xu; scenes & animation by teammates.',
-        video: '/assets/video/lico-walkthrough.mp4?v=14',
+        video: 'https://cynthia-mo-ya.github.io/assets/video/lico-walkthrough.mp4?v=14',
         poster: '/assets/img/lico/video-poster.jpg',
         videoLabel: 'Demo 实机讲解视频 · 01:58（许愿、场景游览、拍照与书画互动演示）',
         enVideoLabel: 'Demo Walkthrough · 01:58 (Wishing, Touring, Photography & Letter/Painting Loop)',
@@ -544,7 +547,7 @@
         enSummary: 'A playable 150×150m permanent-night UE5.8 white-box level where players recover 6 memory relics for ghost farmer Old Mo, culminating in a Blueprint-driven dawn revival.',
         role: '100% 个人独立完成：平面 Layout 与动线规划、三色灯光指引体系、UE5.8 地形与建筑白盒摆放、收集/轻战斗/破晓结局蓝图逻辑实现、设计文档及实机解说走查录屏。',
         enRole: '100% solo ownership: 2D layout & routing, 3-tier lighting guidance system, UE5.8 blockout construction, gameplay Blueprints, 9P design doc and narrated capture.',
-        video: '/assets/video/farm-walkthrough.mp4?v=14',
+        video: 'https://cynthia-mo-ya.github.io/assets/video/farm-walkthrough.mp4?v=14',
         poster: '/assets/img/posters/farm.jpg',
         videoLabel: '关卡解说录屏 · UE5.8 白盒实机走查与破晓结局演示',
         enVideoLabel: 'Narrated Walkthrough · UE5.8 White-box Playtest & Dawn Finale',
@@ -714,7 +717,7 @@
         enSummary: 'From team planning to targeted recruitment across three player communities, three live matchdays on Douyin and a 9m16s post-event highlight reel.',
         role: '参与团队共同策划；承担主要报名长图、赛程图与倒计时视觉制作；负责报名及比赛社群组织、群公告发布同步；剪辑 9 分 16 秒赛事集锦；协调同学补充第二位直播解说。',
         enRole: 'Co-planned format; designed primary recruitment, schedule & countdown graphics; organized registration & match groups; posted announcements; edited the 9:16 highlight video; recruited the second caster.',
-        video: '/assets/video/valorant-highlights.mp4?v=14',
+        video: 'https://cynthia-mo-ya.github.io/assets/video/valorant-highlights.mp4?v=14',
         poster: '/assets/img/valorant/video-poster.jpg',
         videoLabel: '三日赛事完整高光与趣味集锦 · 09:16',
         enVideoLabel: '3-Day Tournament Highlights & Fun Moments · 09:16',
@@ -788,7 +791,7 @@
         enSummary: 'A screen-free campus sensory roadshow translating emotional memory weight into quantifiable pawn-gold settlements across hearing, scent and touch pods.',
         role: '担任 8 人团队主策划兼统筹：主导核心体验机制、四段现场动线、典当单收据设计、三部分引导员台本编写与培训、采购清单统筹及 13P 结项汇报 PPT。',
         enRole: 'Lead designer & PM (team of 8): core mechanics, 4-beat routing flowchart, pawn-receipt visual design, 3-part facilitator scripts & training, procurement budget and 13P solo report deck.',
-        video: '/assets/video/pawnshop-vlog.mp4?v=14',
+        video: 'https://cynthia-mo-ya.github.io/assets/video/pawnshop-vlog.mp4?v=14',
         poster: '/assets/img/posters/pawnshop-vlog.jpg?v=14',
         videoLabel: '活动现场实录 Vlog · 全校路演五感舱体验纪实',
         enVideoLabel: 'Live Campus Roadshow Vlog · Sensory Pods in Action',
@@ -839,7 +842,7 @@
         enSummary: 'A zero-hardware interactive art experience for 29 participants conceived and led by Cynthia, enacting a live human render pipeline (Actor → Mimic → Painter).',
         role: '担任 8 人团队主策划兼统筹：提出核心概念与渲染管线机制、完成《临界场》空间叙事前期拆解、规划现场分区动线、制作循环讲解视频、培训执行人员及完成 7P 宣讲 PPT。',
         enRole: 'Lead designer & PM (team of 8): originated core concept & human-render pipeline, prior spatial exhibition analysis, floor zoning, looping tutorial video, crew training and 7P deck.',
-        video: '/assets/video/system-vlog.mp4?v=14',
+        video: 'https://cynthia-mo-ya.github.io/assets/video/system-vlog.mp4?v=14',
         poster: '/assets/img/posters/system-vlog.jpg',
         videoLabel: '活动现场实录 Vlog · 29 人零硬件实时互动画布',
         enVideoLabel: 'Live Session Vlog · 29-Participant Human Render Pipeline',
@@ -900,25 +903,25 @@
       }
     ],
 
-    /* Section 04: Compact 4-Tag Workflow + Pure-Icon 25 Tools Matrix + Expanded Player Profile (+9 New Titles!) */
+    /* Section 04: Compact 4-Tag Workflow + Pure-Icon 28 Tools Matrix + Expanded Player Profile (+9 New Titles!) */
     aiWorkflow: [
-      { step: '01', zhT: '方案交叉论证', zhD: '大模型反驳推演机制与排期', enT: 'Design Sparring', enD: 'Adversarial mechanics & PM critique' },
-      { step: '02', zhT: 'Figma 平面与概念', zhD: '一/二级路网 Layout 与视觉定调', enT: 'Figma Layout & Art', enD: '1st/2nd-tier road layouts & staging' },
-      { step: '03', zhT: 'UE / Godot 白盒', zhD: '可玩地形引导与实机 PV 剪辑', enT: 'UE / Godot Blockout', enD: 'Playable terrain guidance & PVs' },
-      { step: '04', zhT: '看板交付与实测', zhD: '本人主导空间取舍与试玩验收', enT: 'Kanban & Playtest QA', enD: 'Human-led spatial decisions & QA' }
+      { step: '01', zhT: '确定玩法目标', zhD: '我先定玩法目标，用 Antigravity 拆任务、列验收条件。', enT: 'Define the rules', enD: 'I set gameplay goals, then use Antigravity to plan tasks and acceptance tests.' },
+      { step: '02', zhT: '搭建交互原型', zhD: '在 Figma 里画出动线，用 Codex 写脚本，试跑交互。', enT: 'Build a prototype', enD: 'I map routes in Figma and use Codex to prototype interactions.' },
+      { step: '03', zhT: '核对交互逻辑', zhD: '用 Claude Code 追踪触发条件，检查脚本是否符合策划案。', enT: 'Check interaction logic', enD: 'I use Claude Code to trace triggers and check the scripts against the design.' },
+      { step: '04', zhT: '实机验证与取舍', zhD: '回到 UE 或 Godot 走一遍关卡，亲自判断动线和节奏。', enT: 'Playtest and refine', enD: 'I test routes and timing in Unreal or Godot and make the final calls.' }
     ],
 
     toolsMatrix: [
+      { name: 'Codex', icon: 'codex', agent: true, catZh: '交互原型与调试', catEn: 'Prototyping & debugging', noteZh: '我把玩法拆成触发条件、操作和反馈，用 Codex 搭出可玩的原型，再复现问题、逐项调试。', noteEn: 'I break mechanics into triggers, actions and feedback, then use Codex to build a playable prototype and reproduce bugs.' },
+      { name: 'Claude Code', icon: 'claudecode', agent: true, catZh: '代码分析与修改', catEn: 'Code analysis & editing', noteZh: '我用 Claude Code 追踪交互逻辑，定位需要改动的脚本，再逐项核对修改前后的行为。', noteEn: 'I use Claude Code to trace interaction logic, identify the scripts to change and compare behavior before and after each edit.' },
+      { name: 'Antigravity', icon: 'antigravity', agent: true, catZh: '任务拆解与验收', catEn: 'Task planning & validation', noteZh: '我在 Antigravity 里拆分开发任务，限定每步能改的文件，按验收标准检查运行结果。', noteEn: 'In Antigravity I divide work into tasks, specify which files each can change and check the results against acceptance criteria.' },
       { name: 'Unreal Engine 5.8', icon: 'unrealengine', catZh: '关卡白盒与引擎', catEn: 'Level Blockout', noteZh: '腾讯 IEG 光子实习 FPS PVP 开放世界地块 Blockout 白盒与地形引导；《闹鬼农场》150×150m 蓝图闭环', noteEn: 'Tencent IEG FPS PVP open-world blockouts & terrain; Haunted Farm 150×150m Blueprints' },
       { name: 'Figma', icon: 'figma', catZh: '关卡平面 Layout', catEn: '2D Level Layout', noteZh: '腾讯 IEG 光子实习日常主力：从 0 到 1 独立设计开放世界一/二级串联路网、POI 间距疏密与建筑折角平面 Layout', noteEn: 'Daily tool at Tencent IEG for 0-to-1 primary/secondary road networks, POI spacing & architectural layouts' },
       { name: 'Godot 4.7.2', mono: 'GD', catZh: '游戏引擎', catEn: 'Game Engine', noteZh: '《长夜守望者》无缝 3D 河谷关卡拓扑、73 处交互 POI 与完整可玩正式版联调', noteEn: 'The Long Watch seamless 3D valley topology, 73 POIs & playable Windows build' },
       { name: 'Tripo 3D', mono: '3D', catZh: '3D 资产白盒', catEn: '3D White-box', noteZh: '快速生成远古遗迹白盒占位模型，加速 3D 空间尺度与视线防遮挡验证', noteEn: 'Rapid 3D blockout meshes for spatial scale and camera occlusion checks' },
       { name: 'Procreate', mono: 'Pr', catZh: '手绘与原画', catEn: 'Digital Painting', noteZh: '手绘原创角色设定、建筑场景构图、分镜草图绘制与概念图后期精修', noteEn: 'Hand-drawn character sheets, architectural layouts, storyboards & paint-overs' },
       { name: '剪映 CapCut', icon: 'capcut', catZh: '影像与 PV 剪辑', catEn: 'Video Editing', noteZh: '与队友共同剪辑打磨《长夜守望者》5:30 实机 PV 与《狸》1:58 演示视频，剪辑 9:16 无畏契约水友赛集锦', noteEn: 'Co-edited 5:30 Long Watch PV & 1:58 Lico walkthrough with teammates; edited 9:16 VALORANT tournament reel' },
-      { name: 'Claude', icon: 'claude', catZh: '方案论证与工程', catEn: 'Critique & Code', noteZh: '玩法机制反驳论证、英雄数值模拟验算、交互导航站与版本风险看板辅助构建', noteEn: 'Adversarial mechanics critique, balance simulation & interactive dashboard tooling' },
-      { name: 'ChatGPT', icon: 'openai', catZh: '方案与生图词库', catEn: 'Ideation & Image', noteZh: '《金陵残梦》统一水墨金箔概念图提示词迭代与系统方案交叉推演', noteEn: 'Unified ink-gold concept art prompt iteration and multi-round system sparring' },
-      { name: 'Gemini', icon: 'googlegemini', catZh: '多模态核验', catEn: 'Multimodal AI', noteZh: '长篇策划文档一致性交叉校验与视频分镜拆解', noteEn: 'Long-context GDD consistency checks and video storyboard analysis' },
-      { name: 'DeepSeek', icon: 'deepseek', catZh: '在线知识库问答', catEn: 'Live Portfolio QA', noteZh: '驱动本作品集底部在线 AI 问答台（实时检索腾讯实习与 10 项作品细节）', noteEn: 'Powers this portfolio’s live Q&A assistant with full internship & project context' },
+      { name: 'DeepSeek', icon: 'deepseek', catZh: '在线知识库问答', catEn: 'Live Portfolio QA', noteZh: '用于作品集的在线问答，补充项目档案中的固定问答。', noteEn: 'Supports online portfolio Q&A alongside curated project answers.' },
       { name: 'Cursor', icon: 'cursor', catZh: '原型辅助构建', catEn: 'AI IDE', noteZh: '辅助搭建交互展示原型与批量文档图像处理脚本', noteEn: 'Rapid interactive web prototypes and automated asset tooling' },
       { name: '即梦 Seedance', mono: '即', catZh: '动态分镜', catEn: 'AI Animatics', noteZh: '《金陵残梦》112 秒概念 PV 图生视频动态镜头生成', noteEn: 'Image-to-video dynamic storyboard shots for the 112s Jinling concept PV' },
       { name: '可灵 Kling', mono: '灵', catZh: '动态分镜', catEn: 'AI Animatics', noteZh: '氛围镜头动态化实验与概念预告片镜头预演', noteEn: 'Atmospheric motion studies and concept animatic previews' },
@@ -927,8 +930,7 @@
       { name: 'Pinterest', icon: 'pinterest', catZh: '地标与建筑考据', catEn: 'Spatial Reference', noteZh: '收集现实地点地貌、真实建筑空间结构与关卡母题参考图板', noteEn: 'Real-world location topology, architectural flow and spatial motif curation' },
       { name: 'Canva', icon: 'canva', catZh: '协同宣发排版', catEn: 'Event Collateral', noteZh: '赛事与校园路演宣发物料、汇报文稿快速协同排版', noteEn: 'Tournament and campus roadshow collateral & collaborative decks' },
       { name: 'Python', icon: 'python', catZh: '数值模拟与脚本', catEn: 'Simulation & CLI', noteZh: '《玛卡薇》四步对局平衡模拟脚本与文档自动化处理', noteEn: 'Makavi 4-step combat balance simulation scripts & batch asset tooling' },
-      { name: 'GitHub', icon: 'github', catZh: '工程协作', catEn: 'Repo Hosting', noteZh: '多人游戏开发版本协作、作品集与在线风险看板源码管理', noteEn: 'Multi-person game repo collaboration and portfolio version control' },
-      { name: 'Git', icon: 'git', catZh: '版本控制', catEn: 'Version Control', noteZh: '日常游戏工程分支同步与资产提交管理', noteEn: 'Daily branch synchronization and game asset commit workflow' },
+      { name: 'Git / GitHub', icon: 'github', catZh: '版本管理与协作', catEn: 'Version control', noteZh: '用 Git 同步游戏工程分支、提交资产，和队友在 GitHub 上协作，管理作品集与风险看板的源码。', noteEn: 'I use Git for branches and asset commits, and GitHub to collaborate on games and manage my portfolio and risk dashboard.' },
       { name: 'Next.js', icon: 'nextdotjs', catZh: '交互展示框架', catEn: 'Web Framework', noteZh: '《金陵残梦》交互导航站与《版本风险看板》前端框架（AI 辅助工程）', noteEn: 'Jinling interactive hub & live PM risk dashboard frontend (AI-assisted)' },
       { name: 'React', icon: 'react', catZh: '状态化看板', catEn: 'UI Components', noteZh: '构建可交互策划演示面板与风险预警可视化组件（AI 辅助工程）', noteEn: 'Interactive design playbooks and risk visualization widgets (AI-assisted)' },
       { name: 'Node.js', icon: 'nodedotjs', catZh: '服务端接口', catEn: 'Serverless API', noteZh: '作品集 AI 知识库代理函数与自动化构建环境', noteEn: 'Serverless Q&A proxy function and local build runtime' },
@@ -1034,9 +1036,9 @@
         en: 'Currently Level Design Intern at Tencent IEG LIGHTSPEED BST (Oct 2026–Present); BA Digital Media Art at Hubei University (2025–2029, Academic Rank 1/120, 1st in major); No.1 overall graduate of Tencent LIGHTSPEED Co-Creation Camp Cohort 1.'
       },
       {
-        k: /\bai\b|工作流|工具|claude|deepseek|gpt|tripo|边界/i,
-        zh: '她的原则是「AI 做杠杆，不做拐杖」：用大模型做交叉反驳论证，用图像/视频工具与 Tripo 加速概念分镜和遗迹白盒，用辅助编程工具搭建看板与导航站；全部空间 Layout 推敲、机制取舍、事实核验与实测验收均由本人主导。',
-        en: 'Her rule: "AI as leverage, never a crutch." LLMs, generative media, Tripo and coding assistants accelerate iteration — while all spatial layouts, mechanical trade-offs, fact-checking and playtest QA are led firsthand.'
+        k: /\bai\b|工作流|工具|codex|claude\s*code|antigravity|反重力|agents?\b|deepseek|tripo|边界/i,
+        zh: '她熟练使用 Codex、Claude Code 和 Antigravity，分别用于搭建和调试交互原型、追踪脚本逻辑、拆分开发任务。玩法目标、空间布局和最终试玩验收由她自己把关。',
+        en: 'Cynthia is proficient in Codex for prototyping and debugging, Claude Code for tracing script logic, and Antigravity for task planning. She sets the design goals, makes layout decisions and validates the results through playtests.'
       },
       {
         k: /简历|综合简历|resume|\bcv\b/i,
@@ -1049,9 +1051,9 @@
         en: 'Her player library spans Narrative games (Edith Finch, Detroit, Life is Strange, Journey), Asymmetric Co-op (It Takes Two, A Way Out, Split Fiction), and Open-World / FPS / System Loops (Cyberpunk 2077, GTA5, Atomic Heart, VALORANT, Dave the Diver, Stardew Valley, Wild Rift 1,290+ matches).'
       },
       {
-        k: /联系|邮箱|电话|合作|岗位|contact|email|phone|hire/i,
-        zh: '开放交流方向：游戏策划（系统、关卡、叙事均可）、游戏项目统筹。邮箱 2062491054@qq.com（右侧联系方式条可一键复制），电话 135-5413-7459，GitHub @Cynthia-Mo-Ya。',
-        en: 'Open to Game Design (Systems, Level, Narrative) & Game Production! Email: 2062491054@qq.com, Phone: +86 135-5413-7459, GitHub: @Cynthia-Mo-Ya.'
+        k: /联系|微信|wechat|邮箱|电话|合作|岗位|contact|email|phone|hire/i,
+        zh: '开放交流方向：游戏策划（系统、关卡、叙事均可）、游戏项目统筹。微信 qquipzzeal，邮箱 2062491054@qq.com，点击对应的联系方式即可复制。电话 135-5413-7459，GitHub @Cynthia-Mo-Ya。',
+        en: 'Open to Game Design (Systems, Level, Narrative) & Game Production! WeChat: qquipzzeal, Email: 2062491054@qq.com, Phone: +86 135-5413-7459, GitHub: @Cynthia-Mo-Ya.'
       }
     ],
 
