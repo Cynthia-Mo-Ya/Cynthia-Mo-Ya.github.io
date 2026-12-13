@@ -297,7 +297,7 @@ body,
 }
 .pcb-kicker {
   color: var(--ink);
-  font: 400 clamp(1.4rem, 2.35vw, 2.18rem)/1.2 var(--font-print);
+  font: 400 clamp(1.4rem, 2.35vw, 2.18rem)/1.2 var(--font-cover-print);
 }
 .pcb-left h3 {
   font: 600 clamp(1rem, 1.7vw, 1.55rem)/1.25 var(--font-print);
@@ -430,7 +430,7 @@ html[lang="en"] .mwp-zh-title h2 {
 }
 @font-face {
   font-family: 'Cynthia Chapter Imprint';
-  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=25') format('woff2');
+  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=33') format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -656,8 +656,9 @@ html[lang="en"] .mwp-zh-title h2 {
 .ability-note { order: 2; font: 400 clamp(.88rem,1.5vw,1.35rem)/1.15 var(--font-label); }
 .ability-detail { min-width: 0; }
 .ability-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: clamp(40px,8vw,115px); }
-.ability-heading strong {
-  font: 400 clamp(1.6rem,4.2vw,5.4rem)/1 var(--font-display);
+.ability-heading h2 {
+  font: 400 clamp(1.6rem,4.45vw,5.4rem)/1.05 var(--font-cover-print);
+  letter-spacing: .04em;
   white-space: nowrap;
 }
 .section-ability .reading-sticker {
@@ -690,11 +691,13 @@ html[lang="en"] .mwp-zh-title h2 {
   .index-ink { position: static; margin: 0 auto 9px; }
   .section-ability .positioning-clean-board { grid-template-columns: minmax(0,1fr); }
   .ability-heading { margin-bottom: 20px; }
-  .ability-heading strong { white-space: normal; }
+  .ability-heading h2 { font-size: min(6.65vw, 2.65rem); white-space: normal; }
   .archive-sticker.work-file-label { position: relative; right: auto; bottom: auto; margin: 8px 0 0 auto; }
   .section-ability .reading-sticker { position: relative; top: auto; left: auto; margin: 5px auto 0 0; }
   .pcs-title-wrap .project-ink { position: static; margin: 7px auto 0; }
-  .toolkit-ink { top: 52px; width: 24px; }
+  .toolkit-ink { top: 24px; width: 24px; }
+  #skills .esh-kicker { padding-right:28px; font-size:clamp(.5rem,2.45vw,.68rem); }
+  #skills .esh-title-row h2 { font-size:clamp(1.32rem,7.1vw,1.85rem); text-wrap:balance; }
 }
 @media (max-width: 420px) {
   .el-hero-cover { width: 100%; padding: 17px; }
@@ -744,7 +747,7 @@ html[lang="en"] .mwp-zh-title h2 {
   border-radius: 8px;
   transform: rotate(-1deg);
 }
-.identity-file:hover,
+.identity-file.ink-hover,
 .identity-file:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .if-name {
   position: absolute;
@@ -799,9 +802,45 @@ html[lang="en"] .mwp-zh-title h2 {
   letter-spacing: .015em;
 }
 .identity-copy h2 { margin-bottom: 8px; }
-.identity-detail { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.identity-detail { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: clamp(32px,7.5cqi,46px); }
 .identity-detail .archive-ink-icon { width: clamp(40px,5vw,66px); }
-.identity-detail .red-square-pass-stamp { margin: 0; }
+/* Keep the landing point independent of the moving face of the stamp. */
+.stamp-seat {
+  position: relative;
+  flex: none;
+  left: clamp(0px, (100vw - 980px) * .14, 64px);
+  top: clamp(12px, 4.6cqi, 26px);
+  margin-right: 2%;
+}
+@media (max-width: 960px) {
+  .stamp-seat { margin-right: 4%; }
+}
+@media (max-width: 640px) {
+  .identity-detail { padding-bottom: 46px; }
+  .stamp-seat { margin-right: 2%; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .stamp-seat.awaiting-stamp .red-square-pass-stamp { opacity: 0; pointer-events: none; }
+  .stamp-seat.stamped .red-square-pass-stamp { animation: verify-stamp .41s both; }
+  .stamp-seat.stamped::before {
+    content:"";position:absolute;inset:-8%;pointer-events:none;
+    background:radial-gradient(ellipse,#4a1d135e,transparent 69%);
+    animation:stamp-shadow .41s both;
+  }
+  @keyframes verify-stamp {
+    0% { opacity:0; transform:translate(-16px,-72px) rotate(-26deg) scale(1.72); animation-timing-function:ease-in; }
+    28% { opacity:1; animation-timing-function:cubic-bezier(.5,0,.9,.6); }
+    57% { transform:translate(0,2px) rotate(-18deg) scale(.925); animation-timing-function:ease-out; }
+    76% { transform:translate(0,-2px) rotate(-17deg) scale(1.035); }
+    100% { opacity:1; transform:rotate(-18deg); }
+  }
+  @keyframes stamp-shadow {
+    0%,100% { opacity:0; }
+    30% { opacity:.45; transform:translateY(12px) rotate(-18deg) scale(1.18); }
+    54% { opacity:1; transform:rotate(-18deg) scale(1); }
+    61% { opacity:0; }
+  }
+}
 @media (max-width: 640px) {
   .section-cards { min-height: calc(100svh - var(--nav-h)); }
   .section-portrait { padding-block: calc(var(--paper-inset) + 20px); }
@@ -830,6 +869,18 @@ html[lang="en"] .el-mega-title {
   font-size: clamp(1rem, 3.1vw, 3.95rem);
 }
 html:lang(en) .section-origin .mwp-zh-title h2 { font-size: clamp(1.25rem, 2.05vw, 2.35rem); }
+@media (max-width: 460px) {
+  .section-origin .meg-big {
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.15;
+    padding-right: 32px;
+  }
+}
+@media (max-width: 360px) {
+  .section-origin .mwp-header { grid-template-columns: minmax(0,1fr); }
+  html:lang(zh) .mwp-zh-title br { display: none; }
+}
 .identity-copy { container-type: inline-size; }
 .identity-copy h2,
 .identity-copy .pcb-thirds p {
@@ -850,10 +901,32 @@ html:lang(en) .identity-copy .pcb-thirds p {
 .el-sheet-surface[lang="en"] .el-portfolio-title { font-size: clamp(1.15rem, 3vw, 2.55rem); letter-spacing: .045em; }
 .el-sheet-surface[lang="en"] .el-binding-warn,
 .el-sheet-surface[lang="en"] .red-oval-stamp b { font-family: var(--font-label); }
-.hero-stickers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Keep the badge, title and detail baselines aligned on all three slips. */
+.hero-main { container: hero-info / inline-size; }
+.hero-stickers { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px 10px; }
+.hero-stickers .hs-card { container:slip / inline-size; min-width:0; padding:12px clamp(10px,1.85cqi,14px); text-wrap:balance; }
+.hero-stickers .hs-badge { width:fit-content; font-size:clamp(.625rem,6.5cqi,.73rem); letter-spacing:.035em; }
+.hero-stickers .hs-primary-tencent .hs-badge { padding-inline:5px; }
+.hero-stickers .hs-title { font-size:clamp(.92rem,9.6cqi,1.1rem); line-height:1.34; }
+.hero-stickers .hs-sub { font-size:clamp(.72rem,7.1cqi,.8rem); }
+/* Put the achievement on its own line instead of splitting a name in half. */
+@container slip (max-width:232px) {
+  .hs-divider { display:block; font-size:0; line-height:0; }
+  html:lang(en) .hs-title { font-size:clamp(.84rem,8.75cqi,1rem); }
+}
+@supports(grid-template-rows:subgrid) {
+  .hero-stickers .hs-card { display:grid; grid-row:span 3; grid-template-rows:subgrid; align-items:start; row-gap:6px; }
+}
+@container hero-info (max-width:499px) {
+  .hero-stickers { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:10px; }
+  .hero-stickers .hs-card:first-child { grid-column:1 / -1; }
+}
+@container hero-info (max-width:309px) {
+  .hero-stickers { grid-template-columns:minmax(0,1fr); }
+  .hero-stickers .hs-card { padding-block:8px; row-gap:3px; }
+}
 @media (max-width: 460px) {
   .el-sheet-surface[lang="en"] .el-role-chip { font-size: .65rem; }
-  .hero-stickers { grid-template-columns: minmax(0, 1fr); }
 }
 
 
@@ -867,3 +940,52 @@ html:lang(en) .identity-copy .pcb-thirds p {
 .dsb-frame:focus-visible, .dsb-track:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .dsb-page-number { display: block; padding-top: 5px; font: .68rem var(--font-label); color: var(--ink-muted); }
 .dsb-doc-link { margin-top: 10px; }
+
+/* A single ledger for the AI tools and the complete two-row collection. */
+.skills-icon-board { container: toolkit / inline-size; display:flex; flex-direction:column; }
+#skills .wfc-pill { gap:12px; align-items:flex-start; padding:15px; }
+#skills .wfc-num { color:var(--seal-red); background:none; border:1px solid currentColor; transform:rotate(-5deg); font:400 14px var(--font-label); }
+#skills .wfc-txt strong { font-size:1rem; line-height:1.4; }
+#skills .wfc-txt small { font-size:.86rem; line-height:1.56; margin-top:5px; color:var(--ink-soft); }
+.ai-lineup { display:flex; align-items:center; gap:6px 16px; flex-wrap:wrap; margin-bottom:18px; }
+.ai-lineup span { font:600 .8rem/1.35 var(--font-print); color:var(--seal-red); border:1px solid currentColor; padding:3px 9px; transform:rotate(-2deg); }
+.ai-lineup button {
+  position:relative; border:0; padding:5px 0; background:none;
+  color:var(--ink); font:400 clamp(.98rem,1.4vw,1.25rem)/1.2 var(--font-cover-print);
+}
+.ai-lineup button::after {
+  content:""; position:absolute; inset:auto 0 0; height:6px; background:var(--ink-red);
+  mask:var(--understroke) center / 100% 100% no-repeat;
+  clip-path:inset(0 100% 0 0);transition:clip-path .2s;
+}
+.ai-lineup button:is(.active,.ink-hover,:focus-visible)::after { clip-path:inset(0); }
+.ai-lineup button.active { color:var(--ink-red); }
+.sib-icon-btn.agent-tool:not(.active,.ink-hover,:focus-visible,:active) { color:var(--ink-red); border-color:#a8322d80; background:#fff7ed; }
+.sib-icon-btn.active { background:var(--chalk-bg,var(--ink)); border-color:var(--chalk-bg,var(--ink)); }
+.sib-hover-card { background:var(--sheet-cream); align-items:center; }
+.sib-hover-card p { font-size:.9rem; line-height:1.65; }
+.sib-ro-head { flex-wrap:wrap; }
+.sib-ro-head em { font-size:.77rem; }
+@container toolkit (max-width:839px) {
+  .sib-icons-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+  .ai-lineup { gap:6px 12px; }
+  .sib-tooltip { display:none; }
+}
+@container toolkit (max-width:426px) {
+  .sib-icons-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+  .ai-lineup { order:-2; margin-bottom:12px; gap:5px 10px; }
+  .ai-lineup button { white-space:nowrap; font-size:clamp(.75rem,5cqi,.92rem); }
+  .ai-lineup span { padding:2px 5px; font-size:.74rem; }
+  .sib-hover-card { order:-1; margin:0 0 12px; padding:12px; min-height:8.85rem; align-content:center; }
+  .sib-hover-card p { font-size:.86rem; line-height:1.53; }
+  html:lang(en) .sib-hover-card { min-height:10rem; }
+}
+@container toolkit (max-width:348px) {
+  .ai-lineup { display:grid; grid-template-columns:repeat(3,max-content); justify-content:space-between; }
+  .ai-lineup span { grid-column:1/-1; justify-self:start; }
+}
+@media(max-width:640px) {
+  #skills .skills-icon-board { padding:14px 12px; }
+  #skills .wfc-pill { padding:10px 12px; }
+  #skills .wfc-txt small { margin-top:2px; }
+}
