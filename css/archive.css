@@ -2,7 +2,7 @@
    - Zero cursive/decorative handwriting fonts; clean Song/Noto Serif + Cormorant + CourierPrime + Sans
    - Giant Opening Cover Typography
    - Hero Kraft Archival Envelope + Blurred Slide-Out Single Resume Choreography
-   - Pure-Icon 25-Tool Matrix with Hover Tooltips & Readout
+   - Pure-Icon Tool Matrix with Hover Tooltips & Readout
    - Centered Editorial THANK YOU + Prominent Closing AI Query Desk
 */
 @font-face {
@@ -54,7 +54,7 @@
   --slate-ink: #1E365C;
   --gutter-w: 48px;
   --nav-h: 58px;
-  --flip-runway: 78vh;
+  --flip-runway: max(420px, 100svh);
 
   --font-song: 'SongHeavy', 'NotoSerifSC', 'STZhongsong', 'SimSun', serif;
   --font-serif: 'Cormorant', 'NotoSerifSC', Georgia, 'Times New Roman', serif;
@@ -628,7 +628,6 @@ img, video { display: block; max-width: 100%; }
 .hs-card:nth-child(1) { transform: rotate(-0.8deg); border-top: 4px solid var(--seal-red); }
 .hs-card:nth-child(2) { transform: rotate(0.7deg); border-top: 4px solid var(--ink); }
 .hs-card:nth-child(3) { transform: rotate(-0.5deg); border-top: 4px solid var(--kraft-dark); }
-.hs-card:hover { transform: translateY(-4px) rotate(0deg); }
 .hs-primary-tencent {
   background: #FFFDF8;
   box-shadow: 4px 5px 0 rgba(184, 41, 37, 0.2);
@@ -672,7 +671,7 @@ img, video { display: block; max-width: 100%; }
   border-bottom: 1.5px solid var(--ink);
   transition: transform 0.2s;
 }
-.hero-scroll-cue:hover { transform: translateY(2px); }
+.hero-scroll-cue.ink-hover { transform: translateY(2px); }
 
 /* Right Column: Tactile Kraft Archival Resume Envelope (100% Full-Surface Clickable, Zero 3D Z-Plane Clipping) */
 .hero-side {
@@ -723,8 +722,7 @@ img, video { display: block; max-width: 100%; }
   letter-spacing: 0.1em;
   color: var(--seal-red);
 }
-.hero-envelope-wrap:hover .hke-peek-sheet,
-.hero-kraft-envelope:hover .hke-peek-sheet {
+.hero-envelope-wrap.ink-hover .hke-peek-sheet {
   transform: translateX(14px);
 }
 
@@ -1104,28 +1102,39 @@ img, video { display: block; max-width: 100%; }
   color: var(--ink-soft);
 }
 .red-square-pass-stamp {
-  align-self: flex-start;
-  border: 2.5px solid var(--seal-red);
-  padding: 5px 14px;
+  position: relative;
+  flex: none;
   color: var(--seal-red);
+  border: 2px solid currentColor;
+  padding: .47em .72em .37em;
+  transform: rotate(-18deg);
+  font: 400 clamp(26px, 7.45cqi, 40px)/1.14 var(--font-cover-print);
   text-align: center;
-  transform: rotate(-3deg);
-  box-shadow: inset 0 0 0 1px var(--seal-red);
-  margin-top: 4px;
+  white-space: nowrap;
+  font-synthesis: none;
+}
+.red-square-pass-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid currentColor;
+  pointer-events: none;
 }
 .red-square-pass-stamp b {
   display: block;
-  font-family: var(--font-song);
-  font-size: 1.2rem;
-  letter-spacing: 0.14em;
+  font-weight: 400;
+  letter-spacing: .13em;
+  padding-left: .13em;
 }
 .red-square-pass-stamp small {
   display: block;
-  font-family: var(--font-type);
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  margin-top: .1em;
+  font-size: .52em;
+  line-height: 1;
+  letter-spacing: .21em;
+  padding-left: .21em;
 }
+html:lang(en) .red-square-pass-stamp { font-size: clamp(21px, 6.6cqi, 36px); }
 
 .core-powers-grid {
   display: grid;
@@ -1226,8 +1235,8 @@ table.exam-score-table {
   width: 100%;
   height: 100%;
 }
-.exam-score-table th:not(.est-head):hover,
-.exam-score-table td:not(.est-head):hover {
+.exam-score-table th:not(.est-head):has(a.ink-hover),
+.exam-score-table td:not(.est-head):has(a.ink-hover) {
   background: var(--ink);
   color: var(--sheet-cream);
 }
@@ -1261,7 +1270,7 @@ table.exam-score-table {
   gap: 10px;
   transition: transform 0.24s var(--ease-paper), box-shadow 0.24s var(--ease-paper), border-color 0.24s;
 }
-.ac-card:hover {
+.ac-card.ink-hover {
   transform: translateY(-5px);
   box-shadow: 5px 9px 0 rgba(184, 41, 37, 0.2);
   border-color: var(--seal-red);
@@ -1278,7 +1287,7 @@ table.exam-score-table {
   object-fit: cover;
   transition: transform 0.42s var(--ease-paper);
 }
-.ac-card:hover .ac-mat img { transform: scale(1.04); }
+.ac-card.ink-hover .ac-mat img { transform: scale(1.04); }
 .ac-num {
   position: absolute;
   top: 8px;
@@ -1756,7 +1765,7 @@ table.exam-score-table {
   font-weight: 600;
 }
 .dsb-tab.active,
-.dsb-tab:hover {
+.dsb-tab.ink-hover {
   background: var(--ink);
   color: var(--sheet-cream);
 }
@@ -1771,7 +1780,7 @@ table.exam-score-table {
   font-size: 1.05rem;
   font-weight: 700;
 }
-.dsb-nav-btns button:hover {
+.dsb-nav-btns button.ink-hover {
   background: var(--ink);
   color: var(--sheet-cream);
 }
@@ -1785,7 +1794,7 @@ table.exam-score-table {
   display: flex;
   gap: 12px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding: 7px 3px 9px;
   scrollbar-width: thin;
 }
 .dsb-frame {
@@ -1797,7 +1806,7 @@ table.exam-score-table {
   cursor: zoom-in;
   transition: transform 0.18s, border-color 0.18s;
 }
-.dsb-frame:hover {
+.dsb-frame.ink-hover {
   transform: translateY(-3px);
   border-color: var(--seal-red);
 }
@@ -1838,16 +1847,16 @@ table.exam-score-table {
   transition: background 0.16s, color 0.16s;
 }
 .archival-btn.primary,
-.archival-btn:hover {
+.archival-btn.ink-hover {
   background: var(--ink);
   color: var(--sheet-cream);
 }
-.archival-btn.primary:hover {
+.archival-btn.primary.ink-hover {
   background: var(--seal-red);
   border-color: var(--seal-red);
 }
 
-/* ══════════ SECTION 04: COMPACT WORKFLOW + PURE-ICON 25-TOOL BOARD + PLAYER LIBRARY ══════════ */
+/* ══════════ SECTION 04: COMPACT WORKFLOW + PURE-ICON TOOL BOARD + PLAYER LIBRARY ══════════ */
 .wf-compact-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1886,7 +1895,7 @@ table.exam-score-table {
   margin-top: 2px;
 }
 
-/* Pure-Icon 25-Tool Matrix — Icons Only, Hover/Tap Reveals Name & Function! */
+/* Pure-Icon Tool Matrix — Icons Only, Hover/Tap Reveals Name & Function! */
 .skills-icon-board {
   background: var(--sheet-cream);
   border: 1.5px solid var(--rule);
@@ -1895,12 +1904,13 @@ table.exam-score-table {
 }
 .sib-icons-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(6px, .7vw, 10px);
 }
 .sib-icon-btn {
   position: relative;
-  height: 62px;
+  min-width: 0;
+  height: clamp(50px, 4.65vw, 66px);
   border: 1px solid var(--rule-soft);
   background: var(--exam-paper);
   display: flex;
@@ -1909,7 +1919,7 @@ table.exam-score-table {
   color: var(--ink);
   transition: background 0.16s, color 0.16s, transform 0.16s, border-color 0.16s;
 }
-.sib-icon-btn:hover,
+.sib-icon-btn.ink-hover,
 .sib-icon-btn.active {
   background: var(--ink);
   color: var(--sheet-cream);
@@ -1966,7 +1976,7 @@ table.exam-score-table {
   border: 5px solid transparent;
   border-top-color: var(--seal-red);
 }
-.sib-icon-btn:hover .sib-tooltip,
+.sib-icon-btn.ink-hover .sib-tooltip,
 .sib-icon-btn:focus-visible .sib-tooltip {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
@@ -2003,8 +2013,8 @@ table.exam-score-table {
   font-weight: 700;
 }
 .sib-hover-card p {
-  flex: 1;
-  min-width: 240px;
+  flex: 1 1 320px;
+  min-width: 0;
   font-size: 0.8rem;
   color: var(--ink-soft);
   line-height: 1.5;
@@ -2173,7 +2183,7 @@ table.exam-score-table {
   font-weight: 600;
   transition: background 0.15s, color 0.15s;
 }
-.acs-chip:hover {
+.acs-chip.ink-hover {
   background: var(--ink);
   color: var(--sheet-cream);
 }
@@ -2221,7 +2231,7 @@ table.exam-score-table {
   font-size: 0.8rem;
   font-weight: 700;
 }
-.acs-form button:hover { background: var(--seal-red); }
+.acs-form button.ink-hover { background: var(--seal-red); }
 
 .kbs-contact-col {
   display: flex;
@@ -2229,121 +2239,6 @@ table.exam-score-table {
   justify-content: flex-start;
   gap: 14px;
 }
-.kbs-open-card {
-  background: var(--sheet-cream);
-  border: 1.5px solid var(--rule);
-  padding: 20px 22px;
-  box-shadow: 0 12px 28px rgba(32, 20, 10, 0.16);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.kbs-open-card small,
-.kbs-status-card small {
-  font-family: var(--font-type);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--seal-red);
-}
-.kbs-open-card strong {
-  font-family: var(--font-song);
-  font-size: 1.14rem;
-  line-height: 1.45;
-}
-.kbs-status-card {
-  background: var(--sheet-cream);
-  border: 1.5px solid var(--rule);
-  padding: 16px 22px;
-  box-shadow: 0 10px 24px rgba(32, 20, 10, 0.14);
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 9px;
-}
-.ksc-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.ksc-list li {
-  position: relative;
-  padding-left: 13px;
-  font-size: 0.79rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
-}
-.ksc-list li::before {
-  content: '▪';
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--seal-red);
-}
-.kbs-resume-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.kbs-resume-btn {
-  padding: 9px 15px;
-  border: 1.5px solid var(--rule);
-  background: var(--ink);
-  color: var(--sheet-cream);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-.kbs-resume-btn:hover { background: var(--seal-red); border-color: var(--seal-red); }
-.kbs-resume-btn.secondary {
-  background: transparent;
-  color: var(--ink);
-}
-.kbs-resume-btn.secondary:hover {
-  background: var(--ink);
-  color: var(--sheet-cream);
-}
-
-.kbs-tape-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-.washi-tape-row {
-  background: #F4EFE6;
-  border: 1.5px solid var(--rule);
-  padding: 13px 18px;
-  display: grid;
-  grid-template-columns: 84px 1fr auto;
-  align-items: center;
-  gap: 12px;
-  text-align: left;
-  box-shadow: 3px 4px 0 rgba(34, 22, 12, 0.18);
-  transition: transform 0.2s var(--ease-paper), background 0.2s;
-}
-.washi-tape-row:nth-child(1) { transform: rotate(-0.5deg); }
-.washi-tape-row:nth-child(2) { transform: rotate(0.4deg); }
-.washi-tape-row:nth-child(3) { transform: rotate(-0.3deg); }
-.washi-tape-row:hover {
-  transform: translateX(6px) rotate(0deg);
-  background: #FFF;
-}
-.wtr-label {
-  font-family: var(--font-type);
-  font-size: 0.68rem;
-  color: var(--ink-muted);
-}
-.wtr-val {
-  font-family: var(--font-type);
-  font-size: 0.92rem;
-}
-.wtr-hint {
-  font-style: normal;
-  font-size: 0.72rem;
-  color: var(--seal-red);
-}
-
 .kbs-footer {
   width: 100%;
   padding-top: 18px;
@@ -2692,7 +2587,6 @@ table.exam-score-table {
   .archival-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .mwp-answer-area { grid-template-columns: 1fr; }
   .vhs-top-right { position: static; margin-bottom: 12px; }
-  .washi-tape-row { grid-template-columns: 1fr; gap: 4px; }
   .doc-strip-tall-art .dsb-frame { width: 290px; }
   .doc-strip-tall-art .dsb-frame img { height: 168px; }
   .sib-tooltip { display: none; }
