@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" fill="none" stroke="#362f24" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <pattern id="etch" width="4.3" height="4.3" patternUnits="userSpaceOnUse"><path d="M-1 1l2 -2M0 4.3L4.3 0M3.3 5.3l2 -2" stroke="#675d51" stroke-width=".7"/></pattern>
+  <pattern id="red" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M-1 -1L5 5" stroke="#ab3327" stroke-width=".86"/></pattern>
+  <marker id="arrow" orient="auto" viewBox="0 0 9 8" refX="8" refY="4" markerHeight="5" markerWidth="6"><path d="M0 0L9 4L0 8L2 4Z" fill="#aa2f23" stroke="none"/></marker>
+</defs>
+<path d="M4 9h8M8 5v8M288 9h8M292 5v8M4 87h8M8 83v8M288 87h8M292 83v8" stroke-opacity=".68" stroke-width=".85"/>
+<path d="M23 51l117-41 140 47-110 36Zm5-10 142 49m-43-82 149 51M69 75l180-62m-199 53 161-55" stroke-dasharray="4 4" stroke-width=".8" opacity=".65"/><g transform="translate(133 33)" stroke="#362f24">
+    <path d="M0 0l-21 -7.35v-16l23 -8.049999999999999l21 7.35v16Z" fill="#f1ede6"/>
+    <path d="M0 0l23 -8.049999999999999v-16L0 -16z" fill="url(#etch)"/>
+    <path d="M-21 -23.35L0 -16V0M0 -16l23 -8.049999999999999"/></g><g transform="translate(168 44)" stroke="#362f24">
+    <path d="M0 0l-28 -9.799999999999999v-18l23 -8.049999999999999l28 9.799999999999999v18Z" fill="#f1ede6"/>
+    <path d="M0 0l23 -8.049999999999999v-18L0 -18z" fill="url(#etch)"/>
+    <path d="M-28 -27.799999999999997L0 -18V0M0 -18l23 -8.049999999999999"/></g><g transform="translate(96 45)" stroke="#362f24">
+    <path d="M0 0l-25 -8.75v-24l25 -8.75l25 8.75v24Z" fill="#f1ede6"/>
+    <path d="M0 0l25 -8.75v-24L0 -24z" fill="url(#etch)"/>
+    <path d="M-25 -32.75L0 -24V0M0 -24l25 -8.75"/></g><g transform="translate(201 53)" stroke="#aa2f23">
+    <path d="M0 0l-23 -8.049999999999999v-34l20 -7.0l23 8.049999999999999v34Z" fill="#f1ede6"/>
+    <path d="M0 0l20 -7.0v-34L0 -34z" fill="url(#red)"/>
+    <path d="M-23 -42.05L0 -34V0M0 -34l20 -7.0"/></g><g transform="translate(57 57)" stroke="#362f24">
+    <path d="M0 0l-27 -9.45v-19l20 -7.0l27 9.45v19Z" fill="#f1ede6"/>
+    <path d="M0 0l20 -7.0v-19L0 -19z" fill="url(#etch)"/>
+    <path d="M-27 -28.45L0 -19V0M0 -19l20 -7.0"/></g><g transform="translate(135 59)" stroke="#362f24">
+    <path d="M0 0l-29 -10.149999999999999v-15l25 -8.75l29 10.149999999999999v15Z" fill="#f1ede6"/>
+    <path d="M0 0l25 -8.75v-15L0 -15z" fill="url(#etch)"/>
+    <path d="M-29 -25.15L0 -15V0M0 -15l25 -8.75"/></g><g transform="translate(242 67)" stroke="#362f24">
+    <path d="M0 0l-27 -9.45v-23l22 -7.699999999999999l27 9.45v23Z" fill="#f1ede6"/>
+    <path d="M0 0l22 -7.699999999999999v-23L0 -23z" fill="url(#etch)"/>
+    <path d="M-27 -32.45L0 -23V0M0 -23l22 -7.699999999999999"/></g><g transform="translate(95 70)" stroke="#362f24">
+    <path d="M0 0l-30 -10.5v-24l19 -6.6499999999999995l30 10.5v24Z" fill="#f1ede6"/>
+    <path d="M0 0l19 -6.6499999999999995v-24L0 -24z" fill="url(#etch)"/>
+    <path d="M-30 -34.5L0 -24V0M0 -24l19 -6.6499999999999995"/></g><g transform="translate(170 84)" stroke="#362f24">
+    <path d="M0 0l-20 -7.0v-21l25 -8.75l20 7.0v21Z" fill="#f1ede6"/>
+    <path d="M0 0l25 -8.75v-21L0 -21z" fill="url(#etch)"/>
+    <path d="M-20 -28.0L0 -21V0M0 -21l25 -8.75"/></g><g transform="translate(208 77)" stroke="#362f24">
+    <path d="M0 0l-14 -4.8999999999999995v-13l19 -6.6499999999999995l14 4.8999999999999995v13Z" fill="#f1ede6"/>
+    <path d="M0 0l19 -6.6499999999999995v-13L0 -13z" fill="url(#etch)"/>
+    <path d="M-14 -17.9L0 -13V0M0 -13l19 -6.6499999999999995"/></g><path d="M198 12V4l10 1-10 3" stroke="#aa2f23" fill="#aa2f23"/>
+<path d="M114 83l71-25 22 7" marker-end="url(#arrow)" stroke="#aa2f23" stroke-width="2.2" stroke-dasharray="5 4"/>
+<path d="M150 70L72 43" stroke="#aa2f23" stroke-width="1.45" stroke-dasharray="3 3.65"/>
+<path d="M114 83L195 13" stroke="#aa2f23" opacity=".8" stroke-width="1.15" stroke-dasharray="2 4"/>
+<circle cx="114" cy="83" r="4.3" fill="#aa2f23" stroke="none"/><circle cx="150" cy="70" r="3.25" fill="#f1ede6" stroke="#aa2f23"/>
+</svg>

@@ -14,7 +14,7 @@
 .answer-copy{align-self:flex-start;color:var(--ink-red);font:600 .875rem/1.6 var(--font-print);border-bottom:1px solid}
 .answer-copy.ink-hover{color:var(--ink)}
 .closing-chat-log{min-height:112px;max-height:none;flex:1 1 0}
-.contact-index{display:grid;gap:9px;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,1fr);flex:1}
+.contact-index{display:grid;gap:9px;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,1fr);flex:1}
 .contact-slip{
  --tilt:-.75deg;--accent:#9e3027;--mark:#e7bc68;--paper:#fff8e9;
  --ruling:repeating-linear-gradient(0deg,transparent 0 16px,#315b8429 16px 17px);
@@ -52,7 +52,6 @@
  height:65%;border-left:1px dashed #6a5a4870;font:600 .875rem/1.15 var(--font-print);color:var(--ink-red)
 }
 .slip-action span{display:block}
-.slip-mobile .slip-art{justify-self:center}
 .slip-email .slip-art{max-width:93%}
 .slip-resume .slip-art{margin-left:8%}
 .slip-art{
@@ -77,9 +76,6 @@
  width:132%;height:120%;border-radius:50% 47%;border:2px solid #347661;left:-15%;top:-11%;transform:rotate(-4deg);
  clip-path:polygon(0 0,68% 0,68% 32%,78% 32%,78% 0,100% 0,100% 100%,0 100%)
 }
-.slip-mobile{--accent:#933d31;--paper:#ffefe3;--mark:#eb9a7c88;--ruling:repeating-linear-gradient(0deg,transparent 0 18px,#c4624138 18px 19px)}
-.slip-mobile .slip-art::before{height:10%;top:80%;rotate:-1deg}
-.slip-mobile .slip-art::after{height:9%;width:60%;background:#b4483d90;top:86%;left:26%;rotate:-2deg;clip-path:polygon(0 40%,97% 0,100% 60%,2% 100%)}
 .slip-github{--accent:#322314;--paper:#fff7e6;--mark:#f7c757;--tilt:.6deg;
  --ruling:repeating-linear-gradient(0deg,#765b3525 0 1px,transparent 1px 9px),repeating-linear-gradient(90deg,#765b3525 0 1px,transparent 1px 9px)}
 .slip-github .slip-art::after,.slip-wechat .slip-art:before{rotate:-2deg}

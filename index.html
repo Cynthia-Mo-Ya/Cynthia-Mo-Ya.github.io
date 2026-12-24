@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.svg?v=archive-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=archive-1" sizes="180x180">
   <title>莫心雅个人作品集 · CYNTHIA MO · 游戏策划（系统·关卡·叙事） × 项目统筹 × 视觉表达</title>
-  <meta name="description" content="莫心雅（Cynthia Mo）个人作品集 — 腾讯 IEG 光子工作室群 BST 创想中心实习在岗，湖北大学数字媒体艺术专业第一（1/120），腾讯光子光核共创营一期结业总分第一。代表作《金陵残梦》《长夜守望者》《狸的旅行日记》《闹鬼农场》《玛卡薇》等。">
+  <meta name="description" content="莫心雅（Cynthia Mo）个人作品集 — 腾讯 IEG 光子工作室群 BST 创想中心实习在岗，湖北大学数字媒体艺术专业第一（1/120），腾讯光子光核共创营一期结业总分第一。代表作《一腚要发柴》《长夜守望者》《金陵残梦》《狸的旅行日记》《闹鬼农场》《玛卡薇》等。">
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     addEventListener('pageshow', () => {
@@ -15,12 +15,20 @@
     });
   </script>
   <style>
-    /* Paint only the paper beneath the cover, even before the main styles load. */
-    .hero-sheet[inert] .hero-inner { visibility:hidden; opacity:0; }
+    /* Low-bandwidth paper fallback. */
+    #loaderSheetSurface {
+      --kraft-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='146' height='146'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.64' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.35' d='M0 0h146v146H0z'/%3E%3C/svg%3E");
+    }
+    #loaderSheetSurface { background: url('/art/archive-kraft-folded.webp') center top / max(750px, 100vw) auto repeat-y, var(--kraft-grain) repeat, #d3b288; }
+    #loaderCurlShadow, #loaderCurlFlap { opacity:0; }
+    #envelopeLoader[hidden] {display:none}
+    .hero-sheet > .hero-inner {opacity:1;visibility:visible}
   </style>
-  <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=33" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/archive.css?v=35">
-  <link rel="stylesheet" href="/css/archive-paper.css?v=35">
+  <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=20261224i" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/art/archive-kraft-folded.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="/art/archive-white.webp" as="image">
+  <link rel="stylesheet" href="/css/archive.css?v=20261222b">
+  <link rel="stylesheet" href="/css/archive-paper.css?v=20261224i">
   <style>
     .hero-side { padding-top: 56px; }
     @font-face {
@@ -54,19 +62,19 @@
       mask: var(--portrait) center / 100% 100% no-repeat;
     }
   </style>
-  <link rel="stylesheet" href="/css/upgrade.css?v=35">
-  <link rel="stylesheet" href="/css/contact.css?v=32">
-  <link rel="stylesheet" href="/css/ink.css?v=35">
+  <link rel="stylesheet" href="/css/upgrade.css?v=20261224i">
+  <link rel="stylesheet" href="/css/contact.css?v=20261222b">
+  <link rel="stylesheet" href="/css/ink.css?v=20261222b">
 </head>
 <body>
 
-  <!-- Custom Tactile Archival Ring Cursor -->
+  <noscript><style>#envelopeLoader{display:none} #top{pointer-events:auto}</style><p><a href="/assets/pdf/莫心雅_简历.pdf?v=20261224j">打开简历 PDF</a></p></noscript>
   <div class="ring-cursor" id="ringCursor" aria-hidden="true"><i></i></div>
 
   <div class="archive-toast" role="status" aria-live="polite"></div>
 
   <!-- ══════════ OPENING SEALED KRAFT COVER (Rolls Upward from Bottom Like Real Paper on Ready or Click) ══════════ -->
-  <div class="envelope-loader" id="envelopeLoader">
+  <div class="envelope-loader" id="envelopeLoader" role="button" tabindex="0" aria-label="翻开封面">
     <div class="kraft-curl-shadow" id="loaderCurlShadow" aria-hidden="true"></div>
     <div class="el-sheet-surface kraft-surface" lang="en" id="loaderSheetSurface">
       <div class="el-gutter" aria-hidden="true">
@@ -74,7 +82,7 @@
       </div>
 
       <div class="el-hero-cover">
-        <img class="archive-ink-icon opening-ink" src="/art/marks/archive.webp" alt="" aria-hidden="true" width="96" height="96">
+        <img class="archive-ink-icon opening-ink" fetchpriority="high" src="/art/marks/archive.webp" alt="" aria-hidden="true" width="96" height="96">
         <h1 class="el-mega-title">Cynthia Mo</h1>
         <p class="el-portfolio-title">Personal Portfolio</p>
 
@@ -89,9 +97,7 @@
         </div>
 
         <div class="el-progress-wrap">
-          <div class="el-progress-track">
-            <div class="el-progress-fill" id="loaderBarFill"></div>
-          </div>
+          <span class="el-progress-track" aria-hidden="true"><span class="el-progress-fill" id="openingProgress"></span></span>
           <span class="el-enter-hint">Click to open ↓</span>
         </div>
       </div>
@@ -124,44 +130,54 @@
       <div class="sn-group">
         <button class="sn-parent" type="button"><span data-ui="navGame">游戏与关卡</span> ▾</button>
         <div class="sn-dropdown">
-          <a href="#jinling">01 · 金陵残梦</a>
+          <a href="#forest">01 · 一腚要发柴</a>
           <a href="#longwatch">02 · 长夜守望者 (Godot)</a>
-          <a href="#lico">03 · 狸的旅行日记</a>
-          <a href="#farm">04 · 闹鬼农场 (UE5.8)</a>
-          <a href="#moba">05 · 玛卡薇 · 缚命船医</a>
+          <a href="#jinling">03 · 金陵残梦</a>
+          <a href="#lico">04 · 狸的旅行日记</a>
+          <a href="#farm">05 · 闹鬼农场 (UE5.8)</a>
+          <a href="#moba">06 · 玛卡薇 · 缚命船医</a>
         </div>
       </div>
       <div class="sn-group">
         <button class="sn-parent" type="button"><span data-ui="navPm">统筹与赛事</span> ▾</button>
         <div class="sn-dropdown">
-          <a href="#aipm">06 · AI 赋能游戏项目管理</a>
-          <a href="#events">07 · 无畏契约娱乐水友赛</a>
-          <a href="#pawnshop">08 · 记忆当铺</a>
-          <a href="#system">09 · 你就是系统</a>
+          <a href="#aipm">07 · AI 赋能游戏项目管理</a>
+          <a href="#events">08 · 无畏契约娱乐水友赛</a>
+          <a href="#pawnshop">09 · 记忆当铺</a>
+          <a href="#system">10 · 你就是系统</a>
         </div>
       </div>
       <a class="sn-link" href="#gameart" data-ui="navArt">游戏美术</a>
       <a class="sn-link" href="#skills" data-ui="navSkills">装备库</a>
-      <a class="sn-link sn-ai-link" href="#aiDesk"><i class="sn-ai-dot"></i><span data-ui="navAi">AI 问答</span></a>
       <a class="sn-link sn-cta" href="#contact" data-ui="navContact">联系我</a>
     </div>
 
     <div class="sn-utils">
+      <button id="archiveSound" class="sn-util-btn sound-switch" type="button" aria-label="交互音效" aria-pressed="true" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9H7L12 5V19L7 15H3Z"/><path class="on" d="M15.5 8.5Q19.5 12 15.5 15.5M18.6 5.6Q25 12 18.6 18.4"/><path class="off" d="M16 9L22 15M22 9L16 15"/>
+        </svg>
+      </button>
       <button class="sn-util-btn lang-btn" id="btnLangToggle" type="button" title="Switch Language">
         <b class="active" data-lang-ind="zh">中</b><i>/</i><b data-lang-ind="en">EN</b>
       </button>
-      <button class="sn-util-btn sn-resume-btn" type="button" data-open-dossier>综合简历 ↗</button>
+      <button class="sn-util-btn sn-resume-btn" type="button" data-open-dossier>简历 ↗</button>
       <button class="sn-burger" id="snBurger" aria-expanded="false" aria-controls="snLinks" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
     </div>
   </nav>
 
   <!-- ══════════ HERO SECTION (Left Intro + Right Kraft Resume Envelope + Bottom Marquee) ══════════ -->
   <header class="hero-sheet" id="top" inert>
+    <button id="heroSound" class="sn-util-btn sound-switch" type="button" aria-label="交互音效" aria-pressed="true" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9H7L12 5V19L7 15H3Z"/><path class="on" d="M15.5 8.5Q19.5 12 15.5 15.5M18.6 5.6Q25 12 18.6 18.4"/><path class="off" d="M16 9L22 15M22 9L16 15"/>
+        </svg>
+      </button>
     <div class="hero-inner">
 
       <!-- Left Main Column -->
       <div class="hero-main">
-        <img class="archive-ink-icon hero-ink" src="/art/marks/compass.webp" alt="" aria-hidden="true" width="96" height="96">
+        <img class="archive-ink-icon hero-ink" fetchpriority="high" src="/art/marks/compass.webp" alt="" aria-hidden="true" width="96" height="96">
         <h1 class="hero-title">
           <span class="ht-en" aria-label="CYNTHIA"><span style="--key:0">C</span><span style="--key:1">Y</span><span style="--key:2">N</span><span style="--key:3">T</span><span style="--key:4">H</span><span style="--key:5">I</span><span style="--key:6">A</span></span>
           <span class="ht-zh-wrap">
@@ -176,11 +192,29 @@
           <span class="role-stamp stamp-kraft" data-ui="heroRole2">项目统筹</span>
           <span class="role-cross" aria-hidden="true">×</span>
           <span class="role-stamp stamp-red" data-ui="heroRole3">视觉表达</span>
+          <span class="role-cross" aria-hidden="true">×</span>
+          <span class="role-stamp stamp-build" data-ui="heroRole4">AI 辅助全栈开发</span>
         </p>
 
-        <p class="hero-tagline" data-ui="heroLine">我把系统、关卡与叙事做成可玩的体验，也参与项目统筹与视觉表达。</p>
+        <p class="hero-tagline" data-ui="heroLine">我画的饼有排期，还有联机版</p>
 
-        <div class="hero-stickers" id="heroStickers"></div>
+        <div class="hero-stickers" id="heroStickers">
+          <article class="hs-card hs-primary-tencent">
+            <span class="hs-badge">腾讯在岗实习 · TENCENT</span>
+            <strong class="hs-title">腾讯 IEG<span class="hs-divider"> · </span>游戏关卡策划实习</strong>
+            <small class="hs-sub">光子工作室群 BST · 开放地图关卡设计</small>
+          </article>
+          <article class="hs-card">
+            <span class="hs-badge">TENCENT CAMP No.1</span>
+            <strong class="hs-title">腾讯光核共创营<span class="hs-divider"> · </span>总分第一</strong>
+            <small class="hs-sub">一期优秀结业</small>
+          </article>
+          <article class="hs-card">
+            <span class="hs-badge">ACADEMIC RANK 1/120</span>
+            <strong class="hs-title">数字媒体艺术<span class="hs-divider"> · </span>专业第一</strong>
+            <small class="hs-sub">湖北大学 · 本科在读</small>
+          </article>
+        </div>
 
         <div class="cover-actions">
         <a class="hero-scroll-cue" href="#cards" data-ui="heroScroll">浏览作品 ↓</a></div>
@@ -190,7 +224,7 @@
       <div class="hero-side">
         <div class="hero-envelope-wrap" id="heroBinderWrap" data-open-dossier>
           <span class="resume-note" aria-hidden="true">
-            <span lang="zh">点击档案袋 · 抽出综合简历</span>
+            <span lang="zh">点击档案袋 · 抽出简历</span>
             <span lang="en">Click to open my resume</span>
             <svg class="resume-loop" viewBox="-27 26 168 130" fill="none" stroke-linecap="round" stroke-linejoin="round" focusable="false">
               <g transform="rotate(50 60 96)">
@@ -199,32 +233,23 @@
               </g>
             </svg>
           </span>
-          <button class="hero-kraft-envelope" id="heroEnvelopeBtn" type="button" aria-label="打开莫心雅综合简历">
-            <!-- Peeking crisp white resume sheet inside right pocket -->
+          <button class="hero-kraft-envelope" id="heroEnvelopeBtn" type="button" aria-label="打开莫心雅简历">
+            <!-- Visible top of the sheet inside the pocket -->
             <span class="hke-peek-sheet" aria-hidden="true">
-              <i>RESUME 2026.12</i>
+              <i>CYNTHIA MO · 2026</i>
             </span>
 
             <!-- Envelope Body -->
             <div class="hke-body kraft-surface">
-              <!-- Right Envelope Flap + String & Washer Tie -->
-              <div class="hke-flap" aria-hidden="true"></div>
-              <svg class="hke-string-tie" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="29" r="13"/><circle cx="50" cy="72" r="13"/>
-          <path d="M50 29 C80 18 79 53 50 53 S27 88 50 86 S70 55 50 53 S27 18 50 16 S71 51 50 53 S25 77 52 72 Q68 69 82 87" fill="none" stroke="#922620" stroke-width="2.8" pathLength="1"/>
-          <circle cx="50" cy="29" r="3"/><circle cx="50" cy="72" r="3"/></svg>
+
 
               <!-- Printed Archival Dossier Label on Envelope Front -->
               <div class="hke-front-label">
                 <span class="hke-badge" data-ui="envBadge">PERSONAL ARCHIVE // 2026.12</span>
-                <strong class="hke-title" data-ui="envTitle">莫心雅 · 综合简历档案袋</strong>
-                <small class="hke-sub" data-ui="envSub">COMPREHENSIVE RESUME // 2026.12</small>
+                <strong class="hke-title" data-ui="envTitle">莫心雅 · 简历档案袋</strong>
+                <small class="hke-sub" data-ui="envSub">RESUME // 2026.12</small>
                 <div class="hke-barcode" aria-hidden="true"></div>
                 <p class="hke-role" data-ui="envRole">游戏策划（系统 · 关卡 · 叙事） · 项目统筹</p>
-              </div>
-
-              <div class="hke-bottom-bar">
-                <span class="hke-seal">密封档案</span>
               </div>
             </div>
           </button>
@@ -234,6 +259,97 @@
     </div>
 
   </header>
+  <script async src="/js/sound.js?v=20261222d"></script>
+  <script>
+    // Open the printed first page independently of the gallery, fonts and animation library.
+    (() => {
+      const loader = document.getElementById('envelopeLoader');
+      const hero = document.getElementById('top');
+      const sheet = document.getElementById('loaderSheetSurface');
+      const flap = document.getElementById('loaderCurlFlap');
+      const shadow = document.getElementById('loaderCurlShadow');
+      const progress = document.getElementById('openingProgress');
+      const READING_MS = 1500;
+      let fillAnimation;
+      const skip = location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let started = false;
+      function finish() {
+        if (loader.hidden) return;
+        loader.hidden = true;
+        loader.classList.add('done');
+        hero.removeAttribute('inert');
+        dispatchEvent(new CustomEvent('portfolio:opening-peeled'));
+      }
+      function open() {
+        if (started) return;
+        started = true;
+        if (fillAnimation) fillAnimation.cancel();
+        progress.style.transform = 'scaleX(1)';
+        // The page already has its paper and layout. Reveal the ink just behind the peeling edge.
+        if (!skip && sheet.animate) {
+          hero.classList.add('hero-intro');
+          setTimeout(() => hero.classList.remove('hero-intro'), 1850);
+        }
+        document.body.classList.add('archive-ready');
+        dispatchEvent(new CustomEvent('portfolio:opening-start'));
+        if (skip || !sheet.animate) return finish();
+        const h = loader.clientHeight, w = loader.clientWidth;
+        const depth = Math.min(190,h*.24);
+        const face = [], roll = [], shade = [];
+        // Animate a slanted edge. Precompute the curves to avoid reading layout during the peel.
+        for (let i=0; i<=24; i++) {
+          const t=i/24, bow=Math.sin(t*Math.PI);
+          const left=h*(1-1.08*t), right=Math.min(h,left+bow*h*.10);
+          const y=(left+right)/2, a=Math.atan2(right-left,w);
+          const opacity=Math.min(1,bow*5);
+          face.push({clipPath:'polygon(0 0, 100% 0, 100% '+right+'px, 0 '+left+'px)'});
+          roll.push({opacity,transform:'translateY('+(y-depth)+'px) rotate('+a+'rad) scaleY('+bow+')'});
+          shade.push({opacity:opacity*.66,transform:'translateY('+y+'px) rotate('+a+'rad)'});
+        }
+        const opts={duration:510,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'};
+        flap.style.height=depth+'px';
+        flap.animate(roll,opts);
+        shadow.animate(shade,opts);
+        sheet.animate(face,opts).finished.then(finish,finish);
+        setTimeout(finish,690);
+      }
+      loader.addEventListener('click',open);
+      loader.addEventListener('keydown',e=>{
+        if (e.key==='Enter' || e.key===' ') { e.preventDefault(); open(); }
+      });
+      hero.querySelector('[data-open-dossier]').addEventListener('click',()=>{
+        if (!hero.dataset.bound) hero.dataset.openResume='true';
+      });
+      if (skip) open();
+      else {
+        // Count reading time only while the cover is visible. A click or key always wins.
+        let timer, frame;
+        const startReading = () => {
+          clearTimeout(timer);
+          cancelAnimationFrame(frame);
+          if (document.hidden || started) return;
+          frame = requestAnimationFrame(() => {
+            if (document.hidden || started) return;
+            if (fillAnimation) fillAnimation.cancel();
+            progress.style.transform = 'scaleX(0)';
+            if (progress.animate) fillAnimation = progress.animate(
+              [{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+              {duration:READING_MS,easing:'linear',fill:'forwards'}
+            );
+            timer = setTimeout(open, READING_MS);
+          });
+        };
+        document.addEventListener('visibilitychange', startReading);
+        window.addEventListener('portfolio:opening-start', () => {
+          clearTimeout(timer);
+          cancelAnimationFrame(frame);
+          document.removeEventListener('visibilitychange', startReading);
+        }, {once:true});
+        startReading();
+      }
+    })();
+
+  </script>
 
   <main class="dossier-scroll-main">
 
@@ -255,7 +371,7 @@
               <div class="mwp-zh-title"><h2 data-ui-html="originTitle">实习与<br>教育经历</h2></div>
               <div class="mwp-en-giant">
                 <div class="meg-big" lang="en">INTERNSHIP &amp; EDUCATION</div>
-                <img class="archive-ink-icon work-ink" src="/art/marks/career.webp" alt="" aria-hidden="true" width="96" height="96">
+                <img class="archive-ink-icon work-ink" loading="lazy" decoding="async" src="/art/marks/career.webp" alt="" aria-hidden="true" width="96" height="96">
                 <div class="meg-detail">
                   <span class="mwp-arrow" aria-hidden="true">⟶</span>
                   <div class="meg-copy">
@@ -263,14 +379,13 @@
                       <span>2025 — 2026</span>
                       <span class="meg-file">CYNTHIA MO</span>
                     </div>
-                    <div class="meg-timeline" data-ui="originTimeline">腾讯光子 · 湖北大学 · 光核共创营</div>
+                    <div class="meg-timeline" data-ui="originTimeline">腾讯光子 · 光核共创营 · 湖北大学</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="mwp-answer-area">
-              <div class="mwp-ans-label" data-ui="originAnswerPrefix">答：</div>
               <div class="mwp-records-list" id="workOriginList"></div>
             </div>
           </div>
@@ -280,12 +395,12 @@
       </div>
     </section>
 
-    <!-- ══════════ CONTENTS: EXAMINATION SCORE TABLE (01–10) + 10 UNIFIED CALM ARCHIVAL COVER CARDS ══════════ -->
+    <!-- ══════════ CONTENTS: EXAMINATION SCORE TABLE (01–11) + 11 UNIFIED CALM ARCHIVAL COVER CARDS ══════════ -->
     <section class="exam-section section-cards" id="cards">
       <div class="sec-inner">
 
         <div class="exam-index-head reveal-up">
-          <img class="archive-ink-icon index-ink" src="/art/marks/index.webp" alt="" aria-hidden="true" width="96" height="96">
+          <img class="archive-ink-icon index-ink" loading="lazy" decoding="async" src="/art/marks/index.webp" alt="" aria-hidden="true" width="96" height="96">
           <p class="eih-kicker" data-ui="cardsKicker">DESIGN INDEX</p>
           <h2 class="eih-title" data-ui="cardsTitle">个人设计档案总目</h2>
 
@@ -300,7 +415,7 @@
             </div>
           </div>
 
-          <!-- Chinese Exam Score Box Table (01–10) — Clean Without Awkward Red Line -->
+          <!-- Chinese Exam Score Box Table (01–11) — Clean Without Awkward Red Line -->
           <div class="exam-score-table-wrap" tabindex="0">
             <table class="exam-score-table">
               <thead><tr id="scoreTableNums"></tr></thead>
@@ -308,7 +423,7 @@
             </table>
           </div>
 
-          <p class="eih-hint" data-ui="cardsSubHint">点按题号可直达对应章节 · 点按封面卡可翻卡速览，继续向下滚动即可通读全部 10 项档案</p>
+          <p class="eih-hint" data-ui="cardsSubHint">点封面速览，点编号看完整项目。</p>
         </div>
 
         <div class="archival-cards-grid" id="cardsGrid"></div>
@@ -323,7 +438,7 @@
       </div>
     </section>
 
-    <!-- ══════════ PINNED 3D PAGE-FLIP COVER 01 + PROJECTS 01—05 (GAME, LEVEL & SYSTEM DESIGN) ══════════ -->
+    <!-- ══════════ PINNED 3D PAGE-FLIP COVER 01 + PROJECTS 01—06 (GAME, LEVEL & SYSTEM DESIGN) ══════════ -->
     <div class="chapter-book-stage" data-book-stage>
       <div class="kraft-peel-overlay" data-peel-overlay>
         <div class="kraft-curl-shadow" data-peel-shadow aria-hidden="true"></div>
@@ -331,7 +446,7 @@
           <div class="kps-center chapter-title">
             <h2 data-ui-html="peel1Title">游戏与关卡<br><span>设计</span></h2>
             <p class="kps-sub" data-ui-html="peel1Sub">Game &amp; Level Design <span>01</span></p>
-            <img class="archive-ink-icon chapter-ink" src="/art/marks/games.webp" alt="" aria-hidden="true" width="96" height="96">
+            <img class="archive-ink-icon chapter-ink" loading="lazy" decoding="async" src="/art/marks/games.webp" alt="" aria-hidden="true" width="96" height="96">
           </div>
           <div class="archive-sticker kps-bottom-sticker" aria-hidden="true">
             <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
@@ -349,7 +464,7 @@
       <div class="chapter-flip-spacer" data-flip-spacer aria-hidden="true"></div>
     </div>
 
-    <!-- ══════════ PINNED 3D PAGE-FLIP COVER 02 + PROJECTS 06—09 (PRODUCTION, KANBAN & LIVE EVENTS) ══════════ -->
+    <!-- ══════════ PINNED 3D PAGE-FLIP COVER 02 + PROJECTS 07—10 (PRODUCTION, KANBAN & LIVE EVENTS) ══════════ -->
     <div class="chapter-book-stage" data-book-stage>
       <div class="kraft-peel-overlay" data-peel-overlay>
         <div class="kraft-curl-shadow" data-peel-shadow aria-hidden="true"></div>
@@ -357,7 +472,7 @@
           <div class="kps-center chapter-title">
             <h2 data-ui-html="peel2Title">项目统筹<br><span>与赛事</span></h2>
             <p class="kps-sub" data-ui-html="peel2Sub">Production &amp; Events <span>02</span></p>
-            <img class="archive-ink-icon chapter-ink" src="/art/marks/production.webp" alt="" aria-hidden="true" width="96" height="96">
+            <img class="archive-ink-icon chapter-ink" loading="lazy" decoding="async" src="/art/marks/production.webp" alt="" aria-hidden="true" width="96" height="96">
           </div>
           <div class="archive-sticker kps-bottom-sticker" aria-hidden="true">
             <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
@@ -375,7 +490,7 @@
       <div class="chapter-flip-spacer" data-flip-spacer aria-hidden="true"></div>
     </div>
 
-    <!-- ══════════ PINNED 3D PAGE-FLIP COVER 03 + PROJECT 10 (GAME ART PORTFOLIO) ══════════ -->
+    <!-- ══════════ PINNED 3D PAGE-FLIP COVER 03 + GAME ART PORTFOLIO ══════════ -->
     <div class="chapter-book-stage" data-book-stage>
       <div class="kraft-peel-overlay" data-peel-overlay>
         <div class="kraft-curl-shadow" data-peel-shadow aria-hidden="true"></div>
@@ -383,7 +498,7 @@
           <div class="kps-center chapter-title">
             <h2 data-ui-html="peel3Title">游戏美术<br><span>与分镜</span></h2>
             <p class="kps-sub" data-ui-html="peel3Sub">Game Art &amp; Storyboards <span>03</span></p>
-            <img class="archive-ink-icon chapter-ink" src="/art/marks/art.webp" alt="" aria-hidden="true" width="96" height="96">
+            <img class="archive-ink-icon chapter-ink" loading="lazy" decoding="async" src="/art/marks/art.webp" alt="" aria-hidden="true" width="96" height="96">
           </div>
           <div class="archive-sticker kps-bottom-sticker" aria-hidden="true">
             <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
@@ -407,7 +522,7 @@
           <div class="kps-center chapter-title">
             <h2 data-ui-html="peel4Title">个人能力<br><span>定位</span></h2>
             <p class="kps-sub" data-ui-html="peel4Sub">Skills Profile</p>
-            <img class="archive-ink-icon chapter-ink" src="/art/marks/ability.webp" alt="" aria-hidden="true" width="96" height="96">
+            <img class="archive-ink-icon chapter-ink" loading="lazy" decoding="async" src="/art/marks/ability.webp" alt="" aria-hidden="true" width="96" height="96">
           </div>
           <div class="archive-sticker kps-bottom-sticker" aria-hidden="true">
             <div class="ast-top"><b>CM • DESIGN ARCHIVE</b><span>2026</span></div>
@@ -423,13 +538,12 @@
         <section class="exam-section section-ability" id="ability">
         <div class="positioning-clean-board reveal-up">
           <div class="pcb-left">
-            <span class="pcb-kicker" data-ui="posKicker">个人能力定位</span>
-            <p class="ability-note" data-ui-html="peel4Sub">Skills Profile</p>
+            <span class="pcb-kicker" data-ui="posKicker">个人能力</span>
             <h3 data-ui="posRoleMain">游戏策划与设计</h3>
           </div>
 
           <div class="ability-detail">
-            <div class="ability-heading"><h2 lang="en">CORE STRENGTHS</h2><img class="archive-ink-icon" src="/art/marks/ability.webp" alt="" aria-hidden="true" width="96" height="96"></div>
+            <div class="ability-heading"><h2 lang="en">CORE STRENGTHS</h2><img class="archive-ink-icon" loading="lazy" decoding="async" src="/art/marks/ability.webp" alt="" aria-hidden="true" width="96" height="96"></div>
             <div class="core-powers-grid" id="corePowersGrid"></div>
           </div>
         </div>
@@ -441,42 +555,13 @@
             <div class="ast-edge">PERSONAL PORTFOLIO</div>
           </div>
         </section>
-        <section class="exam-section section-portrait" id="profile">
-          <div class="sec-inner identity-layout">
-            <button class="identity-file" type="button" data-open-dossier aria-label="打开综合简历">
-              <span class="if-name" aria-hidden="true">CYNTHIA <b>MO</b></span>
-              <span class="if-edition" aria-hidden="true">PERSONAL<br>DESIGN FILE</span>
-              <span class="if-art" aria-hidden="true"></span>
-              <span class="if-red-stamp" aria-hidden="true">2026<br>PORTFOLIO</span>
-              <span class="if-code" aria-hidden="true"></span>
-              <span class="if-cta" data-ui="contactPreviewDossier">抽出简历档案袋预览</span>
-            </button>
-            <div class="identity-copy">
-              <h2 data-ui="posRoleMain">游戏策划与设计</h2>
-              <div class="pcb-thirds">
-                <p data-ui="posThird1">三分之一个系统与关卡</p>
-                <p data-ui="posThird2">三分之一个叙事与视觉</p>
-                <p data-ui="posThird3">三分之一个统筹与落地</p>
-              </div>
-              <div class="identity-detail">
-                <img class="archive-ink-icon" src="/art/marks/ability.webp" alt="" aria-hidden="true" width="96" height="96">
-                <div class="stamp-seat" aria-hidden="true">
-                  <div class="red-square-pass-stamp">
-                    <b data-ui="posStamp">核验通过</b>
-                    <small data-ui="posStampSub">VERIFIED</small>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
         <section class="exam-section section-skills" id="skills">
           <div class="sec-inner">
             <div class="exam-sec-head reveal-up">
               <span class="esh-kicker">FILE SECTION 04 // AI WORKFLOW &amp; TOOLKIT</span>
               <div class="esh-title-row">
-                <h2 data-ui="skillsTitle">装备库与 AI 协作管线</h2>
-                <p data-ui="skillsSub">悬停或点按图标，查看具体用法</p>
+                <h2 data-ui="skillsTitle">工具与工作流程</h2>
+                <p data-ui="skillsSub">点图标看用法</p>
               </div>
             </div>
 
@@ -491,7 +576,7 @@
 
             <!-- 3-Shelf Vintage Library Borrower's Cards — Player Profile (+9 New Games!) -->
             <div class="player-profile-block reveal-up">
-              <h3 class="ppb-title" data-ui="playerTitle">玩家阅历藏书卡 · PLAYER PROFILE</h3>
+              <h3 class="ppb-title" data-ui="playerTitle">我常玩的游戏</h3>
               <div class="player-cards-grid" id="playerCardsGrid"></div>
             </div>
           </div>
@@ -501,54 +586,23 @@
             <span class="ast-seal">A</span>
             <div class="ast-edge">PERSONAL PORTFOLIO</div>
           </div>
-          <img class="archive-ink-icon toolkit-ink" src="/art/marks/tools.webp" alt="" aria-hidden="true" width="96" height="96">
+          <img class="archive-ink-icon toolkit-ink" loading="lazy" decoding="async" src="/art/marks/tools.webp" alt="" aria-hidden="true" width="96" height="96">
         </section>
       </div>
       <div class="chapter-flip-spacer" data-flip-spacer aria-hidden="true"></div>
     </div>
 
-    <!-- ══════════ FINAL KRAFT BACK COVER: CENTERED "THANK YOU" + PROMINENT AI QUERY DESK + CONTACT ══════════ -->
+    <!-- Contact and résumé -->
     <section class="kraft-backcover-section" id="contact">
       <div class="kbs-inner">
 
         <!-- Pure Centered Editorial "THANK YOU" (Zero Calligraphy Idiom / Zero Seal / Zero Quote) -->
         <div class="kbs-clean-thankyou reveal-up">
           <h2 class="kbs-thankyou-word">THANK YOU</h2>
-          <img class="archive-ink-icon closing-ink" src="/art/marks/contact.webp" alt="" aria-hidden="true" width="96" height="96">
+          <img class="archive-ink-icon closing-ink" loading="lazy" decoding="async" src="/art/marks/contact.webp" alt="" aria-hidden="true" width="96" height="96">
         </div>
 
-        <!-- Prominent 2-Column Closing Spread: Wide Live AI Query Desk (Left) + Contact & Resume (Right) -->
         <div class="kbs-closing-grid reveal-up">
-
-          <!-- Left Prominent Live DeepSeek AI Query Desk -->
-          <div class="closing-ai-desk" id="aiDesk">
-            <div class="acs-sheet closing-acs-sheet">
-              <svg class="acs-paperclip" viewBox="0 0 64 110" aria-hidden="true">
-                <path d="M 42,18 L 42,78 C 42,93 18,93 18,78 L 18,22 C 18,9 48,9 48,24 L 48,74 C 48,84 28,84 28,74 L 28,28"
-                      fill="none" stroke="#363330" stroke-width="3.6" stroke-linecap="round"/>
-              </svg>
-
-              <div class="acs-head">
-                <div>
-                  <span class="acs-kicker" data-ui="aiNoteKicker">ARCHIVE AI ASSISTANT // 在线档案问答台</span>
-                  <h3 data-ui="aiNoteTitle">关于我的腾讯实习、关卡作品或团队分工，直接向我提问：</h3>
-                </div>
-                <img class="acs-phone-stamp" src="/art/rotary_phone.png" alt="">
-              </div>
-
-              <div class="acs-quick-chips" id="aiQuickChips"></div>
-
-              <div class="acs-chat-log closing-chat-log" id="aiChatLog" role="log" aria-live="polite">
-                <div class="acs-msg" id="aiWelcomeMsg"></div>
-              </div>
-
-              <form class="acs-form" id="aiChatForm">
-                <input id="aiChatInput" aria-label="作品档案提问" type="text" maxlength="160" autocomplete="off" placeholder="输入问题：腾讯关卡策划实习 / 长夜守望者 / 闹鬼农场 / 综合简历…">
-                <button type="submit" id="aiSubmitBtn" data-ui="aiSend">提问 →</button>
-              </form>
-            </div>
-          </div>
-
           <div class="kbs-contact-col">
             <div class="contact-index" id="contacts">
               <button class="contact-slip slip-email" id="btnCopyEmailTape" type="button" data-copy-contact>
@@ -577,19 +631,6 @@
                   <span class="slip-action"><span data-ui="contactCopy">复制</span><span data-ui="contactCopied" hidden>已复制</span></span>
                 </span>
               </button>
-              <a class="contact-slip slip-mobile" href="tel:13554137459">
-                <span class="slip-face">
-                  <svg class="slip-icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 7Q2 12 8 24Q17 39 31 39Q36 39 40 31L31 24 26 29Q17 26 15 18L20 13 13 4Z"/>
-<path d="M26 5Q38 7 39 19 M25 11Q32 12 33 19"/>
-<path class="scribble" d="M9 7 16 16 M29 27 37 34 M6 12Q8 28 25 37 M26 2Q42 5 42 19 M14 35Q14 42 6 41C-1 40 2 33 6 35Q10 38 4 42"/></svg>
-                  <span class="slip-address">
-                    <span class="slip-label">Mobile</span>
-                    <strong class="slip-value">+86 135-5413-7459</strong>
-                  </span>
-                  <span class="slip-art" aria-hidden="true"><img src="/art/contacts/mobile.svg" alt=""></span>
-                  <span class="slip-action"><span data-ui="contactCall">拨号</span><span data-ui="contactCopied" hidden>已复制</span></span>
-                </span>
-              </a>
               <a class="contact-slip slip-github" href="https://github.com/Cynthia-Mo-Ya" target="_blank" rel="noopener">
                 <span class="slip-face">
                   <svg class="slip-icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M16 37Q3 33 3 20C3 9 11 3 22 3 34 3 41 11 41 21Q40 33 28 37M16 40V34Q17 30 19 29C8 29 7 18 12 15Q11 12 12 9L18 12Q22 11 27 12L33 9Q34 13 32 15C38 20 34 29 25 29Q28 31 28 34V40 M16 35C10 36 13 31 8 30"/>
@@ -602,13 +643,13 @@
                   <span class="slip-action"><span data-ui="contactVisit">访问</span><span data-ui="contactCopied" hidden>已复制</span></span>
                 </span>
               </a>
-              <a class="contact-slip slip-resume" title="2026.12 · Cynthia Mo · PDF" href="/assets/pdf/莫心雅_综合简历.pdf?v=17" target="_blank" rel="noopener">
+              <a class="contact-slip slip-resume" title="2026.12 · Cynthia Mo · PDF" href="/assets/pdf/莫心雅_简历.pdf?v=20261224j" target="_blank" rel="noopener">
                 <span class="slip-face">
                   <svg class="slip-icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 3 27 3 37 13 37 40 8 40Z M27 3 27 13 37 13 M14 20H30 M14 26H30 M14 32H23"/>
 <path class="scribble" d="M9 5 7 39 34 41 M13 13C9 13 12 1 16 1Q21 1 19 8L17 13Q15 16 14 13L16 6 M28 32 33 36 42 24"/></svg>
                   <span class="slip-address">
                     <span class="slip-label">Resume</span>
-                    <strong class="slip-value" data-ui="contactResumeShort">综合简历 PDF</strong>
+                    <strong class="slip-value" data-ui="contactResumeShort">简历 PDF</strong>
                   </span>
                   <span class="slip-art" aria-hidden="true"><img src="/art/contacts/resume.svg" alt=""></span>
                   <span class="slip-action"><span data-ui="contactOpen">打开</span><span data-ui="contactCopied" hidden>已复制</span></span>
@@ -627,41 +668,32 @@
 
   </main>
 
-  <!-- ══════════ KRAFT ENVELOPE SLIDE-OUT SINGLE COMPREHENSIVE RESUME MODAL ══════════
-       Animation: Blurred backdrop -> Kraft Envelope shifts left while Resume slides out right ->
-       Resume centers & fits 100% on screen (no vertical scrolling needed!) while Left Kraft Envelope fades away -->
+  <!-- Resume reader -->
   <div class="resume-envelope-modal" id="dossierModal" aria-hidden="true">
     <div class="rem-topbar" id="remTopbar">
-      <a class="rem-pdf-btn" href="/assets/pdf/莫心雅_综合简历.pdf?v=17" target="_blank" rel="noopener" data-ui="remOpenPdf">打开完整综合简历 PDF (2026.12) ↗</a>
+      <a class="rem-pdf-btn" href="/assets/pdf/莫心雅_简历.pdf?v=20261224j" target="_blank" rel="noopener" data-ui="remOpenPdf">打开简历 PDF ↗</a>
       <button class="rem-close-btn" id="btnCloseDossier" type="button" data-ui="remCloseBtn">关闭 [ESC]</button>
     </div>
 
     <div class="rem-stage" id="remStage">
-      <!-- Left Kraft Archival Envelope (Slides left, then fades out!) -->
+      <!-- Dossier back board. The resume and its front pocket are siblings so the pocket truly covers the sheet. -->
       <div class="rem-envelope kraft-surface" id="remEnvelope" aria-hidden="true">
-        <div class="rem-env-flap"></div><svg class="rem-tie" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="29" r="13"/><circle cx="50" cy="72" r="13"/>
-          <path d="M50 29 C80 18 79 53 50 53 S27 88 50 86 S70 55 50 53 S27 18 50 16 S71 51 50 53 S25 77 52 72 Q68 69 82 87" fill="none" stroke="#922620" stroke-width="2.8" pathLength="1"/>
-          <circle cx="50" cy="29" r="3"/><circle cx="50" cy="72" r="3"/></svg>
-        <div class="hke-front-label">
-                <span class="hke-badge" data-ui="envBadge">PERSONAL ARCHIVE // 2026.12</span>
-                <strong class="hke-title" data-ui="envTitle">莫心雅 · 综合简历档案袋</strong>
-                <small class="hke-sub" data-ui="envSub">COMPREHENSIVE RESUME // 2026.12</small>
-                <div class="hke-barcode" aria-hidden="true"></div>
-                <p class="hke-role" data-ui="envRole">游戏策划（系统 · 关卡 · 叙事） · 项目统筹</p>
-              </div>
-
-              <div class="hke-bottom-bar">
-                <span class="hke-seal">密封档案</span>
-              </div>
-            
       </div>
 
       <!-- Single Comprehensive Resume Sheet ONLY (Fits 100% on screen without scrolling!) -->
       <div class="rem-resume-sheet" id="remResumeSheet">
-        <a class="rem-resume-link" href="/assets/pdf/莫心雅_综合简历.pdf?v=17" target="_blank" rel="noopener" title="点击打开完整综合简历 PDF">
-          <img src="/assets/img/resume-preview.webp?v=17" alt="莫心雅 2026.12 综合简历（含腾讯 IEG 光子工作室群关卡策划实习）">
+        <a class="rem-resume-link" href="/assets/pdf/莫心雅_简历.pdf?v=20261224j" target="_blank" rel="noopener" title="点击打开完整简历 PDF">
+          <img loading="lazy" fetchpriority="low" decoding="async" src="/assets/img/resume-preview.webp?v=20261224j" alt="莫心雅 2026.12 简历（含腾讯 IEG 光子工作室群关卡策划实习）">
         </a>
+      </div>
+      <div class="rem-pocket-front" aria-hidden="true">
+        <div class="hke-front-label">
+                <span class="hke-badge" data-ui="envBadge">PERSONAL ARCHIVE // 2026.12</span>
+                <strong class="hke-title" data-ui="envTitle">莫心雅 · 简历档案袋</strong>
+                <small class="hke-sub" data-ui="envSub">RESUME // 2026.12</small>
+                <div class="hke-barcode" aria-hidden="true"></div>
+                <p class="hke-role" data-ui="envRole">游戏策划（系统 · 关卡 · 叙事） · 项目统筹</p>
+              </div>
       </div>
     </div>
   </div>
@@ -679,7 +711,7 @@
     <div class="lb-topbar">
       <span class="lb-counter" id="lbCounter">[ 01 / 01 ]</span>
       <div class="lb-actions">
-        <a class="lb-pdf-link" id="lbPdfLink" href="#" target="_blank" rel="noopener" hidden data-ui="lbOpenPdf">打开对应完整 PDF ↗</a>
+        <a class="lb-pdf-link" id="lbPdfLink" href="#" target="_blank" rel="noopener" hidden data-ui="lbOpenPdf">打开完整 PDF ↗</a>
         <button class="lb-close" id="lbClose" type="button" data-ui="lbClose">关闭 [ESC]</button>
       </div>
     </div>
@@ -688,10 +720,9 @@
     <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 19 Q21 17 43 18 M27 4 Q34 12 44 18 Q35 21 27 32 M8 21 L30 20"/></svg><span></span></button>
   </div>
 
-  <script src="/js/vendor/gsap.min.js"></script>
-  <script src="/js/vendor/ScrollTrigger.min.js"></script>
-  <script src="/js/data.js?v=35"></script>
-  <script src="/js/ink.js?v=35"></script>
-  <script src="/js/archive.js?v=35"></script>
+  <script defer src="/js/vendor/gsap.min.js"></script>
+  <script defer src="/js/data.js?v=20261224j"></script>
+  <script defer src="/js/ink.js?v=20261222b"></script>
+  <script defer src="/js/archive.js?v=20261224h"></script>
 </body>
 </html>
