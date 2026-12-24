@@ -53,8 +53,8 @@
     .concat(seqPages('/assets/img/gameart/gameart-', 34).slice(26)); // 27..34
 
   window.PORTFOLIO_DATA = {
-    resumePdf: '/assets/pdf/莫心雅_简历.pdf?v=20261224j',
-    resumePreview: '/assets/img/resume-preview.webp?v=20261224j',
+    resumePdf: '/assets/pdf/莫心雅_简历.pdf?v=20261224n',
+    resumePreview: '/assets/img/resume-preview.webp?v=20261224n',
 
     ui: {
       zh: {
@@ -248,8 +248,8 @@
         ]
       },
       {
-        period: '2026',
-        enPeriod: '2026',
+        period: '2026年4–6月',
+        enPeriod: 'Apr–Jun 2026',
         orgZh: '腾讯光子工作室群「光核共创营」一期',
         orgEn: 'Tencent LIGHTSPEED STUDIOS "Guanghe Co-Creation Camp" Cohort 1',
         roleZh: '优秀结业生',
@@ -281,8 +281,14 @@
         id: 'forest',
         reelTime: '0:33',
         film: {"src": "/assets/img/forest/home.webp?v=0354217-aa53f95", "clip": "/assets/video/forest-film.mp4?v=02559011a7", "zh": "完整宣传片", "en": "Full film", "time": "03:36", "chapters": [[0, "游戏开场", "Opening"], [52, "豆豆捏脸", "Character creator"], [63, "伐木交货", "Log delivery"], [128, "宠物帮工", "Pet helpers"], [139, "地图与载具", "Map & vehicles"], [171, "屁股攻击", "Butt attacks", true], [198, "队友互殴", "Teammate brawl", true], [202, "联机救援", "Rescue"]], "earlierBuild": true},
-        briefEn: "I designed the gameplay, map and four butt attacks, from a pocket pinch to a denim sweep. I drew the opening and loading animations and designed the main menu and its animated submenus.",
-        briefZh: "我负责整体玩法和地图设计，构思了四招屁股攻击。扛木时可以用裤兜夹晕熊，甩出牛仔布法棍横扫，还能顶翻队友。我绘制了开场和加载动画，设计了游戏主界面及二级菜单动效。",
+        contributions: [
+          { zh: ["玩法与地图", "我设计了三条运木路线和四招屁股攻击。扛着木头也能用裤兜夹晕熊，或用牛仔布法棍扫飞队友。互殴不扣血。"],
+            en: ["Gameplay & map", "I designed three delivery routes and four butt attacks. Even while hauling logs, players can stun bears with their pockets or send teammates flying without hurting them."] },
+          { zh: ["角色与界面", "我画了开场和加载动画，设计了主界面和两只豆豆对话的菜单转场，还想出了豆豆上岸扭屁股甩水的动作。"],
+            en: ["Art & interface", "I drew the intro and loading animations and designed the menus. Two speech bubbles let players host or join. I also devised Doudou’s post-swim shake."] },
+          { zh: ["联机开发", "我用 AI 辅助编程，解决两人争抢同一块滑板时的归属问题，复测多人乘车和宠物协作伐木。"],
+            en: ["Multiplayer", "With AI coding assistance, I resolved conflicting skateboard claims and retested shared rides and logging with pets."] },
+        ],
         num: '01',
         code: 'DOUDOU',
         chapterGroup: 'game',
@@ -348,8 +354,14 @@
 
       {
         id: 'longwatch',
-        briefEn: "I connected the valley trails into four loops and planned 73 interaction points and 25 encounters. I designed controls, character movement and camera feedback for 14 types of giant relics and wrote 300 years of lore.",
-        briefZh: "我把河谷支路连成四个回环，规划了 73 处交互点和 25 处世界事件。我还设计了 14 类巨人遗物的操作、角色动作与镜头反馈，撰写了跨越 300 年的世界观设定。",
+        contributions: [
+          { zh: ["关卡设计", "我把八座堡垒间的支路连成四个回环，规划了 73 处交互点和 25 处野外事件，让玩家入夜前能绕回营地。"],
+            en: ["Level design", "I linked eight forts with four side loops, planning 73 interaction points and 25 events along routes that lead back to camp by nightfall."] },
+          { zh: ["遗物交互", "我为 14 类巨人遗物设计操作、角色动作和镜头反馈。玩家可以爬上巨车轮取宝箱，也能挥剑敲响战鼓震退怪物。"],
+            en: ["Relic interactions", "I designed controls, movement and camera feedback for 14 types of giant relics. Players climb wheels for loot and strike drums to repel enemies."] },
+          { zh: ["叙事与战斗", "我写了河谷三百年的历史，参与设计三种战技和 16 条改字誓言，也和队友一起定稿了宣传片。"],
+            en: ["Story & combat", "I wrote 300 years of valley history, helped design three combat skills and 16 oaths, and finalized the trailer with my team."] },
+        ],
         num: '02',
         code: 'LONG WATCH',
         chapterGroup: 'game',
@@ -405,8 +417,14 @@
 
       {
         id: 'jinling',
-        briefEn: "I designed six chapters and four endings shaped by understanding and closeness. I produced a 50-page design document, a 35-page art book and a 112-second concept trailer with AI-assisted storyboards.",
-        briefZh: "我独立设计了六章关卡，用「理解度」和「靠近度」记录两人的选择，推导出四种结局。我完成了 50 页策划案、35 页美术概念集和 112 秒概念 PV，分镜制作有 AI 辅助。",
+        contributions: [
+          { zh: ["双人解谜", "我把《红楼梦》里六个人物的困境设计成六章关卡。黛玉章里，温遇用绢袋收花，石青再用画笔把花瓣织成桥。"],
+            en: ["Co-op puzzles", "I designed six chapters around six characters. In Daiyu’s chapter, Wenyu gathers petals in a silk pouch so Shiqing can paint a bridge."] },
+          { zh: ["关系系统", "我用「理解度」和「靠近度」推导四种结局。两人即使完全理解彼此，也可以选择分开。"],
+            en: ["Relationship design", "I tracked understanding and closeness separately across four endings. The pair can understand each other and still part ways."] },
+          { zh: ["概念呈现", "我独立完成 50 页策划案和 35 页美术概念集，借助 AI 制作概念图与分镜，剪成 112 秒概念片。"],
+            en: ["Concept work", "I produced a 50-page proposal, a 35-page art book and a 112-second film, using AI for concept art and storyboards."] },
+        ],
         num: '03',
         code: 'JINLING',
         chapterGroup: 'game',
@@ -439,8 +457,12 @@
 
       {
         id: 'lico',
-        briefEn: "I wrote a ten-page guide to composition and prompts, using depth, focal points and color contrast to keep Lico visible in each scene. I helped design the gameplay and co-produced the pitch and walkthrough video.",
-        briefZh: "我负责 AI 美术构图，把远近层次、视线焦点和冷暖对比整理成 10 页提示词指南，让狸在不同风景里都容易辨认。我还参与玩法策划，与队友合做宣传提案并剪辑讲解视频。",
+        contributions: [
+          { zh: ["美术构图", "我把 20 种构图整理成 10 页 AI 绘图提示词指南。用门洞框住狸，再用蜿蜒的山路把视线引向远景。"],
+            en: ["Art direction", "I wrote a 10-page AI prompt guide covering 20 compositions, using doorways to frame Lico and winding paths to draw the eye into the distance."] },
+          { zh: ["策划与剪辑", "我参与旅行玩法策划，和队友合做 8 页宣传提案，在队友初剪的基础上一起完成了 1 分 58 秒的讲解视频。"],
+            en: ["Design & editing", "I helped plan travel interactions, co-created an eight-slide pitch and worked with the team to refine a teammate’s rough cut into a 1:58 walkthrough."] },
+        ],
         num: '04',
         code: 'LICO DIARY',
         chapterGroup: 'game',
@@ -504,8 +526,14 @@
 
       {
         id: 'farm',
-        briefEn: "I built the Unreal 5.8 blockout and placed six memories along the climb from the fields to the windmill. I used three light colors to mark the route, items and goal, then implemented collection, combat and the ending in Blueprints.",
-        briefZh: "我独立搭建了 UE 5.8 白盒，把六段记忆沿着农田到风车的上坡路排列，用三种灯光区分主路、遗物和终点。我还用蓝图实现了收集、战斗和破晓结局。",
+        contributions: [
+          { zh: ["关卡布局", "我独立搭建了 UE 5.8 农场白盒，把六段记忆藏在不同高度。玩家跳过荷叶拿木马，爬上风车找种子。"],
+            en: ["Level layout", "I built the UE 5.8 blockout around six keepsakes at different heights. Players cross lily pads for a toy horse and climb a windmill for seeds."] },
+          { zh: ["灯光引导", "我用暖色球灯标路、青色光柱标遗物、金光标祭坛，让玩家不用任务箭头也能找到方向。"],
+            en: ["Wayfinding", "I used warm lamps for paths, cyan beams for keepsakes and gold for the altar, guiding players without quest arrows."] },
+          { zh: ["蓝图实现", "我用蓝图实现了收集和战斗。集齐遗物后祭坛解锁，整座农场迎来破晓。"],
+            en: ["Blueprints", "I built combat and collection in Blueprints. Finding all six items unlocks the altar and brings dawn to the farm."] },
+        ],
         num: '05',
         code: 'HAUNTED FARM',
         chapterGroup: 'game',
@@ -537,8 +565,12 @@
         id: 'moba',
         enVideoLabel: "Champion concept",
         videoLabel: "英雄概念设计",
-        briefEn: "I designed five abilities and counterplay around the ultimate, Death Pact. I built progression tables for levels 1–15 and evaluated balance through comparisons with other champions, dummy tests and simulated matches.",
-        briefZh: "我围绕大招「替死契」设计了五个技能和对手的反制方式，制定了 1 至 15 级的成长数值表，再通过同类英雄对比、木桩测试和对局模拟评估强度。",
+        contributions: [
+          { zh: ["技能设计", "我围绕「替队友挡下致命一击」设计了五个技能。大招「替死契」最多转移 80% 的伤害，对手能拉开两人的距离断开连接。"],
+            en: ["Kit design", "I designed five abilities around taking a lethal hit for an ally. Death Pact redirects up to 80% of damage, but enemies can separate the pair to break the link."] },
+          { zh: ["平衡评估", "我编制了 1 至 15 级成长表，对照同类辅助，用木桩模拟和整局推演评估保护能力。角色概念图由我写提示词、AI 生成。"],
+            en: ["Balance study", "I mapped levels 1–15 and compared other supports through simulated dummy tests and matches. I wrote the prompts for the AI-generated character art."] },
+        ],
         num: '06',
         code: 'MAKAVI',
         chapterGroup: 'game',
@@ -566,8 +598,14 @@
         id: 'aipm',
         enVideoLabel: "Release planning study",
         videoLabel: "版本管理方案",
-        briefEn: "I wrote a 48-hour handover and review plan and launched a risk dashboard with AI assistance.",
-        briefZh: "我制定了 48 小时接手计划和复盘方案，用 AI 辅助搭建并上线版本风险看板。",
+        contributions: [
+          { zh: ["版本接手", "我以《英雄联盟手游》7.1 版本为例，推演接手后的 48 小时，安排游戏体验、资料核对和访谈。"],
+            en: ["Handover", "For a Wild Rift 7.1 case study, I planned play sessions, document checks and interviews for the first 48 hours."] },
+          { zh: ["冲刺决策", "核心程序员临时被借调，我在排期里优先保留交接时间，再重排测试、评估新增需求。"],
+            en: ["Sprint planning", "In a staffing scenario, I protected handover time first, then rescheduled testing and assessed a late feature request."] },
+          { zh: ["风险看板", "我借助 AI 搭建并上线风险看板，把版本进度和玩家反馈放在一起，配套设计了复盘和季度迭代计划。"],
+            en: ["Dashboard", "I built and published a risk dashboard with AI assistance, combining progress and player feedback. I also drafted a retrospective and quarterly roadmap."] },
+        ],
         num: '07',
         code: 'AI × GAME PM',
         chapterGroup: 'pm',
@@ -594,8 +632,12 @@
 
       {
         id: 'events',
-        briefEn: "I helped plan the format, made registration and schedule graphics, managed announcements, coordinated commentary and cut the highlights.",
-        briefZh: "我参与赛制策划，负责报名和赛程视觉、社群通知，协调解说并剪辑赛后集锦。",
+        contributions: [
+          { zh: ["赛制与宣传", "我参与策划三天赛程，制作报名长图、对阵表和倒计时海报，组织报名群和比赛群。33 人报名，30 人确认参赛。"],
+            en: ["Planning & promotion", "I helped plan the three-day tournament, designed sign-up graphics, brackets and countdown posters, and ran the chats. Of 33 entrants, 30 confirmed."] },
+          { zh: ["直播与剪辑", "我协调同学补上第二个解说席位，从海选到决赛的直播录像里选出精彩回合，剪成 9 分 16 秒的集锦。"],
+            en: ["Broadcast & editing", "I recruited a second caster and edited the best rounds from the qualifiers through the finals into a 9:16 highlight reel."] },
+        ],
         num: '08',
         code: 'VALORANT CUP',
         chapterGroup: 'pm',
@@ -642,8 +684,12 @@
 
       {
         id: 'pawnshop',
-        briefEn: "I led design and production, planned the four stops, designed the ticket and trained guides using scripts I wrote.",
-        briefZh: "我担任主策划兼统筹，设计四段动线和典当单，编写引导台本并培训现场团队。",
+        contributions: [
+          { zh: ["体验设计", "我担任主策划，用一张典当单串起四段体验。参与者蒙眼闻到花露水、听见夏天的声音，再摘下眼罩寻找记忆里的竹蜻蜓。"],
+            en: ["Experience design", "As lead designer, I connected four stages with a pawn ticket. Visitors smell floral cologne and hear summer sounds before lifting a blindfold to find a bamboo dragonfly."] },
+          { zh: ["现场统筹", "我编写引导台本、培训引导员，统筹八人团队搭建三个感官舱并完成全校路演，独立撰写了 13 页结项汇报。"],
+            en: ["Production", "I scripted the experience, trained guides and coordinated our eight-person team across three sensory booths. I wrote the 13-page final report."] },
+        ],
         num: '09',
         code: 'PAWNSHOP',
         chapterGroup: 'pm',
@@ -677,8 +723,12 @@
 
       {
         id: 'system',
-        briefEn: "I devised the interaction, planned the layout and rotations, trained the team and made the looping tutorial.",
-        briefZh: "我提出玩法，统筹现场分区、人员轮换和培训，制作循环播放的讲解视频。",
+        contributions: [
+          { zh: ["互动规则", "我提出让同学用身体和画笔模拟互动系统，和队友设计了动作规则。挥手画点，跳跃画放射线，转圈画弧线。"],
+            en: ["Interaction design", "I proposed a human-powered drawing system. We mapped waves to dots, jumps to radiating lines and spins to arcs."] },
+          { zh: ["现场统筹", "我带领八人团队划分场地、安排角色轮换，制作循环演示视频，并为全班 29 人现场讲解、示范。"],
+            en: ["Production", "I led an eight-person team, planned the space and role rotations, edited a looping tutorial and demonstrated the activity to a class of 29."] },
+        ],
         num: '10',
         code: 'THE SYSTEM',
         chapterGroup: 'pm',
@@ -714,8 +764,14 @@
         id: 'gameart',
         enVideoLabel: "Selected work",
         videoLabel: "作品集选页",
-        briefEn: "I drew the characters, vehicles and buildings and led the dual-perspective art direction for Jinling.",
-        briefZh: "我绘制角色、载具和建筑，主导《金陵残梦》的双视角美术设定。",
+        contributions: [
+          { zh: ["原创手绘", "我手绘了《异兽志》和「城市英雄」系列，把角色职责画进装备。星际判官一旦判错，手里的天平就会倾斜。"],
+            en: ["Character art", "I drew the bestiary and City Heroes series, designing gear around each job. The interstellar judge’s scales tip at an unfair ruling."] },
+          { zh: ["双视角设定", "我主导《金陵残梦》的美术设定，用冷蓝表现石青看见的结构，暖金表现温遇感知的情绪，借助 AI 生成概念图。"],
+            en: ["Art direction", "I directed the art for Remnant Dream of Jinling, using cool blues for structure and warm gold for emotion. I used AI to generate concept images."] },
+          { zh: ["造型与速写", "我绘制载具和建筑，练习体积与透视，也拆解昆虫的关节和甲壳，用人物速写研究姿态与重心。"],
+            en: ["Drawing studies", "I studied volume and perspective through vehicles and buildings, drew insect anatomy and sketched poses to understand balance."] },
+        ],
         num: '11',
         code: 'GAME ART',
         chapterGroup: 'art',

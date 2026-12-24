@@ -703,6 +703,9 @@ html:lang(en) #about .meg-detail{margin-top:0}
 .short-credit b{display:flex;align-items:center;gap:.9em;font-size:.9em;margin-bottom:.28em}
 .short-credit b::after{content:"";height:1px;flex:1;background:var(--rule-soft)}
 .short-credit p{margin:0;text-wrap:pretty}
+.short-credit .contribution + .contribution{margin-top:.58em}
+.contribution strong{color:var(--ink);font-weight:700;margin-right:.35em;white-space:nowrap}
+#cardQuickBody .contribution{color:var(--ink);line-height:1.65;text-wrap:pretty}
 .project-lead .pcs-video-card,.project-still{display:block;min-width:0;width:100%;align-self:center;margin:0}
 .project-lead .pcs-video-card video,.project-still>img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
 .project-still{

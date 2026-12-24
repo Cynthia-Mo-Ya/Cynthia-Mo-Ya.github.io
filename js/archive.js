@@ -421,6 +421,14 @@
     return summary.replace(/屁股攻击|队友互殴|butt attacks|turn those same moves on your teammates/g, text => `<strong>${text}</strong>`);
   }
 
+  function contributionHtml(p) {
+    if (!p.contributions) return `<p>${tr(p.briefZh, p.briefEn)}</p>`;
+    return p.contributions.map(row => {
+      const [label, text] = tr(row.zh, row.en);
+      return `<p class="contribution"><strong>${label}</strong> ${text}</p>`;
+    }).join('');
+  }
+
   function featuredClips(p) {
     if (!p.film) return [];
     const main = {src:p.poster, clip:p.video, ...p.film};
@@ -600,7 +608,7 @@
                   <b>${tUi('roleBoxTitle')}</b>
                   <button type="button" class="copy-study" data-copy="${p.id}">${tr('复制链接','Copy link')} ↗</button>
                 </div>
-                <p>${isEn ? p.briefEn : p.briefZh}</p>
+                ${contributionHtml(p)}
               </div>
             </div>
             ${mediaCardHtml || `<button type="button" class="project-still" data-hero-still="${p.id}" aria-label="${tr('放大','Enlarge')} ${tr(p.title,p.enTitle)}">
@@ -1033,7 +1041,7 @@
       <p class="cqm-desc">${gameOverview(p)}</p>
       <div class="pcs-role-card" style="margin-bottom:14px">
         <b>${tUi('roleBoxTitle')}</b>
-        <p>${isEn ? p.briefEn : p.briefZh}</p>
+        ${contributionHtml(p)}
       </div>
       <div class="cqm-media">${mediaHtml}</div>
       <div class="pcs-links-row">
