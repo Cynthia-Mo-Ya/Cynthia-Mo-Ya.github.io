@@ -53,8 +53,8 @@
     .concat(seqPages('/assets/img/gameart/gameart-', 34).slice(26)); // 27..34
 
   window.PORTFOLIO_DATA = {
-    resumePdf: '/assets/pdf/莫心雅_简历.pdf?v=20261224n',
-    resumePreview: '/assets/img/resume-preview.webp?v=20261224n',
+    resumePdf: '/assets/pdf/莫心雅_简历.pdf?v=20261225a',
+    resumePreview: '/assets/img/resume-preview.webp?v=20261225a',
 
     ui: {
       zh: {
@@ -79,7 +79,7 @@
         envBadge: 'PERSONAL ARCHIVE // 2026.12',
         envTitle: '莫心雅 · 简历档案袋',
         envSub: 'RESUME // 2026.12',
-        envRole: '游戏策划（系统 · 关卡 · 叙事） · 项目统筹',
+        envRole: '游戏策划（玩法 · 关卡 · 叙事系统）',
         envHint: '点击档案袋 · 抽出简历 →',
         remOpenPdf: '打开简历 PDF ↗',
         remCloseBtn: '关闭 [ESC]',
@@ -87,10 +87,7 @@
         originTimeline: "腾讯光子 · 光核共创营 · 湖北大学",
         originAnswerPrefix: '答：',
         posKicker: "个人能力",
-        posRoleMain: "游戏策划与设计",
-        posThird1: '三分之一个系统与关卡',
-        posThird2: '三分之一个叙事与视觉',
-        posThird3: '三分之一个统筹与落地',
+        posRoleMain: "游戏策划",
         posStamp: '核验通过',
         posStampSub: 'VERIFIED',
         cardsKicker: 'DESIGN INDEX',
@@ -98,7 +95,7 @@
         cardsStudentK: '姓 名',
         cardsStudentV: '莫心雅 · Cynthia Mo',
         cardsMajorK: '方 向',
-        cardsMajorV: '游戏策划（系统 · 关卡 · 叙事） · 项目统筹 · 视觉表达',
+        cardsMajorV: '游戏策划（玩法 · 关卡 · 叙事系统）',
         cardsSubHint: "点封面速览，点编号看完整项目。",
         peel1Title: '游戏与关卡<br><span>设计</span>',
         peel1Sub: 'Game &amp; Level Design <span>01</span>',
@@ -150,7 +147,7 @@
         envBadge: 'PERSONAL ARCHIVE // 2026.12',
         envTitle: 'Cynthia Mo · Resume Envelope',
         envSub: 'RESUME // 2026.12',
-        envRole: 'Game Design (Systems · Level · Narrative) · Production',
+        envRole: 'Game Design (Gameplay · Levels · Narrative Systems)',
         envHint: 'Click envelope to draw out Resume →',
         remOpenPdf: 'Open résumé PDF ↗',
         remCloseBtn: 'Close [ESC]',
@@ -159,9 +156,6 @@
         originAnswerPrefix: 'ANS:',
         posKicker: "Skills",
         posRoleMain: "Game design",
-        posThird1: '1/3 Systems & Level Design',
-        posThird2: '1/3 Narrative & Visual Expression',
-        posThird3: '1/3 Team Production & Delivery',
         posStamp: 'VERIFIED',
         posStampSub: 'ARCHIVE PASS',
         cardsKicker: 'DESIGN INDEX',
@@ -169,7 +163,7 @@
         cardsStudentK: 'DESIGNER',
         cardsStudentV: 'Cynthia Mo (Mo Xinya)',
         cardsMajorK: 'TRACK',
-        cardsMajorV: 'Game Design (Systems · Level · Narrative) · Production · Visuals',
+        cardsMajorV: 'Game Design (Gameplay · Levels · Narrative Systems)',
         cardsSubHint: "Select a cover for a preview or a number for the full project.",
         peel1Title: 'Game &amp; Level<br><span>Design</span>',
         peel1Sub: 'Selected Projects <span>01</span>',
@@ -178,7 +172,7 @@
         peel3Title: 'Game Art<br><span>&amp; Storyboards</span>',
         peel3Sub: 'Selected Work <span>03</span>',
         peel4Title: 'Skills<br><span>Profile</span>',
-        peel4Sub: 'Game Design<br>Production &amp; Visuals',
+        peel4Sub: 'Gameplay, Levels<br>&amp; Narrative Systems',
         examReqLine: 'Design overview: Core design reasoning, individual responsibilities, and team collaboration.',
         handSolveTitle: 'Design Reasoning',
         roleBoxTitle: 'My contribution',
@@ -241,10 +235,9 @@
         badgeZh: '在岗实习',
         badgeEn: 'CURRENT',
         highlights: [
-          {"zh": ["街区布局", "在 Figma 手绘街区路网与楼栋，借助 AI 搭建 UE 白盒。"], "en": ["Level layout", "Drew streets and buildings in Figma and built an Unreal blockout with AI assistance."]},
-          {"zh": ["3C 体验拆解", "录制竞品操作，拆解操控、角色动作与镜头响应，编写 3C 图鉴并提出调整建议。"], "en": ["3C analysis", "Recorded gameplay, compared controls, character movement and camera response, and wrote an illustrated guide with recommendations."]},
-          {"zh": ["道具交互与特效", "梳理道具交互，提出特效需求，在 AI 辅助下制作特效并对照版本验收。"], "en": ["Interaction & VFX", "Defined VFX needs for interactive props, created effects with AI assistance and checked them across builds."]},
-          {"zh": ["竞品地图分析", "对比路线、掩体与物资分布，整理白盒评审清单。"], "en": ["Map analysis", "Compared routes, cover and item placement to create a blockout review checklist."]}
+          {"zh": ["关卡布局", "规划街区路网，分析掩体与物资分布。"], "en": ["Level layout", "Planned street layouts and studied cover and loot placement."]},
+          {"zh": ["3C 分析", "录制竞品操作，提出手感优化建议。"], "en": ["3C analysis", "Recorded gameplay and proposed changes to how the controls feel."]},
+          {"zh": ["道具交互", "提出特效需求，借助 AI 制作并验收。"], "en": ["Interactions", "Defined item effects, made them with AI assistance and checked them across builds."]}
         ]
       },
       {
@@ -270,9 +263,9 @@
     ],
 
     corePowers: [
-          {"zhT": "空间与玩法", "zhD": "在《长夜守望者》里，我用四条回环串起河谷，让玩家白天敢走支路，入夜能赶回营地。", "enT": "Level design", "enD": "I connected four loops in The Long Watch so players can explore side paths and still make it back by nightfall."},
-          {"zhT": "团队统筹", "zhD": "两次带领 8 人团队做现场体验，负责动线、分工、台本和培训。", "enT": "Production", "enD": "I led two eight-person teams through floor planning, staffing, scripts and rehearsal."},
-          {"zhT": "美术与动效", "zhD": "我为《一腚要发柴》绘制了开场和加载动画，设计了游戏主界面和两只豆豆的对话式菜单。", "enT": "Art & motion", "enD": "I drew the opening and loading animations for Doudou Valley and designed the main menu and its dialogue-based transition."}
+          {"zhT": "玩法设计", "zhD": "让玩家扛木时也能夹晕熊、扫飞队友。", "enT": "Gameplay design", "enD": "I let players stun bears or send teammates flying while hauling logs."},
+          {"zhT": "关卡设计", "zhD": "把支路连成环，方便玩家入夜前回营。", "enT": "Level design", "enD": "I looped side paths back to camp so players can return before dark."},
+          {"zhT": "叙事系统", "zhD": "用理解度和靠近度推导四种结局。", "enT": "Narrative systems", "enD": "I used two scores, understanding and closeness, to shape four endings."}
         ],
 
     /* Projects with Unified Calm Archival Covers */
