@@ -27,8 +27,8 @@
   <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=20261225f" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/art/archive-kraft-folded.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/art/archive-white.webp" as="image">
-  <link rel="stylesheet" href="/css/archive.css?v=20261222b">
-  <link rel="stylesheet" href="/css/archive-paper.css?v=20261225f">
+  <link rel="stylesheet" href="/css/archive.css?v=20261225g">
+  <link rel="stylesheet" href="/css/archive-paper.css?v=20261225g">
   <style>
     .hero-side { padding-top: 56px; }
     .resume-note {
@@ -56,9 +56,9 @@
       mask: var(--portrait) center / 100% 100% no-repeat;
     }
   </style>
-  <link rel="stylesheet" href="/css/upgrade.css?v=20261225f">
+  <link rel="stylesheet" href="/css/upgrade.css?v=20261225g">
   <link rel="stylesheet" href="/css/contact.css?v=20261225f">
-  <link rel="stylesheet" href="/css/ink.css?v=20261222b">
+  <link rel="stylesheet" href="/css/ink.css?v=20261225g">
 </head>
 <body>
 
@@ -253,7 +253,7 @@
     </div>
 
   </header>
-  <script async src="/js/sound.js?v=20261222d"></script>
+  <script async src="/js/sound.js?v=20261225g"></script>
   <script>
     // Open the printed first page independently of the gallery, fonts and animation library.
     (() => {
@@ -555,21 +555,19 @@
               <span class="esh-kicker">FILE SECTION 04 // AI WORKFLOW &amp; TOOLKIT</span>
               <div class="esh-title-row">
                 <h2 data-ui="skillsTitle">工具与工作流程</h2>
-                <p data-ui="skillsSub">点图标看用法</p>
               </div>
             </div>
 
             <!-- Compact 4-Tag Workflow Strip -->
             <div class="wf-compact-strip reveal-up" id="wf4StepGrid"></div>
 
-            <div class="skills-icon-board reveal-up">
-              <div class="ai-lineup" id="aiLineup"></div>
-              <div class="sib-icons-grid" id="skillsStampGrid"></div>
-              <div class="sib-hover-card" id="skillsReadoutBar" role="status" aria-atomic="true"></div>
+            <div class="tool-directory">
+              <h3 class="tool-heading" data-ui="leadTools">主力 AI</h3>
+              <ul class="tool-list lead-tools" id="aiLineup"></ul>
+              <ul class="tool-list" id="skillsStampGrid"></ul>
             </div>
 
-            <!-- 3-Shelf Vintage Library Borrower's Cards — Player Profile (+9 New Games!) -->
-            <div class="player-profile-block reveal-up">
+            <div class="player-profile-block" id="games">
               <h3 class="ppb-title" data-ui="playerTitle">我常玩的游戏</h3>
               <div class="player-cards-grid" id="playerCardsGrid"></div>
             </div>
@@ -715,8 +713,8 @@
   </div>
 
   <script defer src="/js/vendor/gsap.min.js"></script>
-  <script defer src="/js/data.js?v=20261225f"></script>
-  <script defer src="/js/ink.js?v=20261222b"></script>
-  <script defer src="/js/archive.js?v=20261225f"></script>
+  <script defer src="/js/data.js?v=20261225g"></script>
+  <script defer src="/js/ink.js?v=20261225g"></script>
+  <script defer src="/js/archive.js?v=20261225g"></script>
 </body>
 </html>

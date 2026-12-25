@@ -226,7 +226,7 @@
   // actual state change, so it follows drags, arrow keys and taps alike.
   const grip='#envelopeLoader,[data-open-dossier],[data-card-id],.dsb-frame,[data-still],.peel-next,#cqmJumpFull';
   const keys='.sn-brand,.sn-link,.sn-dropdown a,.hero-scroll-cue,.exam-score-table a,.copy-study,.contact-slip,.answer-copy,.archival-btn,.acs-msg a,#lbPdfLink,.rem-resume-link';
-  const pressable=grip+','+keys+',#btnLangToggle,.sn-burger,.sn-parent,.dsb-tab,[data-st-dir],.lb-nav,#lbImg,.sib-icon-btn,.acs-chip,#aiSubmitBtn,#btnCloseDossier,#btnCloseCardModal,#lbClose';
+  const pressable=grip+','+keys+',#btnLangToggle,.sn-burger,.sn-parent,.dsb-tab,[data-st-dir],.lb-nav,#lbImg,.acs-chip,#aiSubmitBtn,#btnCloseDossier,#btnCloseCardModal,#lbClose';
   function contact(e) {
     if (!e.isTrusted || e.target.closest('.sound-switch,video')) return;
     if (e.type==='keydown') {

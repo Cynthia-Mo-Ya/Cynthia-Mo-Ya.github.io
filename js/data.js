@@ -109,7 +109,7 @@
         handSolveTitle: '设计思路',
         roleBoxTitle: '我的工作',
         skillsTitle: "工具与工作流程",
-        skillsSub: "点图标看用法",
+        leadTools: "主力 AI",
         playerTitle: "我常玩的游戏",
         contactCopy: '复制',
         contactCopied: '已复制',
@@ -177,7 +177,7 @@
         handSolveTitle: 'Design Reasoning',
         roleBoxTitle: 'My contribution',
         skillsTitle: "Tools & workflow",
-        skillsSub: "Select a tool for an example",
+        leadTools: "AI Agents",
         playerTitle: "Games I study",
         contactCopy: 'Copy',
         contactCopied: 'Copied',
@@ -790,7 +790,7 @@
       }
     ],
 
-    /* Section 04: Compact 4-Tag Workflow + Pure-Icon 28 Tools Matrix + Expanded Player Profile (+9 New Titles!) */
+    /* Section 04: Workflow, tools and games */
     aiWorkflow: [
           {"step": "01", "zhT": "定目标", "zhD": "明确玩家动作与验收条件", "enT": "Set the goal", "enD": "Define player actions and success criteria."},
           {"step": "02", "zhT": "做原型", "zhD": "Figma 画动线，Codex 辅助实现", "enT": "Prototype", "enD": "Map routes in Figma. Prototype with Codex."},

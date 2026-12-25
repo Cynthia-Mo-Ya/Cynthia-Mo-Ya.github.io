@@ -1856,7 +1856,7 @@ table.exam-score-table {
   border-color: var(--seal-red);
 }
 
-/* ══════════ SECTION 04: COMPACT WORKFLOW + PURE-ICON TOOL BOARD + PLAYER LIBRARY ══════════ */
+/* ══════════ SECTION 04: WORKFLOW, TOOLS AND GAMES ══════════ */
 .wf-compact-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1895,185 +1895,12 @@ table.exam-score-table {
   margin-top: 2px;
 }
 
-/* Pure-Icon Tool Matrix — Icons Only, Hover/Tap Reveals Name & Function! */
-.skills-icon-board {
-  background: var(--sheet-cream);
-  border: 1.5px solid var(--rule);
-  padding: 20px 22px;
-  margin-bottom: 34px;
-}
-.sib-icons-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(6px, .7vw, 10px);
-}
-.sib-icon-btn {
-  position: relative;
-  min-width: 0;
-  height: clamp(50px, 4.65vw, 66px);
-  border: 1px solid var(--rule-soft);
-  background: var(--exam-paper);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink);
-  transition: background 0.16s, color 0.16s, transform 0.16s, border-color 0.16s;
-}
-.sib-icon-btn.ink-hover,
-.sib-icon-btn.active {
-  background: var(--ink);
-  color: var(--sheet-cream);
-  border-color: var(--ink);
-  transform: translateY(-2px);
-}
-.sib-icon-btn .ssb-ic-svg {
-  width: 24px; height: 24px;
-  background-color: currentColor;
-  -webkit-mask-image: var(--ic);
-  mask-image: var(--ic);
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-}
-.sib-icon-btn .ssb-ic-mono {
-  width: 28px; height: 28px;
-  border: 1.5px solid currentColor;
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-/* Floating Hover Tooltip directly over Hovered Icon */
-.sib-tooltip {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  padding: 4px 10px;
-  background: var(--seal-red);
-  color: #FFF;
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s, transform 0.15s;
-  z-index: 20;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
-}
-.sib-tooltip::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 5px solid transparent;
-  border-top-color: var(--seal-red);
-}
-.sib-icon-btn.ink-hover .sib-tooltip,
-.sib-icon-btn:focus-visible .sib-tooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.sib-hover-card {
-  margin-top: 14px;
-  padding: 12px 16px;
-  border: 1px solid var(--rule);
-  background: #FFF;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-.sib-ro-head {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-.sib-ro-head strong {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--ink);
-}
-.sib-ro-head em {
-  font-style: normal;
-  padding: 2px 8px;
-  background: var(--seal-red);
-  color: #FFF;
-  font-size: 0.68rem;
-  font-weight: 700;
-}
-.sib-hover-card p {
-  flex: 1 1 320px;
-  min-width: 0;
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-  line-height: 1.5;
-}
-
 /* Player Profile Library Cards */
 .ppb-title {
   font-family: var(--font-song);
   font-size: 1.32rem;
   margin-bottom: 14px;
 }
-.player-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.pcard-shelf {
-  background: var(--sheet-cream);
-  border: 1.5px solid var(--rule);
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-}
-.pcs-shelf-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--rule);
-}
-.pcs-shelf-head span { font-family: var(--font-type); font-size: 0.66rem; }
-.pcs-shelf-head em {
-  font-style: normal;
-  font-size: 0.64rem;
-  font-weight: 700;
-  padding: 1px 7px;
-  border: 1px solid var(--seal-red);
-  color: var(--seal-red);
-}
-.pcard-shelf h4 {
-  font-family: var(--font-song);
-  font-size: 1.04rem;
-  margin-top: 8px;
-}
-.pcs-games-list {
-  font-size: 0.81rem;
-  line-height: 1.72;
-  padding: 10px 0;
-  border-top: 1px dashed var(--rule-soft);
-  border-bottom: 1px dashed var(--rule-soft);
-}
-.pcs-shelf-note {
-  font-size: 0.74rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
-}
-
 /* ══════════ FINAL KRAFT BACK COVER: PURE CENTERED "THANK YOU" + PROMINENT AI DESK + CONTACT ══════════ */
 .kraft-backcover-section {
   min-height: calc(100vh - var(--nav-h));
@@ -2547,8 +2374,7 @@ table.exam-score-table {
   .mwp-header { grid-template-columns: 1fr; gap: 8px; }
   .mwp-arrow { display: none; }
   .archival-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .core-powers-grid,
-  .player-cards-grid { grid-template-columns: 1fr; }
+  .core-powers-grid { grid-template-columns: 1fr; }
   .wf-compact-strip { grid-template-columns: 1fr 1fr; }
 }
 
@@ -2589,7 +2415,6 @@ table.exam-score-table {
   .vhs-top-right { position: static; margin-bottom: 12px; }
   .doc-strip-tall-art .dsb-frame { width: 290px; }
   .doc-strip-tall-art .dsb-frame img { height: 168px; }
-  .sib-tooltip { display: none; }
   .lightbox { padding: 58px 14px 20px; }
 }
 

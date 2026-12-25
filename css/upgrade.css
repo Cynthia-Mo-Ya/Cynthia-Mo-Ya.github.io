@@ -1,9 +1,9 @@
 /* Portfolio / local reading edition */
 :root{--ink-red:#9f2722;--desk-text:#29241d;--line:1px solid rgba(55,40,21,.35)}
 [hidden],.lb-nav[hidden]{display:none!important}
-:is(button,a,input,summary,[tabindex="0"]):focus-visible { outline:2px solid #c74738;outline-offset:3px }
+:is(button,a,input,[tabindex="0"]):focus-visible { outline:2px solid #c74738;outline-offset:3px }
 section[tabindex="-1"]:focus,header[tabindex="-1"]:focus,div[tabindex="-1"]:focus{outline:0}
-:where(button,summary){cursor:pointer}
+:where(button){cursor:pointer}
 .modal-on{overflow:hidden}
 .archive-toast{position:fixed;bottom:9vh;left:50%;translate:-50% 0;background:var(--ink);color:white;padding:10px 18px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:330}
 .archive-toast.shown{opacity:1}
@@ -660,24 +660,8 @@ html:lang(en) #ability .cp-card p{font-size:clamp(16px,1.25vw,23px);line-height:
 
 /* Reading order shared by the work record, project notes and game lists */
 html{scroll-padding-top:var(--nav-h)}
-.fold-note{min-width:0;color:var(--ink)}
-.fold-note>summary{
-  display:flex;align-items:center;gap:clamp(10px,1.3vw,24px);
-  min-height:48px;padding:12px 0;list-style:none;cursor:pointer;
-  font:500 clamp(14px,1vw,18px)/1.6 var(--font-print);text-align:left
-}
-.fold-note>summary::-webkit-details-marker{display:none}
-.fold-note>summary::before{
-  content:"";flex:none;width:14px;height:14px;color:var(--ink-red);
-  background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,
-    linear-gradient(currentColor,currentColor) center/2px 100% no-repeat
-}
-.fold-note[open]>summary::before{background-size:100% 2px,0 0}
-.fold-note>summary b,.short-credit b,.work-index dt{font-weight:700;color:var(--ink-red)}
-.fold-note>summary b{flex:none}
-.fold-note>summary>span{color:var(--ink-soft);text-wrap:pretty}
-.fold-note>summary:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:.25em}
-.fold-note>summary:focus-visible,.project-still:focus-visible{outline:2px solid var(--ink-red);outline-offset:3px}
+.short-credit b,.work-index dt{font-weight:700;color:var(--ink-red)}
+.project-still:focus-visible{outline:2px solid var(--ink-red);outline-offset:3px}
 #about .mwp-header{margin-bottom:clamp(20px,2vw,36px)}
 html:lang(en) #about .meg-big{display:none}
 html:lang(en) #about .mwp-en-giant{padding-right:clamp(36px,5vw,74px)}
@@ -762,9 +746,6 @@ html:lang(en) #about .meg-detail{margin-top:0}
 .project-lead+:is(.doc-strip-block,.pcs-event-ledger,.pcs-flow-bar,.pcs-links-row){
   margin-top:clamp(24px,2.5vw,46px)
 }
-.shelf-games{border-top:1px solid var(--rule-soft);margin-top:14px}
-.shelf-games .pcs-games-list{padding:0 0 .7em;margin:0}
-.pcs-shelf-note{font-size:clamp(15px,1.12vw,18px);line-height:1.7}
 @media(max-width:880px){
   .project-lead{grid-template-columns:minmax(0,1fr);gap:22px}
   .project-case-section .project-copy .pcs-title-wrap h2{font-size:clamp(28px,6.1vw,40px)}
@@ -937,20 +918,20 @@ html:lang(en) #top .role-extra{font-size:clamp(12px,2.9cqi,15px);letter-spacing:
 .sn-brand .sn-zh, .sn-brand .sn-en, .hs-title, .hs-badge, #about .mwp-org, #about .mwp-badge,
 .ac-info strong, .cqm-title, .credit-head b, .pcs-role-card b, .contribution strong, .nomination,
 .pel-comms strong, .pfb-step, .clip-picker strong, .case-gallery figcaption,
-#skills .wfc-txt strong, #skills .ai-lineup span, .sib-ro-head strong, .pcard-shelf h4{
+#skills .wfc-txt strong, .tool-heading, .tool-head strong, .pcard-shelf h4{
   font-family:var(--font-cover-print);
   font-weight:400;
   font-synthesis:none;
 }
 :where(body){font-synthesis-weight:none}
 #cards .ac-info small, .eih-hint, .esh-title-row p, .dsb-tab, .pcs-note-banner,
-.sib-ro-head em, .clean-serif-fill{
+.tool-head span, .clean-serif-fill{
   font-family:var(--font-caption);font-weight:400;
 }
 .pel-stat b{font-family:var(--font-figures);font-weight:400}
 .contribution strong{color:var(--ink-red)}
 html:lang(en) .contribution strong{white-space:normal;overflow-wrap:anywhere}
-.sib-icon-btn .ssb-ic-mono,.lb-counter,.sn-brand small{font-family:var(--font-label)}
+.tool-mono,.lb-counter,.sn-brand small{font-family:var(--font-label)}
 
 .sn-parent > [data-ui]::after{
   content:"";display:inline-block;margin-left:.38em;vertical-align:.18em;
@@ -963,4 +944,64 @@ html:lang(en) .contribution strong{white-space:normal;overflow-wrap:anywhere}
 .ring-cursor[data-icon="hand"]::after{
   content:"";width:16px;height:17px;background:currentColor;
   clip-path:polygon(17% 61%,14% 21%,24% 19%,30% 52%,31% 7%,41% 6%,45% 48%,49% 1%,60% 1%,60% 48%,67% 12%,77% 13%,75% 53%,85% 30%,95% 34%,88% 73%,72% 98%,37% 98%,2% 60%,6% 50%);
+}
+
+/* Keep the examples next to the tools, and the games next to the observation. */
+.tool-directory,.player-profile-block{container:inventory / inline-size}
+.tool-directory{margin-block:1.5rem 0}
+.player-profile-block{padding-top:clamp(30px,3vw,54px)}
+.tool-heading{
+  display:inline-block;transform:rotate(-2deg);margin:0 0 .7rem;padding:.15em .55em;
+  color:var(--seal-red);border:1px solid currentColor;font-size:1rem;line-height:1.45
+}
+.tool-list,.pcs-games-list{list-style:none;margin:0;padding:0}
+.tool-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.2%}
+.lead-tools{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1rem;border-top:1px solid var(--rule)}
+.tool-row{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1cqi,16px);
+  padding:1em 0;border-top:1px solid var(--rule-soft);align-items:start
+}
+.lead-tools .tool-row{border:0}
+.tool-mark{
+  display:grid;place-items:center;position:relative;width:clamp(36px,4.1cqi,52px);aspect-ratio:1.14;
+  border:1px solid var(--rule);color:var(--ink);background:var(--sheet-cream)
+}
+.tool-icon{width:56%;aspect-ratio:1;background:currentColor;mask:var(--ic) center/contain no-repeat}
+.tool-mono{font-size:1rem;line-height:1.15}
+.tool-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1em .8em;line-height:1.45}
+.tool-head strong{font-size:clamp(17px,1.65cqi,21px)}
+.tool-head span{color:var(--seal-red);font-size:clamp(14px,1.32cqi,17px)}
+.tool-copy p{padding-inline-end:.5em}
+.tool-copy p,.pcs-shelf-note{
+  font:400 clamp(15px,1.38cqi,18px)/1.68 var(--font-print);color:var(--ink-soft);
+  margin:.28em 0 0;text-wrap:pretty;overflow-wrap:anywhere
+}
+.player-cards-grid{border-block:1px solid var(--rule)}
+.pcard-shelf{
+  display:grid;grid-template-columns:33% minmax(0,1fr);column-gap:3.2%;
+  padding:clamp(18px,2cqi,30px) 0;align-content:center;grid-template-rows:auto auto
+}
+.pcard-shelf+.pcard-shelf{border-top:1px solid var(--rule-soft)}
+.pcs-shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em 1em;align-self:end}
+.pcs-shelf-head span{color:var(--seal-red);font:400 clamp(12px,1.2cqi,15px)/1.5 var(--font-label)}
+.pcs-shelf-head h4{font-size:clamp(18px,1.9cqi,24px);line-height:1.4}
+.pcs-games-list{
+  grid-area:1/2/3/3;padding-inline-start:5%;border-inline-start:1px solid var(--rule-soft);
+  display:flex;flex-wrap:wrap;align-content:center;gap:.44em 1.1em;
+  font:400 clamp(15px,1.45cqi,19px)/1.55 var(--font-print)
+}
+.pcs-games-list li{position:relative;max-width:100%;padding-inline-start:.7em;overflow-wrap:anywhere}
+.pcs-games-list li::before{
+  content:"";position:absolute;inset:.68em auto auto 0;width:.24em;height:.24em;
+  background:var(--seal-red);transform:rotate(-6deg)
+}
+@container inventory (max-width:850px){
+  .lead-tools{grid-template-columns:1fr}
+  .lead-tools .tool-row+.tool-row{border-top:1px solid var(--rule-soft)}
+}
+@container inventory (max-width:680px){
+  .tool-list{grid-template-columns:1fr}
+  .tool-row{padding:.85em 0}
+  .pcard-shelf{display:block}
+  .pcs-games-list{padding:0;margin-top:.7em;border:0;gap:.37em .94em}
 }
