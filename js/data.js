@@ -73,7 +73,7 @@
         heroRole1: '游戏策划',
         heroRole2: '项目统筹',
         heroRole3: '视觉表达',
-        heroRole4: "AI 辅助全栈开发",
+        heroRole4: "<abbr>AI</abbr> 辅助全栈开发",
         heroLine: "Game designer with a sketchbook",
         heroScroll: '浏览作品 ↓',
         envBadge: 'PERSONAL ARCHIVE // 2026.12',
