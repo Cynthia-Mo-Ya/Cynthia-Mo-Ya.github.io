@@ -263,10 +263,10 @@
     ],
 
     corePowers: [
-          {"zhT": "玩法设计", "zhD": "让玩家扛木时也能夹晕熊、扫飞队友。", "enT": "Gameplay design", "enD": "I let players stun bears or send teammates flying while hauling logs."},
-          {"zhT": "关卡设计", "zhD": "把支路连成环，方便玩家入夜前回营。", "enT": "Level design", "enD": "I looped side paths back to camp so players can return before dark."},
-          {"zhT": "叙事系统", "zhD": "用理解度和靠近度推导四种结局。", "enT": "Narrative systems", "enD": "I used two scores, understanding and closeness, to shape four endings."}
-        ],
+      {"project": "forest", "zhT": "玩法设计", "zhD": "为了让玩家扛着木头也能还手，我给豆豆设计了四招屁股攻击。\n玩家可以用裤兜夹晕熊，也能用牛仔布法棍扫飞队友，互殴不扣血。", "enT": "Gameplay design", "enD": "I designed four butt attacks for players carrying logs. They can stun a bear with their pockets or send a teammate flying with a denim baguette. Friendly hits cost no health."},
+      {"project": "longwatch", "zhT": "关卡设计", "zhD": "我把八座堡垒间的支路连成四个回环，规划了 73 处交互点。\n玩家白天可以多走一条支路搜集补给，入夜前再沿环路回营守火。", "enT": "Level design", "enD": "Players explore the valley by day and defend the campfire at night. I connected eight forts with four loops and planned 73 interaction points so players can take detours for supplies and get back before dark."},
+      {"project": "jinling", "zhT": "叙事系统", "zhD": "在这份双人解谜策划案里，我把「理解度」和「靠近度」分开计算。\n对话选择导向四种结局，其中一种是两人理解了彼此，却选择分开。", "enT": "Narrative systems", "enD": "In this co-op puzzle concept, I tracked understanding and closeness separately. Dialogue choices lead to four endings, including one where the two characters understand each other and still choose to part."}
+    ],
 
     /* Projects with Unified Calm Archival Covers */
     projects: [

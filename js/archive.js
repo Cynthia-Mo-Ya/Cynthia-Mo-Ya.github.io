@@ -273,7 +273,10 @@
     if (powersEl) {
       powersEl.innerHTML = DATA.corePowers.map(p => `
         <article class="cp-card">
-          <h4>${isEn ? p.enT : p.zhT}</h4>
+          <div class="cp-reference">
+            <h4>${isEn ? p.enT : p.zhT}</h4>
+            <a class="cp-project" href="#${p.project}">${projectName(byId[p.project])}<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12 12 2M3 2h9v9"/></svg></a>
+          </div>
           <p>${isEn ? p.enD : p.zhD}</p>
         </article>
       `).join('');
@@ -1193,7 +1196,12 @@
     if (event.target.closest('.fold-note > summary')) sound('toggle', event.target.closest('details').open ? -1 : 1);
   });
   document.getElementById('btnLangToggle')?.addEventListener('click', () => {
-    const id=activeProject;
+    const ability = document.getElementById('ability');
+    const bounds = ability.getBoundingClientRect();
+    const probe = getNavHeight() + Math.min(innerHeight * .30, 210);
+    const readingAbility = bounds.top <= probe && bounds.bottom >= probe &&
+      (reduced.matches || ability.closest('[data-book-stage]').lastPeel >= .999);
+    const id = readingAbility ? 'ability' : activeProject;
     applyLanguage(currentLang === 'zh' ? 'en' : 'zh', true);
     if(id)scrollToSectionId(id,false);
   });
