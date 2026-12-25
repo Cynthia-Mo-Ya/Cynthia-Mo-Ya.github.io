@@ -430,17 +430,17 @@ html[lang="en"] .mwp-zh-title h2 {
 }
 @font-face {
   font-family: 'Cynthia Chapter Imprint';
-  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=20261224i') format('woff2');
+  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=20261225c') format('woff2');
   font-display: swap;
 }
 @font-face {
   font-family: 'Cynthia Archive Song';
-  src: url('/vendor-fonts/archive/Cynthia-Archive-Song.woff2?v=20261224i') format('woff2');
+  src: url('/vendor-fonts/archive/Cynthia-Archive-Song.woff2?v=20261225c') format('woff2');
   font-display: swap;
 }
 @font-face {
   font-family: 'Cynthia Archive Caption';
-  src: url('/vendor-fonts/archive/Cynthia-Archive-Caption.woff2?v=20261224i') format('woff2');
+  src: url('/vendor-fonts/archive/Cynthia-Archive-Caption.woff2?v=20261225c') format('woff2');
   font-display: swap;
 }
 @font-face {
