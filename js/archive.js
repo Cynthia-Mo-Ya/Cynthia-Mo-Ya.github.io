@@ -16,6 +16,7 @@
 
   const byId = Object.fromEntries(DATA.projects.map(p => [p.id, p]));
   let currentLang = 'zh';
+  let activeToolIdx = 0;
   let envelopeTl = null;
 
   function tUi(key) {
@@ -49,7 +50,7 @@
   const inkTargets = [
     '.hero-envelope-wrap', '.identity-file', '.contact-slip', '.ac-card',
     '.exam-score-table a', '.dsb-frame', '.dsb-tab', '.dsb-nav-btns button',
-    '.pcs-video-card', '.archival-btn',
+    '.pcs-video-card', '.sib-icon-btn', '.archival-btn',
     '.copy-study', '.trip-reset', '.next-point', '.peel-next',
     '.hero-scroll-cue', '.ink-print', '.archive-sticker:not(.opening-sticker)',
     '.role-stamp', '.red-square-pass-stamp', 'a', 'button', 'input', 'video'
@@ -87,6 +88,7 @@
       current.classList.add('ink-hover');
       if (current === heroBinderWrap) tilt();
       if (current.matches('.exam-score-table a,[data-card-id]')) highlight(current);
+      if (current.matches('[data-tool-i],[data-ai-tool]')) selectToolStamp(Number(current.dataset.toolI ?? current.dataset.aiTool));
       if (ringCursor) {
         const hit = current.matches('a,button,input,video,.hero-envelope-wrap,.pcs-video-card');
         ringCursor.classList.toggle('hover',hit);
@@ -693,40 +695,78 @@
     });
   }
 
-  /* Workflow, tools and games are readable without selecting an item. */
-  function toolRow(t) {
-    const icon = t.icon
-      ? `<span class="tool-icon" style="--ic:url('${asset('/assets/img/icons/'+t.icon+'.svg')}')"></span>`
-      : `<span class="tool-mono">${t.mono}</span>`;
-    return `
-      <li class="tool-row">
-        <span class="tool-mark${t.agent ? ' agent-tool' : ''}" aria-hidden="true" data-tool-name="${t.name}">${icon}</span>
-        <div class="tool-copy">
-          <div class="tool-head">
-            <strong>${t.name}</strong>
-            <span>${tr(t.catZh,t.catEn)}</span>
-          </div>
-          <p>${tr(t.noteZh,t.noteEn)}</p>
+  /* Workflow, tool icons and games */
+  function selectToolStamp(idx) {
+    activeToolIdx = idx;
+    const t = DATA.toolsMatrix[idx];
+    if (!t) return;
+    document.querySelectorAll('#skills [data-tool-i],#skills [data-ai-tool]').forEach(btn => {
+      const selected = Number(btn.dataset.toolI ?? btn.dataset.aiTool) === idx;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+    const bar = document.getElementById('skillsReadoutBar');
+    if (bar) {
+      const cat = currentLang === 'en' ? t.catEn : t.catZh;
+      const note = currentLang === 'en' ? t.noteEn : t.noteZh;
+      bar.innerHTML = `
+        <div class="sib-ro-head">
+          <strong>${t.name}</strong>
+          <em>${cat}</em>
         </div>
-      </li>`;
+        <p>${note}</p>
+      `;
+    }
   }
 
   function renderSkillsAndPlayer() {
+    const isEn = currentLang === 'en';
     const wfGrid = document.getElementById('wf4StepGrid');
     if (wfGrid) {
       wfGrid.innerHTML = DATA.aiWorkflow.map(w => `
         <div class="wfc-pill">
           <span class="wfc-num">${w.step}</span>
           <div class="wfc-txt">
-            <strong>${tr(w.zhT,w.enT)}</strong>
-            <small>${tr(w.zhD,w.enD)}</small>
+            <strong>${isEn ? w.enT : w.zhT}</strong>
+            <small>${isEn ? w.enD : w.zhD}</small>
           </div>
         </div>
       `).join('');
     }
 
-    document.getElementById('aiLineup').innerHTML = DATA.toolsMatrix.filter(t => t.agent).map(toolRow).join('');
-    document.getElementById('skillsStampGrid').innerHTML = DATA.toolsMatrix.filter(t => !t.agent).map(toolRow).join('');
+    // Build the headings and highlighted icons from the same agent flags.
+    const lineup = document.getElementById('aiLineup');
+    if (lineup) {
+      const names = DATA.toolsMatrix.map((t,i) => t.agent ?
+        `<button type="button" data-ai-tool="${i}" aria-controls="skillsReadoutBar">${t.name}</button>` : '').join('');
+      lineup.innerHTML = `<span>${tr('主力 AI','AI Agents')}</span>${names}`;
+    }
+
+    const sGrid = document.getElementById('skillsStampGrid');
+    if (sGrid) {
+      sGrid.innerHTML = DATA.toolsMatrix.map((t, i) => {
+        const ic = t.icon
+          ? `<span class="ssb-ic-svg" style="--ic:url('${asset('/assets/img/icons/'+t.icon+'.svg')}')"></span>`
+          : `<span class="ssb-ic-mono">${t.mono || '✦'}</span>`;
+        const cat = isEn ? t.catEn : t.catZh;
+        return `
+          <button class="sib-icon-btn${t.agent ? ' agent-tool' : ''}" type="button" data-tool-i="${i}" aria-label="${t.name}" aria-controls="skillsReadoutBar">
+            ${ic}
+            <span class="sib-tooltip">${t.name} · ${cat}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#skills [data-tool-i],#skills [data-ai-tool]').forEach(btn => {
+        const i = Number(btn.dataset.toolI ?? btn.dataset.aiTool);
+        btn.addEventListener('focus', () => selectToolStamp(i));
+        btn.addEventListener('click', () => {
+          sound('stamp');
+          selectToolStamp(i);
+        });
+      });
+      selectToolStamp(activeToolIdx);
+    }
 
     const pGrid = document.getElementById('playerCardsGrid');
     if (pGrid) {
@@ -1157,18 +1197,9 @@
       (reduced.matches || ability.closest('[data-book-stage]').lastPeel >= .999);
     const games = document.getElementById('games').getBoundingClientRect();
     const readingGames = games.top <= probe && games.bottom >= probe;
-    const skills = document.getElementById('skills').getBoundingClientRect();
-    const readingTools = skills.top <= probe && probe < games.top;
-    const rows = readingTools ? [...document.querySelectorAll('.tool-row')] : [];
-    const navHeight = getNavHeight();
-    const row = rows.findIndex(el => el.getBoundingClientRect().top >= navHeight - 1);
-    const offset = rows[row]?.getBoundingClientRect().top;
-    const id = readingGames ? 'games' : readingTools ? 'skills' : readingAbility ? 'ability' : activeProject;
+    const id = readingGames ? 'games' : readingAbility ? 'ability' : activeProject;
     applyLanguage(currentLang === 'zh' ? 'en' : 'zh', true);
-    if (row >= 0 && offset <= probe) {
-      const top = document.querySelectorAll('.tool-row')[row].getBoundingClientRect().top;
-      window.scrollBy({top:top-offset, behavior:'instant'});
-    } else if (id) scrollToSectionId(id,false);
+    if(id)scrollToSectionId(id,false);
   });
 
 

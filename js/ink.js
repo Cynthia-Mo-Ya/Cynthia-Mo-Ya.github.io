@@ -165,15 +165,15 @@ const attachInkDetails = (() => {
   };
   function decorateTools() {
     const special={Procreate:'paint',Pinterest:'paint',Canva:'paint',Suno:'sound',Notion:'notes'};
-    document.querySelectorAll('[data-tool-name]').forEach(mark=>{
-      if(mark.querySelector('.tool-chalk')) return;
-      const name=mark.dataset.toolName;
+    document.querySelectorAll('[data-tool-i]').forEach(btn=>{
+      if(btn.querySelector('.tool-chalk')) return;
+      const name=btn.getAttribute('aria-label');
       const kind=special[name]||(/Unreal|Figma|Godot|Tripo/.test(name)?'space':
         /Seedance|Kling|CapCut/.test(name)?'screen':
-        (mark.classList.contains('agent-tool') || name==='DeepSeek')?'stars':'code');
+        (btn.classList.contains('agent-tool') || name==='DeepSeek')?'stars':'code');
       const [colour,d]=tools[kind];
-      mark.style.setProperty('--chalk-bg',colour);
-      mark.insertAdjacentHTML('beforeend',svg('tool-chalk',line(d,'#ffe9a3',3),'0 0 100 58'));
+      btn.style.setProperty('--chalk-bg',colour);
+      btn.insertAdjacentHTML('beforeend',svg('tool-chalk',line(d,'#ffe9a3',3),'0 0 100 58'));
     });
   }
 

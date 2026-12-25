@@ -10,8 +10,8 @@
 .ink-art{position:absolute;display:block;height:auto;overflow:visible;z-index:3;pointer-events:none!important;opacity:var(--draw,0);transition:opacity .14s}
 .ink-art *{pointer-events:none!important}
 .ink-line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .16s}
-:is(.ac-card.paired,.ac-card:focus-visible,.identity-file:focus-visible) .ink-art,
-:is(.ac-card,.ink-print,.identity-file):is(.ink-hover,:active) .ink-art {--draw:1}
+:is(.ac-card.paired,.ac-card:focus-visible,.identity-file:focus-visible,.sib-icon-btn:focus-visible) .ink-art,
+:is(.ac-card,.ink-print,.identity-file,.sib-icon-btn):is(.ink-hover,:active) .ink-art {--draw:1}
 
 .ink-art .ink-line{stroke-dashoffset:calc(1 - var(--draw,0));transition-duration:calc(.09s + var(--draw,0)*.39s);transition-timing-function:var(--speed)}
 .ink-art .ink-line:last-child{transition-delay:calc(var(--draw,0)*.07s)}
@@ -117,11 +117,11 @@
 .dsb-frame:is(.ink-hover,:focus-visible)::after{transform:rotate(8deg) scale(1);opacity:1}
 .pcs-video-card.ink-hover .pcs-video-cap{background:var(--file-pen);color:#fff}
 :is(.archival-btn,.dsb-tab,.acs-chip):is(.ink-hover,:focus-visible)::after{background:#e6aa40;left:11%;width:78%;bottom:0}
-.tool-mark .tool-chalk{height:96%;width:96%;top:2%;left:2%}
-.tool-mark .tool-chalk .ink-line{stroke-width:4}
-.tool-row:hover .tool-mark{background:var(--chalk-bg);color:#fff8db;rotate:-2deg}
-.tool-row:hover .tool-chalk{--draw:1}
-
+.sib-icon-btn .tool-chalk{height:96%;width:96%;top:2%;left:2%}
+.sib-icon-btn:is(.ink-hover,:focus-visible,:active){z-index:3;border-color:var(--chalk-bg);background:var(--chalk-bg);color:#fff8db;box-shadow:2px 3px 0 #38211840;rotate:-2deg}
+.sib-icon-btn:nth-child(2n):is(.ink-hover,:focus-visible){rotate:1.5deg}
+.sib-icon-btn .tool-chalk .ink-line{stroke-width:4}
+.sib-icon-btn .sib-tooltip{z-index:4}
 .ink-print.closing-ink.ink-hover>img{
   animation:ring-paper .58s ease-out;
 }
@@ -209,10 +209,12 @@
 
 @media(hover:none){
   .ac-card .file-patch{width:36%}
+  .sib-icon-btn.active{background:var(--chalk-bg)}
+  .sib-icon-btn.active .tool-chalk{--draw:1}
 }
 @media(prefers-reduced-motion:reduce){
   .ink-art,.ink-art *,.ink-print>img,.ink-print::before,
-  :is(.ac-card,.identity-file,.hero-envelope-wrap,.dsb-frame) *{
+  :is(.ac-card,.identity-file,.hero-envelope-wrap,.sib-icon-btn,.dsb-frame) *{
     transition:none!important;animation:none!important
   }
 }

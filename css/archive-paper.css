@@ -356,6 +356,7 @@ body,
 .pcs-narrative-box,
 .pcs-role-card,
 .pcs-note-banner,
+.skills-icon-board,
 .player-profile-block {
   background-color: transparent;
   box-shadow: none;
@@ -944,11 +945,51 @@ html:lang(en) .identity-copy .pcb-thirds p {
 .dsb-page-number { display: block; padding-top: 5px; font: .68rem var(--font-label); color: var(--ink-muted); }
 .dsb-doc-link { margin-top: 10px; }
 
+/* A single ledger for the AI tools and the complete two-row collection. */
+.skills-icon-board { container: toolkit / inline-size; display:flex; flex-direction:column; }
 #skills .wfc-pill { gap:12px; align-items:flex-start; padding:15px; }
 #skills .wfc-num { color:var(--seal-red); background:none; border:1px solid currentColor; transform:rotate(-5deg); font:400 14px var(--font-label); }
 #skills .wfc-txt strong { font-size:1rem; line-height:1.4; }
 #skills .wfc-txt small { font-size:.86rem; line-height:1.56; margin-top:5px; color:var(--ink-soft); }
+.ai-lineup { display:flex; align-items:center; gap:6px 16px; flex-wrap:wrap; margin-bottom:18px; }
+.ai-lineup span { font:600 .8rem/1.35 var(--font-print); color:var(--seal-red); border:1px solid currentColor; padding:3px 9px; transform:rotate(-2deg); }
+.ai-lineup button {
+  position:relative; border:0; padding:5px 0; background:none;
+  color:var(--ink); font:400 clamp(.98rem,1.4vw,1.25rem)/1.2 var(--font-cover-print);
+}
+.ai-lineup button::after {
+  content:""; position:absolute; inset:auto 0 0; height:6px; background:var(--ink-red);
+  mask:var(--understroke) center / 100% 100% no-repeat;
+  clip-path:inset(0 100% 0 0);transition:clip-path .2s;
+}
+.ai-lineup button:is(.active,.ink-hover,:focus-visible)::after { clip-path:inset(0); }
+.ai-lineup button.active { color:var(--ink-red); }
+.sib-icon-btn.agent-tool:not(.active,.ink-hover,:focus-visible,:active) { color:var(--ink-red); border-color:#a8322d80; background:#fff7ed; }
+.sib-icon-btn.active { background:var(--chalk-bg,var(--ink)); border-color:var(--chalk-bg,var(--ink)); }
+.sib-hover-card { background:var(--sheet-cream); align-items:center; }
+.sib-hover-card p { font-size:.9rem; line-height:1.65; }
+.sib-ro-head { flex-wrap:wrap; }
+.sib-ro-head em { font-size:.77rem; }
+@container toolkit (max-width:839px) {
+  .sib-icons-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+  .ai-lineup { gap:6px 12px; }
+  .sib-tooltip { display:none; }
+}
+@container toolkit (max-width:426px) {
+  .sib-icons-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+  .ai-lineup { order:-2; margin-bottom:12px; gap:5px 10px; }
+  .ai-lineup button { white-space:nowrap; font-size:clamp(.75rem,5cqi,.92rem); }
+  .ai-lineup span { padding:2px 5px; font-size:.74rem; }
+  .sib-hover-card { order:-1; margin:0 0 12px; padding:12px; min-height:8.85rem; align-content:center; }
+  .sib-hover-card p { font-size:.86rem; line-height:1.53; }
+  html:lang(en) .sib-hover-card { min-height:10rem; }
+}
+@container toolkit (max-width:348px) {
+  .ai-lineup { display:grid; grid-template-columns:repeat(3,max-content); justify-content:space-between; }
+  .ai-lineup span { grid-column:1/-1; justify-self:start; }
+}
 @media(max-width:640px) {
+  #skills .skills-icon-board { padding:14px 12px; }
   #skills .wfc-pill { padding:10px 12px; }
   #skills .wfc-txt small { margin-top:2px; }
 }
