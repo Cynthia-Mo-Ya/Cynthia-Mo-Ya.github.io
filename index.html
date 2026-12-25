@@ -62,7 +62,7 @@
       mask: var(--portrait) center / 100% 100% no-repeat;
     }
   </style>
-  <link rel="stylesheet" href="/css/upgrade.css?v=20261225c">
+  <link rel="stylesheet" href="/css/upgrade.css?v=20261225d">
   <link rel="stylesheet" href="/css/contact.css?v=20261222b">
   <link rel="stylesheet" href="/css/ink.css?v=20261222b">
 </head>
@@ -90,10 +90,8 @@
 
         <div class="el-roles-bar">
           <span class="el-role-chip">Game Design</span>
-          <span class="el-role-sep">×</span>
-          <span class="el-role-chip">Production</span>
-          <span class="el-role-sep">×</span>
-          <span class="el-role-chip">Visual Design</span>
+          <span class="el-role-sep" aria-hidden="true">×</span>
+          <span class="el-role-chip stamp-build">AI-assisted full-stack development</span>
         </div>
 
         <div class="el-progress-wrap">
@@ -187,13 +185,15 @@
         </h1>
 
         <p class="hero-roles">
-          <span class="role-stamp stamp-dark" data-ui="heroRole1">游戏策划</span>
-          <span class="role-cross" aria-hidden="true">×</span>
-          <span class="role-stamp stamp-kraft" data-ui="heroRole2">项目统筹</span>
-          <span class="role-cross" aria-hidden="true">×</span>
-          <span class="role-stamp stamp-red" data-ui="heroRole3">视觉表达</span>
-          <span class="role-cross" aria-hidden="true">×</span>
-          <span class="role-stamp stamp-build" data-ui="heroRole4">AI 辅助全栈开发</span>
+          <span class="role-primary">
+            <span class="role-stamp stamp-dark" data-ui="heroRole1">游戏策划</span>
+            <span class="role-cross" aria-hidden="true">×</span>
+            <span class="role-stamp stamp-build" data-ui="heroRole4">AI 辅助全栈开发</span>
+          </span>
+          <span class="role-extra">
+            <span data-ui="heroRole2">项目统筹</span>
+            <span data-ui="heroRole3">视觉表达</span>
+          </span>
         </p>
 
         <p class="hero-tagline" lang="en" data-ui="heroLine">Game designer with a sketchbook</p>
