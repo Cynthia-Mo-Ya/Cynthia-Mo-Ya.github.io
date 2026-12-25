@@ -92,7 +92,7 @@
       if (ringCursor) {
         const hit = current.matches('a,button,input,video,.hero-envelope-wrap,.pcs-video-card');
         ringCursor.classList.toggle('hover',hit);
-        ringCursor.dataset.icon = current.matches('[data-open-dossier]') ? '✋︎' :
+        ringCursor.dataset.icon = current.matches('[data-open-dossier]') ? 'hand' :
           current.matches('[data-frame-idx],.study-zoom') ? '⊕' :
           current.matches('video,.pcs-video-card') ? '▶' :
           current.matches('a[href^="#"],[data-card-id]') ? '↗' : '';
@@ -517,6 +517,14 @@
     });
   }
 
+  const expandMark = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 14 14 2M2 9v5h5M9 2h5v5"/></svg>';
+  function projectLinkLabel(link) {
+    const label = tr(link.label, link.enLabel || link.label);
+    return label
+      .replace(/^⚡/, '<i class="archive-bolt" aria-hidden="true"></i>')
+      .replace(/^[📄📑]/u, '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 1h6l4 4v10H3zM9 1v4h4M5 8h6m-6 3h5"/></svg>');
+  }
+
   function buildSingleProjectHtml(p, isEn) {
     const reels = featuredClips(p);
     let mediaCardHtml = reels.length ? clipPicker(reels) : '';
@@ -549,7 +557,7 @@
           <figure class="case-still">
             <button type="button" data-still="${idx}" aria-label="${tr('放大','Enlarge')} ${tr(shot.zh,shot.en)}">
               <img loading="lazy" decoding="async" src="${shot.src}" alt="${tr(shot.zh,shot.en)}">
-              <span aria-hidden="true">⤢</span>
+              <span aria-hidden="true">${expandMark}</span>
             </button>
             <figcaption>${tr(shot.zh,shot.en)}</figcaption>
             <p>${tr(shot.note,shot.enNote)}</p>
@@ -616,7 +624,7 @@
             </div>
             ${mediaCardHtml || `<button type="button" class="project-still" data-hero-still="${p.id}" aria-label="${tr('放大','Enlarge')} ${tr(p.title,p.enTitle)}">
               <img loading="lazy" decoding="async" src="${p.heroImg}" alt="${tr(p.title,p.enTitle)}">
-              <span class="pcs-video-cap"><span>${tr(p.videoLabel,p.enVideoLabel)}</span><span aria-hidden="true">⤢</span></span>
+              <span class="pcs-video-cap"><span>${tr(p.videoLabel,p.enVideoLabel)}</span><span aria-hidden="true">${expandMark}</span></span>
             </button>`}
           </div>
           ${specialHtml}
@@ -627,7 +635,7 @@
           <div class="pcs-links-row">
             ${externalLinks.map(l => `
               <a class="archival-btn ${l.primary ? 'primary' : ''}" href="${l.href}" target="_blank" rel="noopener">
-                ${isEn ? (l.enLabel || l.label) : l.label} ↗
+                ${projectLinkLabel(l)} ↗
               </a>
             `).join('')}
           </div>` : ''}
@@ -1035,7 +1043,7 @@
     const mediaHtml = featured.length
       ? clipPicker(featured)
       : p.video
-      ? `<video controls playsinline preload="none" poster="${p.poster || p.heroImg}"><source src="${p.video}" type="video/mp4"></video>`
+      ? `<video controls playsinline preload="none" aria-label="${tr(p.title,p.enTitle)}" poster="${p.poster || p.heroImg}"><source src="${p.video}" type="video/mp4"></video>`
       : `<img src="${p.heroImg}" alt="${p.title}">`;
 
     cardQuickBody.innerHTML = `
@@ -1050,7 +1058,7 @@
       <div class="pcs-links-row">
         <button class="archival-btn primary" type="button" id="cqmJumpFull">${tUi('cardModalJump')}</button>
         ${(p.links || []).slice(0, 2).map(l => `
-          <a class="archival-btn" href="${l.href}" target="_blank" rel="noopener">${isEn ? (l.enLabel || l.label) : l.label} ↗</a>
+          <a class="archival-btn" href="${l.href}" target="_blank" rel="noopener">${projectLinkLabel(l)} ↗</a>
         `).join('')}
       </div>
     `;

@@ -430,7 +430,7 @@ html[lang="en"] .mwp-zh-title h2 {
 }
 @font-face {
   font-family: 'Cynthia Chapter Imprint';
-  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=20261225c') format('woff2');
+  src: url('/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=20261225f') format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -458,8 +458,12 @@ html[lang="en"] .mwp-zh-title h2 {
   --font-display: 'Cynthia Letterpress', 'Bodoni Moda', 'Times New Roman', serif;
   --font-cover-print: 'Cynthia Chapter Imprint', 'Cynthia Archive Song', 'NotoSerifSC', serif;
   --font-caption: 'Cynthia Archive Caption', 'NotoSerifSC', serif;
-  --font-figures: 'Cynthia Archive Figures', var(--font-sans);
-  --font-label: 'Cynthia Archive Label', var(--font-type);
+  --font-figures: 'Cynthia Archive Figures', var(--font-print);
+  --font-label: 'Cynthia Archive Label', var(--font-print);
+  /* Resolve the base theme's text styles against the archive subsets. */
+  --font-song: var(--font-print);
+  --font-sans: var(--font-print);
+  --font-type: var(--font-label);
   --paper-kraft: url('/art/archive-kraft-folded.webp');
 }
 
@@ -754,7 +758,7 @@ html[lang="en"] .mwp-zh-title h2 {
   top: 10px;
   left: 12px;
   writing-mode: vertical-rl;
-  font: 400 clamp(2.1rem,4.3vw,4.1rem)/.86 var(--font-sans);
+  font: 400 clamp(2.1rem,4.3vw,4.1rem)/.86 var(--font-print);
   letter-spacing: -.055em;
 }
 .if-name b { font-weight: 500; }

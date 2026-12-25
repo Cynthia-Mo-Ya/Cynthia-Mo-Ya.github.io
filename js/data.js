@@ -121,7 +121,7 @@
         contactCityHint: '深圳 / 武汉',
         footerCopy: '© 2026 莫心雅 CYNTHIA MO · 个人设计作品集',
         cardModalJump: "看完整项目 ↓",
-        cardModalClose: '关闭速览 ✕',
+        cardModalClose: '关闭速览 ×',
         lbOpenPdf: "打开完整 PDF ↗",
         lbClose: '关闭 [ESC]'
       },
@@ -189,7 +189,7 @@
         contactCityHint: 'Shenzhen / Wuhan',
         footerCopy: '© 2026 CYNTHIA MO (MO XINYA) · Personal Design Portfolio · Complete Scroll Edition',
         cardModalJump: "View project ↓",
-        cardModalClose: 'Close Preview ✕',
+        cardModalClose: 'Close Preview ×',
         lbOpenPdf: "Open PDF ↗",
         lbClose: 'Close [ESC]'
       }

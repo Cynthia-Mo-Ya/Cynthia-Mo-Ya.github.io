@@ -79,7 +79,8 @@
 .slip-github{--accent:#322314;--paper:#fff7e6;--mark:#f7c757;--tilt:.6deg;
  --ruling:repeating-linear-gradient(0deg,#765b3525 0 1px,transparent 1px 9px),repeating-linear-gradient(90deg,#765b3525 0 1px,transparent 1px 9px)}
 .slip-github .slip-art::after,.slip-wechat .slip-art:before{rotate:-2deg}
-.slip-github .slip-art::after{left:108%;content:"✶";font:36px/1 serif;color:#a64025;transform:rotate(12deg)}
+.slip-github .slip-art::after{left:108%;width:30px;height:30px;background:#a64025;transform:rotate(12deg);
+ clip-path:polygon(50% 0,59% 35%,94% 24%,68% 50%,94% 76%,59% 65%,50% 100%,41% 65%,6% 76%,32% 50%,6% 24%,41% 35%)}
 .slip-resume{--paper:#f8e3bb;--mark:#ffedab;--ruling:linear-gradient(113deg,transparent 70%,#7f553619 70.5%,transparent 71%)}
 .slip-resume .slip-art::after{width:40%;height:63%;top:13%;left:118%;background:repeating-linear-gradient(90deg,#27231e 0 3px,transparent 3px 5px,#27231e 5px 6px,transparent 6px 8px,#27231e 8px 10px,transparent 10px 13px)}
 .slip-resume .slip-art::before{height:89%;top:0;outline:1px solid var(--ink-red)}

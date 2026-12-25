@@ -24,19 +24,13 @@
     #envelopeLoader[hidden] {display:none}
     .hero-sheet > .hero-inner {opacity:1;visibility:visible}
   </style>
-  <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=20261225c" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor-fonts/archive/Cynthia-Chapter-Imprint.woff2?v=20261225f" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/art/archive-kraft-folded.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/art/archive-white.webp" as="image">
   <link rel="stylesheet" href="/css/archive.css?v=20261222b">
-  <link rel="stylesheet" href="/css/archive-paper.css?v=20261225c">
+  <link rel="stylesheet" href="/css/archive-paper.css?v=20261225f">
   <style>
     .hero-side { padding-top: 56px; }
-    @font-face {
-      font-family: "Resume Note";
-      src: url("data:font/woff2;base64,d09GMgABAAAAAALMAAoAAAAABYQAAAKAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAASAqEcINwATYCJAMMCwwABCAFggsHIBtIBCCOlK7WRPBAeZ9vMvOxYH7pFMw6KZlV9hdeI5Vu0o2n9r7wqeCxN/lGBvbAOXWRGmUNPJ9itA0wbTydFg5wpG+KpIkdrPU2p0nMPzwREY8Ozm2fFSnfiRP4UGQ+CODs30DWr5pOmf2/DOQhzuGOGQ6ABkgghESwhymSgCBBNMj6vbW3pvP/fzhvUTu/6PgShMU5Cg0Q+ACIBPoCrcAnJZCHgiCKADLgj1YRfn8g4PfH+6P80SqgAvHxO6PSDc2IDMfkuERvdmNmuza5MlrLDccQncu0zMgpU52w67p2hggzKWkZeWcBRZbFJbG5dEi86xqMjxPuJJaIWHvV7E1RuME60S41bcW8PBE1MS8cZrNRbEhVub5oZYEB/nJtDNHeqkgMGB3nYgMS0W4edLDGrjcnmbbVrLodK7Rr9mFHv+85lvfI0fvfV7PkWPdD948rsLqN1NT2cfkXdcfRHa8+szk/nz/cvuh5luUY9fXj8hl8bb1db/4w7YnhaZDpVe/hjxrV6B9iXjKDjxw99VGzPdhr97DKW7bvmOTJfD31ldW+09FDBebF94etW/khecucKIt2PQ4wmFq9a8GGXaFdwWtL7Hoz2rQPz24No/vJK45utpjPPjh66odm+4vX7jnNRbxt7lOAgs7MB9iGAARc3pI8Z1Oc/TUo5TuAt/Nu72DPM/7LB7IGkGgACLiQxncYhOQDBEwsoP7dxsYgEwH4SCcIgHbr6SJEJYiCpa4RIEpX6CSG/rh4DBKhIhD0JZV0jVhW6oqxrKv8jGb/j8wnlYWfAXffHNYUtocHi9DJR5JNIfU0Ukkhw1lFNQ0UdrB4UgVbUBs6PHlkNnm8ZAAAAAA=") format("woff2");
-      unicode-range: U+51FA-51FB, U+62BD, U+70B9;
-      font-display: swap;
-    }
     .resume-note {
       position: absolute;
       z-index: 5;
@@ -46,7 +40,7 @@
       transform: rotate(-6deg);
       transform-origin: left center;
       color: var(--seal-red);
-      font: 400 clamp(17px, 5.5vw, 23px)/1.25 "Resume Note", var(--font-cover-print);
+      font: 400 clamp(17px, 5.5vw, 23px)/1.25 var(--font-cover-print);
       letter-spacing: .052em;
     }
     html:lang(en) .resume-note { font: 400 clamp(14px, 4vw, 17px)/1.25 var(--font-label); letter-spacing: .025em; }
@@ -62,8 +56,8 @@
       mask: var(--portrait) center / 100% 100% no-repeat;
     }
   </style>
-  <link rel="stylesheet" href="/css/upgrade.css?v=20261225e">
-  <link rel="stylesheet" href="/css/contact.css?v=20261222b">
+  <link rel="stylesheet" href="/css/upgrade.css?v=20261225f">
+  <link rel="stylesheet" href="/css/contact.css?v=20261225f">
   <link rel="stylesheet" href="/css/ink.css?v=20261222b">
 </head>
 <body>
@@ -126,7 +120,7 @@
       <a class="sn-link" href="#about" data-ui="navOrigin">实习与教育</a>
       <a class="sn-link" href="#cards" data-ui="navCards">作品总目</a>
       <div class="sn-group">
-        <button class="sn-parent" type="button"><span data-ui="navGame">游戏与关卡</span> ▾</button>
+        <button class="sn-parent" type="button"><span data-ui="navGame">游戏与关卡</span></button>
         <div class="sn-dropdown">
           <a href="#forest">01 · 一腚要发柴</a>
           <a href="#longwatch">02 · 长夜守望者 (Godot)</a>
@@ -137,7 +131,7 @@
         </div>
       </div>
       <div class="sn-group">
-        <button class="sn-parent" type="button"><span data-ui="navPm">统筹与赛事</span> ▾</button>
+        <button class="sn-parent" type="button"><span data-ui="navPm">统筹与赛事</span></button>
         <div class="sn-dropdown">
           <a href="#aipm">07 · AI 赋能游戏项目管理</a>
           <a href="#events">08 · 无畏契约娱乐水友赛</a>
@@ -373,7 +367,7 @@
                 <div class="meg-big" lang="en">INTERNSHIP &amp; EDUCATION</div>
                 <img class="archive-ink-icon work-ink" loading="lazy" decoding="async" src="/art/marks/career.webp" alt="" aria-hidden="true" width="96" height="96">
                 <div class="meg-detail">
-                  <span class="mwp-arrow" aria-hidden="true">⟶</span>
+                  <span class="mwp-arrow" aria-hidden="true"></span>
                   <div class="meg-copy">
                     <div class="meg-rule">
                       <span>2025 — 2026</span>
@@ -701,7 +695,7 @@
   <!-- ══════════ 3D CARD QUICK-FLIP SUMMARY MODAL (From Cover Cards Wall) ══════════ -->
   <div class="card-quick-modal" id="cardQuickModal" aria-hidden="true">
     <div class="cqm-sheet" id="cardQuickSheet">
-      <button class="cqm-close" id="btnCloseCardModal" type="button" data-ui="cardModalClose">关闭速览 ✕</button>
+      <button class="cqm-close" id="btnCloseCardModal" type="button" data-ui="cardModalClose">关闭速览 ×</button>
       <div id="cardQuickBody"></div>
     </div>
   </div>
@@ -721,8 +715,8 @@
   </div>
 
   <script defer src="/js/vendor/gsap.min.js"></script>
-  <script defer src="/js/data.js?v=20261225e"></script>
+  <script defer src="/js/data.js?v=20261225f"></script>
   <script defer src="/js/ink.js?v=20261222b"></script>
-  <script defer src="/js/archive.js?v=20261225b"></script>
+  <script defer src="/js/archive.js?v=20261225f"></script>
 </body>
 </html>
